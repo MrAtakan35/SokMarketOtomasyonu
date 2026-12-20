@@ -1,0 +1,1077 @@
+﻿/* ============================================================
+   SOK MARKET OTOMASYONU - VTYS FINAL PROJESI
+   Veritabani: MS SQL Server (T-SQL)
+   Konu: Sok Marketteki Urunler
+
+   Icerik:
+   - Veritabani ve tablo olusturma (8 tablo, 3NF, tumu FK iliskili)
+   - Index tanimlari
+   - Trigger'lar (stok azaltma/iade + stok hareket logu)
+   - Ornek veriler (INSERT)
+   - Her tablo icin CRUD Stored Procedure'leri (4x8=32)
+   - Ozel sorgular ve VIEW'lar
+
+   NOT: Script tek parca halinde calistirilabilir.
+   SSMS'te Database Diagram: SokMarketDB > Database Diagrams > New Database Diagram
+   ile tum FK iliskileri goruntulenebilir.
+   ============================================================ */
+
+---------------------------------------------------------------
+-- 0) VERITABANI OLUSTURMA
+---------------------------------------------------------------
+IF DB_ID(N'SokMarketDB') IS NULL
+BEGIN
+    CREATE DATABASE SokMarketDB;
+END
+GO
+
+USE SokMarketDB;
+GO
+
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+---------------------------------------------------------------
+-- 1) TEMIZLEME (tekrar calistirilabilirlik icin)
+---------------------------------------------------------------
+IF OBJECT_ID('dbo.trg_SatisDetay_StokAzalt', 'TR') IS NOT NULL DROP TRIGGER dbo.trg_SatisDetay_StokAzalt;
+IF OBJECT_ID('dbo.trg_SatisDetay_StokIade',  'TR') IS NOT NULL DROP TRIGGER dbo.trg_SatisDetay_StokIade;
+GO
+
+-- View'lar
+IF OBJECT_ID('dbo.vw_Kategoriler_Liste', 'V') IS NOT NULL DROP VIEW dbo.vw_Kategoriler_Liste;
+IF OBJECT_ID('dbo.vw_Markalar_Liste', 'V')     IS NOT NULL DROP VIEW dbo.vw_Markalar_Liste;
+IF OBJECT_ID('dbo.vw_Tedarikciler_Liste', 'V') IS NOT NULL DROP VIEW dbo.vw_Tedarikciler_Liste;
+IF OBJECT_ID('dbo.vw_Musteriler_Liste', 'V')   IS NOT NULL DROP VIEW dbo.vw_Musteriler_Liste;
+IF OBJECT_ID('dbo.vw_Urunler_Detay', 'V')      IS NOT NULL DROP VIEW dbo.vw_Urunler_Detay;
+IF OBJECT_ID('dbo.vw_Satislar_Detay', 'V')     IS NOT NULL DROP VIEW dbo.vw_Satislar_Detay;
+IF OBJECT_ID('dbo.vw_SatisDetaylari_Detay', 'V') IS NOT NULL DROP VIEW dbo.vw_SatisDetaylari_Detay;
+IF OBJECT_ID('dbo.vw_StokHareketLog_Detay', 'V') IS NOT NULL DROP VIEW dbo.vw_StokHareketLog_Detay;
+IF OBJECT_ID('dbo.vw_EnPahaliUrunler', 'V')    IS NOT NULL DROP VIEW dbo.vw_EnPahaliUrunler;
+IF OBJECT_ID('dbo.vw_EnCokAlisverisYapanMusteriler', 'V') IS NOT NULL DROP VIEW dbo.vw_EnCokAlisverisYapanMusteriler;
+IF OBJECT_ID('dbo.vw_KategoriBazliSatisOzeti', 'V') IS NOT NULL DROP VIEW dbo.vw_KategoriBazliSatisOzeti;
+IF OBJECT_ID('dbo.vw_MarkaBazliStokDurumu', 'V') IS NOT NULL DROP VIEW dbo.vw_MarkaBazliStokDurumu;
+IF OBJECT_ID('dbo.vw_KritikStokUrunleri', 'V') IS NOT NULL DROP VIEW dbo.vw_KritikStokUrunleri;
+IF OBJECT_ID('dbo.vw_AylikSatisOzeti', 'V')    IS NOT NULL DROP VIEW dbo.vw_AylikSatisOzeti;
+GO
+
+-- SP'ler (dbo altindaki sp_ ile baslayanlar)
+DECLARE @sql NVARCHAR(MAX) = N'';
+SELECT @sql += N'DROP PROCEDURE ' + QUOTENAME(s.name) + N'.' + QUOTENAME(p.name) + N';'
+FROM sys.procedures p
+JOIN sys.schemas s ON p.schema_id = s.schema_id
+WHERE s.name = 'dbo' AND p.name LIKE 'sp_%';
+IF (@sql <> N'') EXEC sp_executesql @sql;
+GO
+
+-- Tablolar (bagimlilik sirasina gore - cocuktan ebeveyne)
+IF OBJECT_ID('dbo.StokHareketLog', 'U') IS NOT NULL DROP TABLE dbo.StokHareketLog;
+IF OBJECT_ID('dbo.SatisDetaylari', 'U') IS NOT NULL DROP TABLE dbo.SatisDetaylari;
+IF OBJECT_ID('dbo.Satislar', 'U')       IS NOT NULL DROP TABLE dbo.Satislar;
+IF OBJECT_ID('dbo.Urunler', 'U')        IS NOT NULL DROP TABLE dbo.Urunler;
+IF OBJECT_ID('dbo.Musteriler', 'U')     IS NOT NULL DROP TABLE dbo.Musteriler;
+IF OBJECT_ID('dbo.Tedarikciler', 'U')   IS NOT NULL DROP TABLE dbo.Tedarikciler;
+IF OBJECT_ID('dbo.Markalar', 'U')       IS NOT NULL DROP TABLE dbo.Markalar;
+IF OBJECT_ID('dbo.Kategoriler', 'U')    IS NOT NULL DROP TABLE dbo.Kategoriler;
+GO
+
+---------------------------------------------------------------
+-- 2) TABLO TASARIMI (3NF, tumu PK-FK iliskili)
+-- Iliski ozeti (SSMS Database Diagram'da gorunur):
+--   Kategoriler  1---N  Urunler
+--   Markalar     1---N  Urunler
+--   Tedarikciler 1---N  Urunler
+--   Musteriler   1---N  Satislar
+--   Satislar     1---N  SatisDetaylari
+--   Urunler      1---N  SatisDetaylari
+--   Urunler      1---N  StokHareketLog
+-- (Hicbir tablo bagimsiz degildir.)
+---------------------------------------------------------------
+
+CREATE TABLE dbo.Kategoriler (
+    KategoriID   INT IDENTITY(1,1) NOT NULL,
+    KategoriAdi  NVARCHAR(80)  NOT NULL,
+    Aciklama     NVARCHAR(200) NULL,
+    CONSTRAINT PK_Kategoriler PRIMARY KEY CLUSTERED (KategoriID),
+    CONSTRAINT UQ_Kategoriler_Ad UNIQUE (KategoriAdi)
+);
+GO
+
+CREATE TABLE dbo.Markalar (
+    MarkaID   INT IDENTITY(1,1) NOT NULL,
+    MarkaAdi  NVARCHAR(80)  NOT NULL,
+    Ulke      NVARCHAR(50)  NOT NULL CONSTRAINT DF_Markalar_Ulke DEFAULT (N'Turkiye'),
+    CONSTRAINT PK_Markalar PRIMARY KEY CLUSTERED (MarkaID),
+    CONSTRAINT UQ_Markalar_Ad UNIQUE (MarkaAdi)
+);
+GO
+
+CREATE TABLE dbo.Tedarikciler (
+    TedarikciID INT IDENTITY(1,1) NOT NULL,
+    FirmaAdi    NVARCHAR(120) NOT NULL,
+    YetkiliKisi NVARCHAR(80)  NULL,
+    Telefon     NVARCHAR(20)  NULL,
+    Email       NVARCHAR(120) NULL,
+    Sehir       NVARCHAR(50)  NULL,
+    CONSTRAINT PK_Tedarikciler PRIMARY KEY CLUSTERED (TedarikciID)
+);
+GO
+
+CREATE TABLE dbo.Musteriler (
+    MusteriID    INT IDENTITY(1,1) NOT NULL,
+    AdSoyad      NVARCHAR(100) NOT NULL,
+    Telefon      NVARCHAR(20)  NULL,
+    Email        NVARCHAR(120) NULL,
+    KayitTarihi  DATE NOT NULL CONSTRAINT DF_Musteriler_Kayit DEFAULT (CAST(GETDATE() AS DATE)),
+    CONSTRAINT PK_Musteriler PRIMARY KEY CLUSTERED (MusteriID)
+);
+GO
+
+CREATE TABLE dbo.Urunler (
+    UrunID       INT IDENTITY(1,1) NOT NULL,
+    UrunAdi      NVARCHAR(120) NOT NULL,
+    Barkod       NVARCHAR(30)  NOT NULL,
+    KategoriID   INT NOT NULL,
+    MarkaID      INT NOT NULL,
+    TedarikciID  INT NOT NULL,
+    BirimFiyat   DECIMAL(10,2) NOT NULL,
+    StokMiktari  INT NOT NULL CONSTRAINT DF_Urunler_Stok DEFAULT (0),
+    AktifMi      BIT NOT NULL CONSTRAINT DF_Urunler_Aktif DEFAULT (1),
+    CONSTRAINT PK_Urunler PRIMARY KEY CLUSTERED (UrunID),
+    CONSTRAINT UQ_Urunler_Barkod UNIQUE (Barkod),
+    CONSTRAINT CK_Urunler_Fiyat CHECK (BirimFiyat >= 0),
+    CONSTRAINT CK_Urunler_Stok CHECK (StokMiktari >= 0),
+    CONSTRAINT FK_Urunler_Kategoriler  FOREIGN KEY (KategoriID)  REFERENCES dbo.Kategoriler(KategoriID),
+    CONSTRAINT FK_Urunler_Markalar     FOREIGN KEY (MarkaID)     REFERENCES dbo.Markalar(MarkaID),
+    CONSTRAINT FK_Urunler_Tedarikciler FOREIGN KEY (TedarikciID) REFERENCES dbo.Tedarikciler(TedarikciID)
+);
+GO
+
+CREATE TABLE dbo.Satislar (
+    SatisID      INT IDENTITY(1,1) NOT NULL,
+    MusteriID    INT NOT NULL,
+    SatisTarihi  DATETIME NOT NULL CONSTRAINT DF_Satislar_Tarih DEFAULT (GETDATE()),
+    ToplamTutar  DECIMAL(12,2) NOT NULL CONSTRAINT DF_Satislar_Tutar DEFAULT (0),
+    OdemeTipi    NVARCHAR(30) NOT NULL, -- Nakit / Kredi Karti / Banka Karti
+    KasiyerAdi   NVARCHAR(80) NOT NULL,
+    CONSTRAINT PK_Satislar PRIMARY KEY CLUSTERED (SatisID),
+    CONSTRAINT FK_Satislar_Musteriler FOREIGN KEY (MusteriID) REFERENCES dbo.Musteriler(MusteriID)
+);
+GO
+
+CREATE TABLE dbo.SatisDetaylari (
+    DetayID     INT IDENTITY(1,1) NOT NULL,
+    SatisID     INT NOT NULL,
+    UrunID      INT NOT NULL,
+    Adet        INT NOT NULL,
+    BirimFiyat  DECIMAL(10,2) NOT NULL,
+    SatirToplam AS (CONVERT(DECIMAL(12,2), Adet * BirimFiyat)) PERSISTED,
+    CONSTRAINT PK_SatisDetaylari PRIMARY KEY CLUSTERED (DetayID),
+    CONSTRAINT CK_SatisDetay_Adet CHECK (Adet > 0),
+    CONSTRAINT CK_SatisDetay_Fiyat CHECK (BirimFiyat >= 0),
+    CONSTRAINT FK_SatisDetaylari_Satislar FOREIGN KEY (SatisID) REFERENCES dbo.Satislar(SatisID),
+    CONSTRAINT FK_SatisDetaylari_Urunler  FOREIGN KEY (UrunID)  REFERENCES dbo.Urunler(UrunID)
+);
+GO
+
+CREATE TABLE dbo.StokHareketLog (
+    LogID       INT IDENTITY(1,1) NOT NULL,
+    UrunID      INT NOT NULL,
+    EskiStok    INT NOT NULL,
+    YeniStok    INT NOT NULL,
+    HareketTipi NVARCHAR(30) NOT NULL, -- SATIS / IADE / MANUEL
+    Adet        INT NOT NULL,
+    Tarih       DATETIME NOT NULL CONSTRAINT DF_StokHareketLog_Tarih DEFAULT (GETDATE()),
+    Aciklama    NVARCHAR(200) NULL,
+    CONSTRAINT PK_StokHareketLog PRIMARY KEY CLUSTERED (LogID),
+    CONSTRAINT FK_StokHareketLog_Urunler FOREIGN KEY (UrunID) REFERENCES dbo.Urunler(UrunID)
+);
+GO
+---------------------------------------------------------------
+-- 3) INDEX TANIMLARI (performans icin anlamli Non-Clustered)
+---------------------------------------------------------------
+CREATE UNIQUE NONCLUSTERED INDEX IX_Urunler_Barkod
+    ON dbo.Urunler (Barkod)
+    INCLUDE (UrunAdi, BirimFiyat, StokMiktari);
+GO
+
+CREATE NONCLUSTERED INDEX IX_Urunler_KategoriID
+    ON dbo.Urunler (KategoriID)
+    INCLUDE (UrunAdi, BirimFiyat, StokMiktari);
+GO
+
+CREATE NONCLUSTERED INDEX IX_Urunler_MarkaID
+    ON dbo.Urunler (MarkaID)
+    INCLUDE (UrunAdi, StokMiktari);
+GO
+
+CREATE NONCLUSTERED INDEX IX_Satislar_SatisTarihi
+    ON dbo.Satislar (SatisTarihi DESC)
+    INCLUDE (MusteriID, ToplamTutar, OdemeTipi);
+GO
+
+CREATE NONCLUSTERED INDEX IX_SatisDetaylari_SatisID_UrunID
+    ON dbo.SatisDetaylari (SatisID, UrunID)
+    INCLUDE (Adet, BirimFiyat);
+GO
+
+CREATE NONCLUSTERED INDEX IX_Satislar_MusteriID
+    ON dbo.Satislar (MusteriID)
+    INCLUDE (SatisTarihi, ToplamTutar);
+GO
+
+---------------------------------------------------------------
+-- 4) TRIGGER'LAR
+---------------------------------------------------------------
+
+/* TRIGGER 1: Satis detayi eklendiginde stoktan dus ve log yaz.
+   Is mantigi: Kasada urun satildiginda SatisDetaylari'na kayit atilir;
+   stok otomatik azalir ve StokHareketLog'a hareket kaydi dusulur. */
+CREATE TRIGGER dbo.trg_SatisDetay_StokAzalt
+ON dbo.SatisDetaylari
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Stok yetersizse islemi iptal et (veri butunlugu)
+    IF EXISTS (
+        SELECT 1
+        FROM dbo.Urunler u
+        INNER JOIN inserted i ON u.UrunID = i.UrunID
+        WHERE u.StokMiktari < i.Adet
+    )
+    BEGIN
+        RAISERROR(N'Yetersiz stok! Satis islemi iptal edildi.', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
+
+    -- Log kaydi (eski/yeni stok hesapli)
+    INSERT INTO dbo.StokHareketLog (UrunID, EskiStok, YeniStok, HareketTipi, Adet, Tarih, Aciklama)
+    SELECT
+        i.UrunID,
+        u.StokMiktari AS EskiStok,
+        u.StokMiktari - i.Adet AS YeniStok,
+        N'SATIS',
+        i.Adet,
+        GETDATE(),
+        N'SatisDetayID=' + CAST(i.DetayID AS NVARCHAR(20)) + N' SatisID=' + CAST(i.SatisID AS NVARCHAR(20))
+    FROM inserted i
+    INNER JOIN dbo.Urunler u ON u.UrunID = i.UrunID;
+
+    -- Stok dus
+    UPDATE u
+    SET u.StokMiktari = u.StokMiktari - i.Adet
+    FROM dbo.Urunler u
+    INNER JOIN inserted i ON u.UrunID = i.UrunID;
+END
+GO
+
+/* TRIGGER 2: Satis detayi silindiginde (iade/iptal) stogu geri ekle ve log yaz.
+   Is mantigi: Yanlis girilen satis satiri silindiginde stok iade edilir. */
+CREATE TRIGGER dbo.trg_SatisDetay_StokIade
+ON dbo.SatisDetaylari
+AFTER DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.StokHareketLog (UrunID, EskiStok, YeniStok, HareketTipi, Adet, Tarih, Aciklama)
+    SELECT
+        d.UrunID,
+        u.StokMiktari AS EskiStok,
+        u.StokMiktari + d.Adet AS YeniStok,
+        N'IADE',
+        d.Adet,
+        GETDATE(),
+        N'Iptal/Iade. SatisDetayID=' + CAST(d.DetayID AS NVARCHAR(20)) + N' SatisID=' + CAST(d.SatisID AS NVARCHAR(20))
+    FROM deleted d
+    INNER JOIN dbo.Urunler u ON u.UrunID = d.UrunID;
+
+    UPDATE u
+    SET u.StokMiktari = u.StokMiktari + d.Adet
+    FROM dbo.Urunler u
+    INNER JOIN deleted d ON u.UrunID = d.UrunID;
+END
+GO
+---------------------------------------------------------------
+-- 5) ORNEK / GERCEKCI VERILER
+-- Not: SatisDetaylari insert'leri trg_SatisDetay_StokAzalt'i tetikler;
+-- stoklar otomatik dusulur ve StokHareketLog'a kayit atilir.
+---------------------------------------------------------------
+
+INSERT INTO dbo.Kategoriler (KategoriAdi, Aciklama) VALUES
+(N'Temel Gida',         N'Un, seker, yag, pirinc, makarna vb.'),
+(N'Sut ve Kahvaltilik', N'Sut, peynir, yogurt, zeytin, yumurta'),
+(N'Icecekler',          N'Su, meyve suyu, cay, kahve, gazli icecek'),
+(N'Atistirmalik',       N'Cikolata, biskuvi, cips, kuruyemis'),
+(N'Temizlik',           N'Deterjan, yumusatici, temizlik malzemeleri'),
+(N'Kisisel Bakim',      N'Sampuan, sabun, dis macunu, kagit urunleri'),
+(N'Et ve Tavuk',        N'Dondurulmus ve taze et/tavuk urunleri'),
+(N'Meyve ve Sebze',     N'Taze meyve ve sebzeler');
+GO
+
+INSERT INTO dbo.Markalar (MarkaAdi, Ulke) VALUES
+(N'Mis',     N'Turkiye'),  -- Sok sut/kahvaltilik markasi
+(N'Dost',    N'Turkiye'),  -- Sok temel gida markasi
+(N'Tosla',   N'Turkiye'),  -- Sok atistirmalik markasi
+(N'Piyale',  N'Turkiye'),
+(N'Caykur',  N'Turkiye'),
+(N'Ulker',   N'Turkiye'),
+(N'Eti',     N'Turkiye'),
+(N'Dimes',   N'Turkiye'),
+(N'Solo',    N'Turkiye'),
+(N'Ariel',   N'Almanya');
+GO
+
+INSERT INTO dbo.Tedarikciler (FirmaAdi, YetkiliKisi, Telefon, Email, Sehir) VALUES
+(N'Yildiz Holding Dagitim A.S.', N'Mehmet Kaya',   N'02125551001', N'mehmet.kaya@yildiz.com',     N'Istanbul'),
+(N'Caykur Pazarlama A.S.',       N'Ayse Demir',    N'04622112000', N'ayse.demir@caykur.com',      N'Rize'),
+(N'Pinar Sut Mamulleri A.S.',    N'Hakan Ozturk',  N'02324822000', N'hakan.ozturk@pinar.com',     N'Izmir'),
+(N'Unilever Turkiye',            N'Zeynep Arslan', N'02125606000', N'zeynep.arslan@unilever.com', N'Istanbul'),
+(N'Anadolu Et ve Sut Gida',      N'Serkan Yilmaz', N'03124455000', N'serkan.yilmaz@anadoluet.com',N'Ankara'),
+(N'Dimes Gida A.S.',             N'Elif Celik',    N'02327165000', N'elif.celik@dimes.com',       N'Izmir');
+GO
+
+INSERT INTO dbo.Musteriler (AdSoyad, Telefon, Email, KayitTarihi) VALUES
+(N'Ahmet Yilmaz',  N'05321110001', N'ahmet.yilmaz@mail.com',  '2025-11-10'),
+(N'Fatma Kaya',    N'05332220002', N'fatma.kaya@mail.com',    '2025-12-05'),
+(N'Mustafa Demir', N'05443330003', N'mustafa.demir@mail.com', '2026-01-15'),
+(N'Elif Sahin',    N'05554440004', N'elif.sahin@mail.com',    '2026-02-20'),
+(N'Huseyin Celik', N'05365550005', NULL,                      '2026-03-01'),
+(N'Zeynep Aydin',  N'05476660006', N'zeynep.aydin@mail.com',  '2026-03-18');
+GO
+
+INSERT INTO dbo.Urunler (UrunAdi, Barkod, KategoriID, MarkaID, TedarikciID, BirimFiyat, StokMiktari, AktifMi) VALUES
+(N'Mis Sut 1 Lt',                   N'8690001000001', 2, 1, 3,  32.50,  120, 1),
+(N'Mis Beyaz Peynir 500 gr',        N'8690001000002', 2, 1, 3,  89.90,   60, 1),
+(N'Mis Yogurt 1 Kg',                N'8690001000003', 2, 1, 3,  54.75,   80, 1),
+(N'Dost Pilavlik Pirinc 1 Kg',      N'8690002000001', 1, 2, 1,  64.90,  100, 1),
+(N'Dost Aycicek Yagi 1 Lt',         N'8690002000002', 1, 2, 1,  79.90,   90, 1),
+(N'Piyale Spagetti Makarna 500 gr', N'8690503000001', 1, 4, 1,  22.50,  150, 1),
+(N'Caykur Rize Turist Cayi 1 Kg',   N'8690704000001', 3, 5, 2, 189.90,   70, 1),
+(N'Dimes Kayisi Nektari 1 Lt',      N'8690605000001', 3, 8, 6,  34.90,  110, 1),
+(N'Ulker Cikolata Sutlu 80 gr',     N'8690506000001', 4, 6, 1,  27.50,  200, 1),
+(N'Eti Negro Biskuvi 100 gr',       N'8690507000001', 4, 7, 1,  18.90,  180, 1),
+(N'Tosla Findikli Cikolata 200 gr', N'8690008000001', 4, 3, 1,  59.90,   75, 1),
+(N'Solo Kagit Havlu 6li',           N'8690009000001', 5, 9, 4,  79.90,   65, 1),
+(N'Ariel Matik 1.5 Kg',             N'8690010000001', 5,10, 4, 199.90,   50, 1),
+(N'Dost Dana Kiyma 400 gr',         N'8690011000001', 7, 2, 5, 159.90,   40, 1),
+(N'Dost Tavuk But 1 Kg',            N'8690011000002', 7, 2, 5, 119.90,   45, 1),
+(N'Dost Domates 1 Kg',              N'8690012000001', 8, 2, 5,  39.90,  100, 1);
+GO
+
+INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, ToplamTutar, OdemeTipi, KasiyerAdi) VALUES
+(1, '2026-04-01 10:15:00', 244.80, N'Nakit',       N'Ayse K.'),
+(2, '2026-04-05 14:30:00', 297.30, N'Kredi Karti', N'Mehmet T.'),
+(3, '2026-04-10 18:45:00', 214.80, N'Banka Karti', N'Ayse K.'),
+(1, '2026-04-12 09:20:00', 359.70, N'Nakit',       N'Fatma S.'),
+(4, '2026-04-15 16:10:00', 239.70, N'Kredi Karti', N'Mehmet T.'),
+(5, '2026-04-18 12:05:00', 179.80, N'Nakit',       N'Ayse K.');
+GO
+
+-- SatisDetaylari: trigger stoktan dusurur ve StokHareketLog'a yazar.
+INSERT INTO dbo.SatisDetaylari (SatisID, UrunID, Adet, BirimFiyat) VALUES
+(1, 1, 2, 32.50),   -- Mis Sut
+(1, 4, 1, 64.90),   -- Pirinc
+(1, 8, 2, 34.90),   -- Meyve suyu
+(1, 9, 2, 27.50),   -- Ulker cikolata
+(2, 7, 1, 189.90),  -- Caykur cay
+(2, 5, 1, 79.90),   -- Aycicek yagi
+(2, 9, 1, 27.50),   -- Cikolata
+(3, 14, 1, 159.90), -- Dana kiyma
+(3, 16, 1, 39.90),  -- Domates
+(3, 6, 1, 15.00),   -- Makarna (kampanya fiyati)
+(4, 13, 1, 199.90), -- Ariel
+(4, 12, 2, 79.90),  -- Kagit havlu
+(5, 2, 2, 89.90),   -- Beyaz peynir
+(5, 11, 1, 59.90),  -- Tosla cikolata
+(6, 15, 1, 119.90), -- Tavuk but
+(6, 10, 2, 18.90),  -- Eti Negro
+(6, 6, 1, 22.10);   -- Makarna
+GO
+---------------------------------------------------------------
+-- 6) STORED PROCEDURE'LER (CRUD) - Her tablo icin 4 adet
+--    Toplam: 8 tablo x 4 islem = 32 SP
+--    Kurali: Uygulama tum islemleri bu SP'ler uzerinden yapar.
+---------------------------------------------------------------
+
+/* ===================== KATEGORILER ===================== */
+CREATE PROCEDURE dbo.sp_Kategoriler_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT KategoriID, KategoriAdi, Aciklama
+    FROM dbo.Kategoriler
+    ORDER BY KategoriID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Kategoriler_Ekle
+    @KategoriAdi NVARCHAR(80),
+    @Aciklama    NVARCHAR(200) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Kategoriler (KategoriAdi, Aciklama)
+    VALUES (@KategoriAdi, @Aciklama);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Kategoriler_Guncelle
+    @KategoriID  INT,
+    @KategoriAdi NVARCHAR(80),
+    @Aciklama    NVARCHAR(200) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Kategoriler
+    SET KategoriAdi = @KategoriAdi,
+        Aciklama    = @Aciklama
+    WHERE KategoriID = @KategoriID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Kategoriler_Sil
+    @KategoriID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Kategoriler WHERE KategoriID = @KategoriID;
+END
+GO
+
+/* ===================== MARKALAR ===================== */
+CREATE PROCEDURE dbo.sp_Markalar_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT MarkaID, MarkaAdi, Ulke
+    FROM dbo.Markalar
+    ORDER BY MarkaID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Markalar_Ekle
+    @MarkaAdi NVARCHAR(80),
+    @Ulke     NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Markalar (MarkaAdi, Ulke)
+    VALUES (@MarkaAdi, @Ulke);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Markalar_Guncelle
+    @MarkaID  INT,
+    @MarkaAdi NVARCHAR(80),
+    @Ulke     NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Markalar
+    SET MarkaAdi = @MarkaAdi,
+        Ulke     = @Ulke
+    WHERE MarkaID = @MarkaID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Markalar_Sil
+    @MarkaID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Markalar WHERE MarkaID = @MarkaID;
+END
+GO
+
+/* ===================== TEDARIKCILER ===================== */
+CREATE PROCEDURE dbo.sp_Tedarikciler_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT TedarikciID, FirmaAdi, YetkiliKisi, Telefon, Email, Sehir
+    FROM dbo.Tedarikciler
+    ORDER BY TedarikciID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Tedarikciler_Ekle
+    @FirmaAdi    NVARCHAR(120),
+    @YetkiliKisi NVARCHAR(80)  = NULL,
+    @Telefon     NVARCHAR(20)  = NULL,
+    @Email       NVARCHAR(120) = NULL,
+    @Sehir       NVARCHAR(50)  = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Tedarikciler (FirmaAdi, YetkiliKisi, Telefon, Email, Sehir)
+    VALUES (@FirmaAdi, @YetkiliKisi, @Telefon, @Email, @Sehir);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Tedarikciler_Guncelle
+    @TedarikciID INT,
+    @FirmaAdi    NVARCHAR(120),
+    @YetkiliKisi NVARCHAR(80)  = NULL,
+    @Telefon     NVARCHAR(20)  = NULL,
+    @Email       NVARCHAR(120) = NULL,
+    @Sehir       NVARCHAR(50)  = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Tedarikciler
+    SET FirmaAdi    = @FirmaAdi,
+        YetkiliKisi = @YetkiliKisi,
+        Telefon     = @Telefon,
+        Email       = @Email,
+        Sehir       = @Sehir
+    WHERE TedarikciID = @TedarikciID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Tedarikciler_Sil
+    @TedarikciID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Tedarikciler WHERE TedarikciID = @TedarikciID;
+END
+GO
+/* ===================== MUSTERILER ===================== */
+CREATE PROCEDURE dbo.sp_Musteriler_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT MusteriID, AdSoyad, Telefon, Email, KayitTarihi
+    FROM dbo.Musteriler
+    ORDER BY MusteriID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Musteriler_Ekle
+    @AdSoyad     NVARCHAR(100),
+    @Telefon     NVARCHAR(20)  = NULL,
+    @Email       NVARCHAR(120) = NULL,
+    @KayitTarihi DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Musteriler (AdSoyad, Telefon, Email, KayitTarihi)
+    VALUES (@AdSoyad, @Telefon, @Email, @KayitTarihi);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Musteriler_Guncelle
+    @MusteriID   INT,
+    @AdSoyad     NVARCHAR(100),
+    @Telefon     NVARCHAR(20)  = NULL,
+    @Email       NVARCHAR(120) = NULL,
+    @KayitTarihi DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Musteriler
+    SET AdSoyad     = @AdSoyad,
+        Telefon     = @Telefon,
+        Email       = @Email,
+        KayitTarihi = @KayitTarihi
+    WHERE MusteriID = @MusteriID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Musteriler_Sil
+    @MusteriID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Musteriler WHERE MusteriID = @MusteriID;
+END
+GO
+
+/* ===================== URUNLER ===================== */
+CREATE PROCEDURE dbo.sp_Urunler_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT
+        u.UrunID, u.UrunAdi, u.Barkod,
+        u.KategoriID, k.KategoriAdi,
+        u.MarkaID,    m.MarkaAdi,
+        u.TedarikciID, t.FirmaAdi AS TedarikciAdi,
+        u.BirimFiyat, u.StokMiktari, u.AktifMi
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler  k ON u.KategoriID  = k.KategoriID
+    INNER JOIN dbo.Markalar     m ON u.MarkaID     = m.MarkaID
+    INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID
+    ORDER BY u.UrunID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Urunler_Ekle
+    @UrunAdi     NVARCHAR(120),
+    @Barkod      NVARCHAR(30),
+    @KategoriID  INT,
+    @MarkaID     INT,
+    @TedarikciID INT,
+    @BirimFiyat  DECIMAL(10,2),
+    @StokMiktari INT,
+    @AktifMi     BIT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Urunler (UrunAdi, Barkod, KategoriID, MarkaID, TedarikciID, BirimFiyat, StokMiktari, AktifMi)
+    VALUES (@UrunAdi, @Barkod, @KategoriID, @MarkaID, @TedarikciID, @BirimFiyat, @StokMiktari, @AktifMi);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Urunler_Guncelle
+    @UrunID      INT,
+    @UrunAdi     NVARCHAR(120),
+    @Barkod      NVARCHAR(30),
+    @KategoriID  INT,
+    @MarkaID     INT,
+    @TedarikciID INT,
+    @BirimFiyat  DECIMAL(10,2),
+    @StokMiktari INT,
+    @AktifMi     BIT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Urunler
+    SET UrunAdi     = @UrunAdi,
+        Barkod      = @Barkod,
+        KategoriID  = @KategoriID,
+        MarkaID     = @MarkaID,
+        TedarikciID = @TedarikciID,
+        BirimFiyat  = @BirimFiyat,
+        StokMiktari = @StokMiktari,
+        AktifMi     = @AktifMi
+    WHERE UrunID = @UrunID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Urunler_Sil
+    @UrunID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Urunler WHERE UrunID = @UrunID;
+END
+GO
+
+/* ===================== SATISLAR ===================== */
+CREATE PROCEDURE dbo.sp_Satislar_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT
+        s.SatisID, s.MusteriID, m.AdSoyad AS MusteriAdi,
+        s.SatisTarihi, s.ToplamTutar, s.OdemeTipi, s.KasiyerAdi
+    FROM dbo.Satislar s
+    INNER JOIN dbo.Musteriler m ON s.MusteriID = m.MusteriID
+    ORDER BY s.SatisID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Satislar_Ekle
+    @MusteriID   INT,
+    @SatisTarihi DATETIME,
+    @ToplamTutar DECIMAL(12,2),
+    @OdemeTipi   NVARCHAR(30),
+    @KasiyerAdi  NVARCHAR(80)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, ToplamTutar, OdemeTipi, KasiyerAdi)
+    VALUES (@MusteriID, @SatisTarihi, @ToplamTutar, @OdemeTipi, @KasiyerAdi);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Satislar_Guncelle
+    @SatisID     INT,
+    @MusteriID   INT,
+    @SatisTarihi DATETIME,
+    @ToplamTutar DECIMAL(12,2),
+    @OdemeTipi   NVARCHAR(30),
+    @KasiyerAdi  NVARCHAR(80)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Satislar
+    SET MusteriID   = @MusteriID,
+        SatisTarihi = @SatisTarihi,
+        ToplamTutar = @ToplamTutar,
+        OdemeTipi   = @OdemeTipi,
+        KasiyerAdi  = @KasiyerAdi
+    WHERE SatisID = @SatisID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Satislar_Sil
+    @SatisID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Satislar WHERE SatisID = @SatisID;
+END
+GO
+/* ===================== SATIS DETAYLARI ===================== */
+CREATE PROCEDURE dbo.sp_SatisDetaylari_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT
+        sd.DetayID, sd.SatisID, sd.UrunID,
+        u.UrunAdi,
+        sd.Adet, sd.BirimFiyat, sd.SatirToplam
+    FROM dbo.SatisDetaylari sd
+    INNER JOIN dbo.Urunler u ON sd.UrunID = u.UrunID
+    ORDER BY sd.DetayID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_SatisDetaylari_Ekle
+    @SatisID    INT,
+    @UrunID     INT,
+    @Adet       INT,
+    @BirimFiyat DECIMAL(10,2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.SatisDetaylari (SatisID, UrunID, Adet, BirimFiyat)
+    VALUES (@SatisID, @UrunID, @Adet, @BirimFiyat);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_SatisDetaylari_Guncelle
+    @DetayID    INT,
+    @SatisID    INT,
+    @UrunID     INT,
+    @Adet       INT,
+    @BirimFiyat DECIMAL(10,2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    /* Not: Stok hareketi INSERT/DELETE trigger'lari ile yonetilir.
+       Guncelleme senaryosu icin once eski kayit silinip yenisi eklenmesi
+       is kuralina daha uygundur; burada basit guncelleme saglanmistir. */
+    UPDATE dbo.SatisDetaylari
+    SET SatisID    = @SatisID,
+        UrunID     = @UrunID,
+        Adet       = @Adet,
+        BirimFiyat = @BirimFiyat
+    WHERE DetayID = @DetayID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_SatisDetaylari_Sil
+    @DetayID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.SatisDetaylari WHERE DetayID = @DetayID;
+END
+GO
+
+/* ===================== STOK HAREKET LOG ===================== */
+/* Log kayitlari normalde trigger ile olusur. Yonetim ekraninda
+   listeleme/silme ve manuel duzeltme ihtiyaci icin CRUD tanimlanmistir. */
+CREATE PROCEDURE dbo.sp_StokHareketLog_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT
+        l.LogID, l.UrunID, u.UrunAdi,
+        l.EskiStok, l.YeniStok, l.HareketTipi, l.Adet, l.Tarih, l.Aciklama
+    FROM dbo.StokHareketLog l
+    INNER JOIN dbo.Urunler u ON l.UrunID = u.UrunID
+    ORDER BY l.LogID DESC;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_StokHareketLog_Ekle
+    @UrunID      INT,
+    @EskiStok    INT,
+    @YeniStok    INT,
+    @HareketTipi NVARCHAR(30),
+    @Adet        INT,
+    @Tarih       DATETIME,
+    @Aciklama    NVARCHAR(200) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.StokHareketLog (UrunID, EskiStok, YeniStok, HareketTipi, Adet, Tarih, Aciklama)
+    VALUES (@UrunID, @EskiStok, @YeniStok, @HareketTipi, @Adet, @Tarih, @Aciklama);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_StokHareketLog_Guncelle
+    @LogID       INT,
+    @UrunID      INT,
+    @EskiStok    INT,
+    @YeniStok    INT,
+    @HareketTipi NVARCHAR(30),
+    @Adet        INT,
+    @Tarih       DATETIME,
+    @Aciklama    NVARCHAR(200) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.StokHareketLog
+    SET UrunID      = @UrunID,
+        EskiStok    = @EskiStok,
+        YeniStok    = @YeniStok,
+        HareketTipi = @HareketTipi,
+        Adet        = @Adet,
+        Tarih       = @Tarih,
+        Aciklama    = @Aciklama
+    WHERE LogID = @LogID;
+END
+GO
+
+CREATE PROCEDURE dbo.sp_StokHareketLog_Sil
+    @LogID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.StokHareketLog WHERE LogID = @LogID;
+END
+GO
+---------------------------------------------------------------
+-- 7) VIEW'LAR (Tum listelemeler ve ozel sorgular VIEW olarak)
+---------------------------------------------------------------
+
+-- 7.1 Temel listeleme VIEW'lari
+CREATE VIEW dbo.vw_Kategoriler_Liste
+AS
+    SELECT KategoriID, KategoriAdi, Aciklama
+    FROM dbo.Kategoriler;
+GO
+
+CREATE VIEW dbo.vw_Markalar_Liste
+AS
+    SELECT MarkaID, MarkaAdi, Ulke
+    FROM dbo.Markalar;
+GO
+
+CREATE VIEW dbo.vw_Tedarikciler_Liste
+AS
+    SELECT TedarikciID, FirmaAdi, YetkiliKisi, Telefon, Email, Sehir
+    FROM dbo.Tedarikciler;
+GO
+
+CREATE VIEW dbo.vw_Musteriler_Liste
+AS
+    SELECT MusteriID, AdSoyad, Telefon, Email, KayitTarihi
+    FROM dbo.Musteriler;
+GO
+
+CREATE VIEW dbo.vw_Urunler_Detay
+AS
+    SELECT
+        u.UrunID, u.UrunAdi, u.Barkod,
+        u.KategoriID, k.KategoriAdi,
+        u.MarkaID,    m.MarkaAdi,
+        u.TedarikciID, t.FirmaAdi AS TedarikciAdi,
+        u.BirimFiyat, u.StokMiktari, u.AktifMi
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler  k ON u.KategoriID  = k.KategoriID
+    INNER JOIN dbo.Markalar     m ON u.MarkaID     = m.MarkaID
+    INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID;
+GO
+
+CREATE VIEW dbo.vw_Satislar_Detay
+AS
+    SELECT
+        s.SatisID, s.MusteriID, m.AdSoyad AS MusteriAdi,
+        s.SatisTarihi, s.ToplamTutar, s.OdemeTipi, s.KasiyerAdi
+    FROM dbo.Satislar s
+    INNER JOIN dbo.Musteriler m ON s.MusteriID = m.MusteriID;
+GO
+
+CREATE VIEW dbo.vw_SatisDetaylari_Detay
+AS
+    SELECT
+        sd.DetayID, sd.SatisID, sd.UrunID,
+        u.UrunAdi,
+        k.KategoriAdi,
+        mr.MarkaAdi,
+        sd.Adet, sd.BirimFiyat, sd.SatirToplam
+    FROM dbo.SatisDetaylari sd
+    INNER JOIN dbo.Urunler     u  ON sd.UrunID   = u.UrunID
+    INNER JOIN dbo.Kategoriler k  ON u.KategoriID = k.KategoriID
+    INNER JOIN dbo.Markalar    mr ON u.MarkaID    = mr.MarkaID;
+GO
+
+CREATE VIEW dbo.vw_StokHareketLog_Detay
+AS
+    SELECT
+        l.LogID, l.UrunID, u.UrunAdi,
+        l.EskiStok, l.YeniStok, l.HareketTipi, l.Adet, l.Tarih, l.Aciklama
+    FROM dbo.StokHareketLog l
+    INNER JOIN dbo.Urunler u ON l.UrunID = u.UrunID;
+GO
+
+-- 7.2 Ozel is mantigi VIEW'lari
+
+-- En pahali 10 urun
+CREATE VIEW dbo.vw_EnPahaliUrunler
+AS
+    SELECT TOP 10
+        u.UrunID, u.UrunAdi, u.Barkod,
+        k.KategoriAdi, m.MarkaAdi,
+        u.BirimFiyat, u.StokMiktari
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
+    INNER JOIN dbo.Markalar    m ON u.MarkaID    = m.MarkaID
+    WHERE u.AktifMi = 1
+    ORDER BY u.BirimFiyat DESC;
+GO
+
+-- En cok alisveris yapan musteriler (toplam harcama ve islem sayisi)
+CREATE VIEW dbo.vw_EnCokAlisverisYapanMusteriler
+AS
+    SELECT TOP 10
+        m.MusteriID,
+        m.AdSoyad,
+        COUNT(s.SatisID)        AS AlisverisSayisi,
+        SUM(s.ToplamTutar)      AS ToplamHarcama,
+        AVG(s.ToplamTutar)      AS OrtalamaSepetTutari,
+        MAX(s.SatisTarihi)      AS SonAlisverisTarihi
+    FROM dbo.Musteriler m
+    INNER JOIN dbo.Satislar s ON m.MusteriID = s.MusteriID
+    GROUP BY m.MusteriID, m.AdSoyad
+    ORDER BY ToplamHarcama DESC;
+GO
+
+-- Kategori bazli satis ozeti
+CREATE VIEW dbo.vw_KategoriBazliSatisOzeti
+AS
+    SELECT
+        k.KategoriID,
+        k.KategoriAdi,
+        COUNT(DISTINCT sd.SatisID) AS SatisSayisi,
+        SUM(sd.Adet)               AS ToplamSatilanAdet,
+        SUM(sd.SatirToplam)        AS ToplamCiro
+    FROM dbo.Kategoriler k
+    INNER JOIN dbo.Urunler u       ON k.KategoriID = u.KategoriID
+    INNER JOIN dbo.SatisDetaylari sd ON u.UrunID    = sd.UrunID
+    GROUP BY k.KategoriID, k.KategoriAdi;
+GO
+
+-- Marka bazli stok durumu
+CREATE VIEW dbo.vw_MarkaBazliStokDurumu
+AS
+    SELECT
+        m.MarkaID,
+        m.MarkaAdi,
+        COUNT(u.UrunID)        AS UrunCesidi,
+        SUM(u.StokMiktari)     AS ToplamStok,
+        SUM(u.StokMiktari * u.BirimFiyat) AS StokDegeriTL
+    FROM dbo.Markalar m
+    INNER JOIN dbo.Urunler u ON m.MarkaID = u.MarkaID
+    GROUP BY m.MarkaID, m.MarkaAdi;
+GO
+
+-- Kritik stok urunleri (stok 50 ve altinda)
+CREATE VIEW dbo.vw_KritikStokUrunleri
+AS
+    SELECT
+        u.UrunID, u.UrunAdi, u.Barkod,
+        k.KategoriAdi, m.MarkaAdi,
+        t.FirmaAdi AS TedarikciAdi, t.Telefon AS TedarikciTelefon,
+        u.StokMiktari, u.BirimFiyat
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler  k ON u.KategoriID  = k.KategoriID
+    INNER JOIN dbo.Markalar     m ON u.MarkaID     = m.MarkaID
+    INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID
+    WHERE u.StokMiktari <= 50 AND u.AktifMi = 1;
+GO
+
+-- Aylik satis ozeti
+CREATE VIEW dbo.vw_AylikSatisOzeti
+AS
+    SELECT
+        YEAR(SatisTarihi)  AS Yil,
+        MONTH(SatisTarihi) AS Ay,
+        DATENAME(MONTH, SatisTarihi) AS AyAdi,
+        COUNT(SatisID)     AS SatisAdedi,
+        SUM(ToplamTutar)   AS ToplamCiro,
+        AVG(ToplamTutar)   AS OrtalamaSepet
+    FROM dbo.Satislar
+    GROUP BY YEAR(SatisTarihi), MONTH(SatisTarihi), DATENAME(MONTH, SatisTarihi);
+GO
+
+---------------------------------------------------------------
+-- 8) OZEL SORGULAR (Raporlama / calistirip kontrol etmek icin)
+--    Ayni sorgular yukarida VIEW olarak da olusturuldu.
+---------------------------------------------------------------
+
+-- 8.1 En pahali urunler
+SELECT * FROM dbo.vw_EnPahaliUrunler ORDER BY BirimFiyat DESC;
+
+-- 8.2 En cok alisveris yapan musteriler
+SELECT * FROM dbo.vw_EnCokAlisverisYapanMusteriler ORDER BY ToplamHarcama DESC;
+
+-- 8.3 Kategori bazli toplam satis / ciro
+SELECT * FROM dbo.vw_KategoriBazliSatisOzeti ORDER BY ToplamCiro DESC;
+
+-- 8.4 Marka bazli stok durumu
+SELECT * FROM dbo.vw_MarkaBazliStokDurumu ORDER BY StokDegeriTL DESC;
+
+-- 8.5 Kritik stoktaki urunler (50 ve alti)
+SELECT * FROM dbo.vw_KritikStokUrunleri ORDER BY StokMiktari ASC;
+
+-- 8.6 Aylik satis ozeti
+SELECT * FROM dbo.vw_AylikSatisOzeti ORDER BY Yil, Ay;
+
+-- 8.7 Ek: Belirli tarihte satilan urunlerin detayi (join ornegi)
+SELECT
+    s.SatisID, s.SatisTarihi, m.AdSoyad,
+    u.UrunAdi, sd.Adet, sd.BirimFiyat, sd.SatirToplam,
+    s.OdemeTipi, s.KasiyerAdi
+FROM dbo.Satislar s
+INNER JOIN dbo.Musteriler m      ON s.MusteriID = m.MusteriID
+INNER JOIN dbo.SatisDetaylari sd ON s.SatisID   = sd.SatisID
+INNER JOIN dbo.Urunler u         ON sd.UrunID   = u.UrunID
+WHERE s.SatisTarihi >= '2026-04-01' AND s.SatisTarihi < '2026-05-01'
+ORDER BY s.SatisTarihi DESC;
+
+-- 8.8 Ek: Hic satisi olmayan urunler (LEFT JOIN / stokta bekleyen)
+SELECT
+    u.UrunID, u.UrunAdi, k.KategoriAdi, u.StokMiktari, u.BirimFiyat
+FROM dbo.Urunler u
+INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
+LEFT JOIN dbo.SatisDetaylari sd ON u.UrunID = sd.UrunID
+WHERE sd.DetayID IS NULL
+ORDER BY u.StokMiktari DESC;
+GO
+
+---------------------------------------------------------------
+-- 9) HIZLI KONTROL SORGULARI
+---------------------------------------------------------------
+SELECT 'Kategoriler' AS Tablo, COUNT(*) AS KayitSayisi FROM dbo.Kategoriler
+UNION ALL SELECT 'Markalar', COUNT(*) FROM dbo.Markalar
+UNION ALL SELECT 'Tedarikciler', COUNT(*) FROM dbo.Tedarikciler
+UNION ALL SELECT 'Musteriler', COUNT(*) FROM dbo.Musteriler
+UNION ALL SELECT 'Urunler', COUNT(*) FROM dbo.Urunler
+UNION ALL SELECT 'Satislar', COUNT(*) FROM dbo.Satislar
+UNION ALL SELECT 'SatisDetaylari', COUNT(*) FROM dbo.SatisDetaylari
+UNION ALL SELECT 'StokHareketLog', COUNT(*) FROM dbo.StokHareketLog;
+GO
+
+-- Trigger kontrolu: loglar olusmus mu?
+SELECT TOP 10 * FROM dbo.vw_StokHareketLog_Detay ORDER BY LogID DESC;
+GO
