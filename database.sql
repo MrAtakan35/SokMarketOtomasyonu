@@ -6,9 +6,10 @@
    Icerik:
    - Veritabani ve tablo olusturma (8 tablo, 3NF, tumu FK iliskili)
    - Index tanimlari
-   - Trigger'lar (stok azaltma/iade + stok hareket logu)
+   - Trigger'lar (stok azaltma/iade/guncelleme + stok hareket logu + satis toplami)
    - Ornek veriler (INSERT)
    - Her tablo icin CRUD Stored Procedure'leri (4x8=32)
+   - usp_SatisYap: satisi tek islemde (transaction) kaydeden prosedur
    - Ozel sorgular ve VIEW'lar
 
    NOT: Script tek parca halinde calistirilabilir.
@@ -63,6 +64,11 @@ FROM sys.procedures p
 JOIN sys.schemas s ON p.schema_id = s.schema_id
 WHERE s.name = 'dbo' AND p.name LIKE 'sp_%';
 IF (@sql <> N'') EXEC sp_executesql @sql;
+GO
+
+-- Satis proseduru ve kullandigi tablo tipi (once prosedur, sonra tip)
+IF OBJECT_ID('dbo.usp_SatisYap', 'P') IS NOT NULL DROP PROCEDURE dbo.usp_SatisYap;
+IF TYPE_ID(N'dbo.SatisSatirListesi') IS NOT NULL DROP TYPE dbo.SatisSatirListesi;
 GO
 
 -- Tablolar (bagimlilik sirasina gore - cocuktan ebeveyne)
@@ -236,10 +242,12 @@ BEGIN
     SET NOCOUNT ON;
 
     -- Stok yetersizse islemi iptal et (veri butunlugu)
+    -- Ayni urun birden fazla satirda olabilir, bu yuzden adetler toplanir.
     IF EXISTS (
         SELECT 1
         FROM dbo.Urunler u
-        INNER JOIN inserted i ON u.UrunID = i.UrunID
+        INNER JOIN (SELECT UrunID, SUM(Adet) AS Adet FROM inserted GROUP BY UrunID) i
+            ON u.UrunID = i.UrunID
         WHERE u.StokMiktari < i.Adet
     )
     BEGIN
@@ -252,8 +260,8 @@ BEGIN
     INSERT INTO dbo.StokHareketLog (UrunID, EskiStok, YeniStok, HareketTipi, Adet, Tarih, Aciklama)
     SELECT
         i.UrunID,
-        u.StokMiktari AS EskiStok,
-        u.StokMiktari - i.Adet AS YeniStok,
+        u.StokMiktari - SUM(i.Adet) OVER (PARTITION BY i.UrunID ORDER BY i.DetayID ROWS UNBOUNDED PRECEDING) + i.Adet AS EskiStok,
+        u.StokMiktari - SUM(i.Adet) OVER (PARTITION BY i.UrunID ORDER BY i.DetayID ROWS UNBOUNDED PRECEDING) AS YeniStok,
         N'SATIS',
         i.Adet,
         GETDATE(),
@@ -265,7 +273,8 @@ BEGIN
     UPDATE u
     SET u.StokMiktari = u.StokMiktari - i.Adet
     FROM dbo.Urunler u
-    INNER JOIN inserted i ON u.UrunID = i.UrunID;
+    INNER JOIN (SELECT UrunID, SUM(Adet) AS Adet FROM inserted GROUP BY UrunID) i
+        ON u.UrunID = i.UrunID;
 END
 GO
 
@@ -281,8 +290,8 @@ BEGIN
     INSERT INTO dbo.StokHareketLog (UrunID, EskiStok, YeniStok, HareketTipi, Adet, Tarih, Aciklama)
     SELECT
         d.UrunID,
-        u.StokMiktari AS EskiStok,
-        u.StokMiktari + d.Adet AS YeniStok,
+        u.StokMiktari + SUM(d.Adet) OVER (PARTITION BY d.UrunID ORDER BY d.DetayID ROWS UNBOUNDED PRECEDING) - d.Adet AS EskiStok,
+        u.StokMiktari + SUM(d.Adet) OVER (PARTITION BY d.UrunID ORDER BY d.DetayID ROWS UNBOUNDED PRECEDING) AS YeniStok,
         N'IADE',
         d.Adet,
         GETDATE(),
@@ -293,7 +302,81 @@ BEGIN
     UPDATE u
     SET u.StokMiktari = u.StokMiktari + d.Adet
     FROM dbo.Urunler u
-    INNER JOIN deleted d ON u.UrunID = d.UrunID;
+    INNER JOIN (SELECT UrunID, SUM(Adet) AS Adet FROM deleted GROUP BY UrunID) d
+        ON u.UrunID = d.UrunID;
+END
+GO
+
+/* TRIGGER 3: Satis detayi guncellendiginde (adet veya urun degisirse)
+   aradaki farki stoga yansit ve log yaz. */
+CREATE TRIGGER dbo.trg_SatisDetay_StokGuncelle
+ON dbo.SatisDetaylari
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Urun bazinda net fark: eski adet stoga doner (+), yeni adet stoktan cikar (-)
+    DECLARE @Fark TABLE (UrunID INT PRIMARY KEY, Fark INT NOT NULL);
+
+    INSERT INTO @Fark (UrunID, Fark)
+    SELECT UrunID, SUM(Adet)
+    FROM (
+        SELECT UrunID, Adet FROM deleted
+        UNION ALL
+        SELECT UrunID, -Adet FROM inserted
+    ) x
+    GROUP BY UrunID
+    HAVING SUM(Adet) <> 0;
+
+    IF EXISTS (
+        SELECT 1
+        FROM dbo.Urunler u
+        INNER JOIN @Fark f ON f.UrunID = u.UrunID
+        WHERE u.StokMiktari + f.Fark < 0
+    )
+    BEGIN
+        RAISERROR(N'Yetersiz stok! Guncelleme iptal edildi.', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
+
+    INSERT INTO dbo.StokHareketLog (UrunID, EskiStok, YeniStok, HareketTipi, Adet, Tarih, Aciklama)
+    SELECT
+        f.UrunID,
+        u.StokMiktari,
+        u.StokMiktari + f.Fark,
+        CASE WHEN f.Fark < 0 THEN N'SATIS' ELSE N'IADE' END,
+        ABS(f.Fark),
+        GETDATE(),
+        N'Satis detayi guncellendi'
+    FROM @Fark f
+    INNER JOIN dbo.Urunler u ON u.UrunID = f.UrunID;
+
+    UPDATE u
+    SET u.StokMiktari = u.StokMiktari + f.Fark
+    FROM dbo.Urunler u
+    INNER JOIN @Fark f ON f.UrunID = u.UrunID;
+END
+GO
+
+/* TRIGGER 4: Satis detayi degistiginde satisin ToplamTutar alanini
+   satirlardan yeniden hesapla. Toplam elle girilmez. */
+CREATE TRIGGER dbo.trg_SatisDetay_ToplamHesapla
+ON dbo.SatisDetaylari
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE s
+    SET s.ToplamTutar = ISNULL((SELECT SUM(sd.SatirToplam)
+                                FROM dbo.SatisDetaylari sd
+                                WHERE sd.SatisID = s.SatisID), 0)
+    FROM dbo.Satislar s
+    WHERE s.SatisID IN (SELECT SatisID FROM inserted
+                        UNION
+                        SELECT SatisID FROM deleted);
 END
 GO
 ---------------------------------------------------------------
@@ -364,7 +447,7 @@ INSERT INTO dbo.Urunler (UrunAdi, Barkod, KategoriID, MarkaID, TedarikciID, Biri
 GO
 
 INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, ToplamTutar, OdemeTipi, KasiyerAdi) VALUES
-(1, '2026-04-01 10:15:00', 244.80, N'Nakit',       N'Ayse K.'),
+(1, '2026-04-01 10:15:00', 254.70,N'Nakit',       N'Ayse K.'),
 (2, '2026-04-05 14:30:00', 297.30, N'Kredi Karti', N'Mehmet T.'),
 (3, '2026-04-10 18:45:00', 214.80, N'Banka Karti', N'Ayse K.'),
 (1, '2026-04-12 09:20:00', 359.70, N'Nakit',       N'Fatma S.'),
@@ -685,14 +768,14 @@ GO
 CREATE PROCEDURE dbo.sp_Satislar_Ekle
     @MusteriID   INT,
     @SatisTarihi DATETIME,
-    @ToplamTutar DECIMAL(12,2),
+    @ToplamTutar DECIMAL(12,2) = NULL, -- kullanilmaz, toplam trigger ile hesaplanir
     @OdemeTipi   NVARCHAR(30),
     @KasiyerAdi  NVARCHAR(80)
 AS
 BEGIN
     SET NOCOUNT ON;
-    INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, ToplamTutar, OdemeTipi, KasiyerAdi)
-    VALUES (@MusteriID, @SatisTarihi, @ToplamTutar, @OdemeTipi, @KasiyerAdi);
+    INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, OdemeTipi, KasiyerAdi)
+    VALUES (@MusteriID, @SatisTarihi, @OdemeTipi, @KasiyerAdi);
     SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniID;
 END
 GO
@@ -701,7 +784,7 @@ CREATE PROCEDURE dbo.sp_Satislar_Guncelle
     @SatisID     INT,
     @MusteriID   INT,
     @SatisTarihi DATETIME,
-    @ToplamTutar DECIMAL(12,2),
+    @ToplamTutar DECIMAL(12,2) = NULL, -- kullanilmaz, toplam trigger ile hesaplanir
     @OdemeTipi   NVARCHAR(30),
     @KasiyerAdi  NVARCHAR(80)
 AS
@@ -710,7 +793,6 @@ BEGIN
     UPDATE dbo.Satislar
     SET MusteriID   = @MusteriID,
         SatisTarihi = @SatisTarihi,
-        ToplamTutar = @ToplamTutar,
         OdemeTipi   = @OdemeTipi,
         KasiyerAdi  = @KasiyerAdi
     WHERE SatisID = @SatisID;
@@ -763,9 +845,7 @@ CREATE PROCEDURE dbo.sp_SatisDetaylari_Guncelle
 AS
 BEGIN
     SET NOCOUNT ON;
-    /* Not: Stok hareketi INSERT/DELETE trigger'lari ile yonetilir.
-       Guncelleme senaryosu icin once eski kayit silinip yenisi eklenmesi
-       is kuralina daha uygundur; burada basit guncelleme saglanmistir. */
+    -- Stok farki ve satis toplami UPDATE trigger'lari ile otomatik guncellenir.
     UPDATE dbo.SatisDetaylari
     SET SatisID    = @SatisID,
         UrunID     = @UrunID,
@@ -847,6 +927,69 @@ AS
 BEGIN
     SET NOCOUNT ON;
     DELETE FROM dbo.StokHareketLog WHERE LogID = @LogID;
+END
+GO
+/* ===================== SATIS YAP ===================== */
+/* Satisi ve tum satirlarini tek transaction icinde kaydeder.
+   Fiyat Urunler tablosundan alinir. Herhangi bir hata olursa hicbir sey kaydedilmez.
+
+   Kullanim:
+     DECLARE @Sepet dbo.SatisSatirListesi;
+     INSERT INTO @Sepet (UrunID, Adet) VALUES (1, 2), (4, 1);
+     EXEC dbo.usp_SatisYap @MusteriID = 1, @OdemeTipi = N'Nakit',
+                           @KasiyerAdi = N'Ayse K.', @Satirlar = @Sepet;
+*/
+CREATE TYPE dbo.SatisSatirListesi AS TABLE (
+    UrunID INT NOT NULL,
+    Adet   INT NOT NULL CHECK (Adet > 0)
+);
+GO
+
+CREATE PROCEDURE dbo.usp_SatisYap
+    @MusteriID  INT,
+    @OdemeTipi  NVARCHAR(30),
+    @KasiyerAdi NVARCHAR(80),
+    @Satirlar   dbo.SatisSatirListesi READONLY
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRY
+        IF NOT EXISTS (SELECT 1 FROM @Satirlar)
+            THROW 50001, N'Sepet bos, satis yapilamaz.', 1;
+
+        IF EXISTS (
+            SELECT 1
+            FROM @Satirlar s
+            LEFT JOIN dbo.Urunler u ON u.UrunID = s.UrunID AND u.AktifMi = 1
+            WHERE u.UrunID IS NULL
+        )
+            THROW 50002, N'Sepette bulunmayan veya satisa kapali urun var.', 1;
+
+        BEGIN TRANSACTION;
+
+        INSERT INTO dbo.Satislar (MusteriID, OdemeTipi, KasiyerAdi)
+        VALUES (@MusteriID, @OdemeTipi, @KasiyerAdi);
+
+        DECLARE @SatisID INT = SCOPE_IDENTITY();
+
+        -- Stok dusme ve toplam hesaplama trigger'lar tarafindan yapilir
+        INSERT INTO dbo.SatisDetaylari (SatisID, UrunID, Adet, BirimFiyat)
+        SELECT @SatisID, s.UrunID, s.Adet, u.BirimFiyat
+        FROM @Satirlar s
+        INNER JOIN dbo.Urunler u ON u.UrunID = s.UrunID;
+
+        COMMIT TRANSACTION;
+
+        SELECT SatisID, ToplamTutar
+        FROM dbo.Satislar
+        WHERE SatisID = @SatisID;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
 END
 GO
 ---------------------------------------------------------------
