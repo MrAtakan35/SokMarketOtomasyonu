@@ -62,7 +62,8 @@ DECLARE @sql NVARCHAR(MAX) = N'';
 SELECT @sql += N'DROP PROCEDURE ' + QUOTENAME(s.name) + N'.' + QUOTENAME(p.name) + N';'
 FROM sys.procedures p
 JOIN sys.schemas s ON p.schema_id = s.schema_id
-WHERE s.name = 'dbo' AND p.name LIKE 'sp_%';
+WHERE s.name = 'dbo' AND p.name LIKE 'sp_%'
+  AND p.name NOT LIKE '%diagram%'; -- SSMS diyagram prosedurlerine dokunma
 IF (@sql <> N'') EXEC sp_executesql @sql;
 GO
 
