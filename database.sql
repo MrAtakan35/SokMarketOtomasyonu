@@ -476,6 +476,110 @@ INSERT INTO dbo.SatisDetaylari (SatisID, UrunID, Adet, BirimFiyat) VALUES
 (6, 10, 2, 18.90),  -- Eti Negro
 (6, 6, 1, 22.10);   -- Makarna
 GO
+
+-- EK ORNEK VERILER BASLANGIC
+-- Kayitlar ID yerine ad / barkod / e-posta ile eslestirilir.
+INSERT INTO dbo.Kategoriler (KategoriAdi, Aciklama) VALUES
+(N'Dondurma',        N'Dondurma ve dondurulmus tatlilar'),
+(N'Bebek Urunleri',  N'Bebek bezi, islak mendil, mama'),
+(N'Ekmek ve Unlu Mamul', N'Ekmek, simit, kek'),
+(N'Ev ve Mutfak',    N'Mutfak gerecleri, pil, ampul');
+
+INSERT INTO dbo.Markalar (MarkaAdi, Ulke) VALUES
+(N'Pinar',     N'Turkiye'),
+(N'Torku',     N'Turkiye'),
+(N'Algida',    N'Turkiye'),
+(N'Erikli',    N'Turkiye'),
+(N'Uno',       N'Turkiye'),
+(N'Selpak',    N'Turkiye'),
+(N'Prima',     N'Amerika'),
+(N'Nescafe',   N'Isvicre');
+
+INSERT INTO dbo.Tedarikciler (FirmaAdi, YetkiliKisi, Telefon, Email, Sehir) VALUES
+(N'Ornek Icecek Dagitim',  N'Ali Ornek',   N'02120000001', N'icecek@example.com', N'Istanbul'),
+(N'Ornek Unlu Mamuller',   N'Ayla Ornek',  N'03120000002', N'unlu@example.com',   N'Ankara'),
+(N'Ornek Bebek Urunleri',  N'Can Ornek',   N'02320000003', N'bebek@example.com',  N'Izmir'),
+(N'Ornek Soguk Zincir',    N'Derya Ornek', N'02240000004', N'soguk@example.com',  N'Bursa');
+
+INSERT INTO dbo.Musteriler (AdSoyad, Telefon, Email, KayitTarihi) VALUES
+(N'Burak Aslan',   N'05000000007', N'burak@example.com',  '2026-03-22'),
+(N'Selin Koc',     N'05000000008', N'selin@example.com',  '2026-04-02'),
+(N'Emre Arslan',   N'05000000009', N'emre@example.com',   '2026-04-09'),
+(N'Merve Polat',   N'05000000010', N'merve@example.com',  '2026-04-16'),
+(N'Kerem Yildiz',  N'05000000011', N'kerem@example.com',  '2026-04-20'),
+(N'Derya Kurt',    N'05000000012', N'derya@example.com',  '2026-04-27'),
+(N'Onur Ozkan',    N'05000000013', N'onur@example.com',   '2026-05-03'),
+(N'Gizem Acar',    N'05000000014', N'gizem@example.com',  '2026-05-08'),
+(N'Tolga Sen',     N'05000000015', N'tolga@example.com',  '2026-05-11'),
+(N'Ece Gunes',     N'05000000016', N'ece@example.com',    '2026-05-19');
+
+INSERT INTO dbo.Urunler (UrunAdi, Barkod, KategoriID, MarkaID, TedarikciID, BirimFiyat, StokMiktari)
+SELECT v.UrunAdi, v.Barkod, k.KategoriID, m.MarkaID, t.TedarikciID, v.Fiyat, v.Stok
+FROM (VALUES
+    (N'Pinar Labne 400 gr',        N'2000000000001', N'Sut ve Kahvaltilik',  N'Pinar',   N'soguk@example.com',  69.90,  55),
+    (N'Pinar Kasar Peyniri 400 gr',N'2000000000002', N'Sut ve Kahvaltilik',  N'Pinar',   N'soguk@example.com', 129.90,  35),
+    (N'Torku Toz Seker 1 Kg',      N'2000000000003', N'Temel Gida',          N'Torku',   N'unlu@example.com',   42.50, 140),
+    (N'Torku Banada 350 gr',       N'2000000000004', N'Sut ve Kahvaltilik',  N'Torku',   N'unlu@example.com',   74.90,  60),
+    (N'Algida Maras Usulu 500 ml', N'2000000000005', N'Dondurma',            N'Algida',  N'soguk@example.com',  99.90,  40),
+    (N'Algida Cornetto',           N'2000000000006', N'Dondurma',            N'Algida',  N'soguk@example.com',  35.00, 120),
+    (N'Erikli Su 5 Lt',            N'2000000000007', N'Icecekler',           N'Erikli',  N'icecek@example.com', 34.90, 200),
+    (N'Erikli Su 6x1.5 Lt',        N'2000000000008', N'Icecekler',           N'Erikli',  N'icecek@example.com', 69.90,  90),
+    (N'Nescafe Classic 100 gr',    N'2000000000009', N'Icecekler',           N'Nescafe', N'icecek@example.com',149.90,  45),
+    (N'Uno Tost Ekmegi',           N'2000000000010', N'Ekmek ve Unlu Mamul', N'Uno',     N'unlu@example.com',   44.90,  70),
+    (N'Uno Hamburger Ekmegi',      N'2000000000011', N'Ekmek ve Unlu Mamul', N'Uno',     N'unlu@example.com',   39.90,  30),
+    (N'Eti Popkek 60 gr',          N'2000000000012', N'Ekmek ve Unlu Mamul', N'Eti',     N'unlu@example.com',   12.50, 160),
+    (N'Ulker Krispi 150 gr',       N'2000000000013', N'Atistirmalik',        N'Ulker',   N'unlu@example.com',   29.90, 110),
+    (N'Selpak Tuvalet Kagidi 16li',N'2000000000014', N'Kisisel Bakim',       N'Selpak',  N'bebek@example.com', 159.90,  50),
+    (N'Selpak Pecete 100lu',       N'2000000000015', N'Kisisel Bakim',       N'Selpak',  N'bebek@example.com',  24.90,  95),
+    (N'Prima Bebek Bezi 4 Numara', N'2000000000016', N'Bebek Urunleri',      N'Prima',   N'bebek@example.com', 349.90,  25),
+    (N'Prima Islak Mendil',        N'2000000000017', N'Bebek Urunleri',      N'Prima',   N'bebek@example.com',  49.90,  80),
+    (N'Solo Bulasik Sungeri 5li',  N'2000000000018', N'Ev ve Mutfak',        N'Solo',    N'bebek@example.com',  34.90,  65),
+    (N'Dost Kirmizi Mercimek 1 Kg',N'2000000000019', N'Temel Gida',          N'Dost',    N'unlu@example.com',   59.90,  85),
+    (N'Mis Ayran 1 Lt',            N'2000000000020', N'Icecekler',           N'Mis',     N'soguk@example.com',  36.90, 100)
+) v (UrunAdi, Barkod, Kategori, Marka, TedarikciEmail, Fiyat, Stok)
+INNER JOIN dbo.Kategoriler  k ON k.KategoriAdi = v.Kategori
+INNER JOIN dbo.Markalar     m ON m.MarkaAdi    = v.Marka
+INNER JOIN dbo.Tedarikciler t ON t.Email       = v.TedarikciEmail;
+
+INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, OdemeTipi, KasiyerAdi)
+SELECT m.MusteriID, v.Tarih, v.Odeme, v.Kasiyer
+FROM (VALUES
+    (N'burak@example.com', CAST('2026-05-02T09:40:00' AS DATETIME), N'Nakit',       N'Ayse K.'),
+    (N'selin@example.com', '2026-05-04T13:15:00', N'Kredi Karti', N'Mehmet T.'),
+    (N'emre@example.com',  '2026-05-07T17:50:00', N'Banka Karti', N'Fatma S.'),
+    (N'merve@example.com', '2026-05-09T11:05:00', N'Kredi Karti', N'Ayse K.'),
+    (N'kerem@example.com', '2026-05-12T19:20:00', N'Nakit',       N'Mehmet T.'),
+    (N'derya@example.com', '2026-05-15T10:30:00', N'Kredi Karti', N'Fatma S.'),
+    (N'onur@example.com',  '2026-05-18T14:45:00', N'Banka Karti', N'Ayse K.'),
+    (N'gizem@example.com', '2026-05-22T16:00:00', N'Nakit',       N'Mehmet T.'),
+    (N'tolga@example.com', '2026-05-27T12:25:00', N'Kredi Karti', N'Fatma S.'),
+    (N'ece@example.com',   '2026-06-01T18:10:00', N'Banka Karti', N'Ayse K.'),
+    (N'selin@example.com', '2026-06-05T09:55:00', N'Nakit',       N'Mehmet T.'),
+    (N'burak@example.com', '2026-06-09T15:35:00', N'Kredi Karti', N'Fatma S.')
+) v (Email, Tarih, Odeme, Kasiyer)
+INNER JOIN dbo.Musteriler m ON m.Email = v.Email;
+
+-- Stok dusumu ve satis toplami trigger'lar ile yapilir
+INSERT INTO dbo.SatisDetaylari (SatisID, UrunID, Adet, BirimFiyat)
+SELECT s.SatisID, u.UrunID, v.Adet, u.BirimFiyat
+FROM (VALUES
+    (CAST('2026-05-02T09:40:00' AS DATETIME), N'2000000000010', 2), ('2026-05-02T09:40:00', N'2000000000001', 1),
+    ('2026-05-04T13:15:00', N'2000000000016', 1), ('2026-05-04T13:15:00', N'2000000000017', 3),
+    ('2026-05-07T17:50:00', N'2000000000007', 4), ('2026-05-07T17:50:00', N'2000000000013', 2),
+    ('2026-05-09T11:05:00', N'2000000000009', 1), ('2026-05-09T11:05:00', N'2000000000003', 2),
+    ('2026-05-12T19:20:00', N'2000000000006', 5), ('2026-05-12T19:20:00', N'2000000000005', 1),
+    ('2026-05-15T10:30:00', N'2000000000002', 1), ('2026-05-15T10:30:00', N'2000000000004', 1),
+    ('2026-05-18T14:45:00', N'2000000000014', 1), ('2026-05-18T14:45:00', N'2000000000015', 4),
+    ('2026-05-22T16:00:00', N'2000000000011', 2), ('2026-05-22T16:00:00', N'2000000000020', 3),
+    ('2026-05-27T12:25:00', N'2000000000019', 2), ('2026-05-27T12:25:00', N'2000000000018', 1),
+    ('2026-06-01T18:10:00', N'2000000000008', 2), ('2026-06-01T18:10:00', N'2000000000012', 6),
+    ('2026-06-05T09:55:00', N'2000000000010', 1), ('2026-06-05T09:55:00', N'2000000000020', 2),
+    ('2026-06-09T15:35:00', N'2000000000016', 1), ('2026-06-09T15:35:00', N'2000000000007', 3)
+) v (Tarih, Barkod, Adet)
+INNER JOIN dbo.Satislar s ON s.SatisTarihi = v.Tarih
+INNER JOIN dbo.Urunler  u ON u.Barkod      = v.Barkod;
+-- EK ORNEK VERILER BITIS
+GO
 ---------------------------------------------------------------
 -- 6) STORED PROCEDURE'LER (CRUD) - Her tablo icin 4 adet
 --    Toplam: 8 tablo x 4 islem = 32 SP
