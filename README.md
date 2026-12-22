@@ -14,6 +14,7 @@ MS SQL Server (T-SQL) veritabanı ve C# Windows Forms arayüzü ile hazırlanmı
 - Kritik stok, ciro, kasiyer ve ürün raporları (view)
 
 **Arayüz (Windows Forms)**
+- Koyu yan menü, özet paneli (ciro, stok değeri, kritik stok kartları, aylık ve kategori grafikleri)
 - Satış Yap: sepete ürün ekleme, satış fişi
 - Mal Kabul: tedarikçiden stok girişi, alım iptali
 - Raporlar: 12 rapor ve CSV olarak kaydetme
