@@ -223,10 +223,10 @@ namespace SokMarketOtomasyon
             foreach (Button dugme in pnlMenu.Controls.OfType<Button>())
             {
                 bool secili = int.Parse((string)dugme.Tag) == tabSekmeler.SelectedIndex;
-                dugme.BackColor = secili ? Color.FromArgb(255, 194, 14) : Color.FromArgb(17, 24, 39);
-                dugme.ForeColor = secili ? Color.FromArgb(17, 24, 39) : Color.FromArgb(209, 213, 219);
+                dugme.BackColor = secili ? Color.FromArgb(254, 243, 199) : Color.White;
+                dugme.ForeColor = secili ? Color.FromArgb(120, 53, 15) : Color.FromArgb(75, 85, 99);
                 dugme.Font = new Font("Segoe UI", 10F, secili ? FontStyle.Bold : FontStyle.Regular);
-                dugme.FlatAppearance.MouseOverBackColor = secili ? Color.FromArgb(255, 194, 14) : Color.FromArgb(31, 41, 55);
+                dugme.FlatAppearance.MouseOverBackColor = secili ? Color.FromArgb(254, 243, 199) : Color.FromArgb(241, 245, 249);
             }
         }
 
@@ -334,7 +334,7 @@ namespace SokMarketOtomasyon
                 lblDurum.Text = kritik == 0
                     ? "  Tüm ürünlerin stoğu yeterli."
                     : "  ⚠ Kritik stokta " + kritik + " ürün var (Raporlar → Kritik stok ürünleri).";
-                lblDurum.ForeColor = kritik == 0 ? Color.FromArgb(134, 239, 172) : Color.FromArgb(252, 165, 165);
+                lblDurum.ForeColor = kritik == 0 ? Color.FromArgb(22, 101, 52) : Color.FromArgb(185, 28, 28);
             }
             catch (SqlException)
             {

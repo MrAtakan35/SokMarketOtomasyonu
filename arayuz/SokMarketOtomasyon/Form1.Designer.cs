@@ -389,7 +389,7 @@
             // tabOzet
             this.tabOzet.Name = "tabOzet";
             this.tabOzet.Text = "Özet";
-            this.tabOzet.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabOzet.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabOzet.Padding = new System.Windows.Forms.Padding(14);
             this.tabOzet.UseVisualStyleBackColor = false;
             this.tabOzet.Location = new System.Drawing.Point(4, 26);
@@ -610,10 +610,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvKritik = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvKritik = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvKritik = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvKritik.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvKritik.ForeColor = System.Drawing.Color.White;
-            hs_dgvKritik.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvKritik.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvKritik.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvKritik.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvKritik.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvKritik.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvKritik.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvKritik.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvKritik.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -622,7 +622,7 @@
             ds_dgvKritik.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvKritik.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvKritik.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvKritik.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvKritik.BackColor = System.Drawing.Color.White;
             as_dgvKritik.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvKritik.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvKritik.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -670,10 +670,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSonSatis = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvSonSatis = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvSonSatis = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvSonSatis.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSonSatis.ForeColor = System.Drawing.Color.White;
-            hs_dgvSonSatis.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSonSatis.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvSonSatis.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSonSatis.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvSonSatis.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSonSatis.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvSonSatis.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvSonSatis.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvSonSatis.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -682,7 +682,7 @@
             ds_dgvSonSatis.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvSonSatis.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvSonSatis.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvSonSatis.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvSonSatis.BackColor = System.Drawing.Color.White;
             as_dgvSonSatis.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvSonSatis.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvSonSatis.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -730,7 +730,7 @@
             // tabSatis
             this.tabSatis.Name = "tabSatis";
             this.tabSatis.Text = "Satış Yap";
-            this.tabSatis.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabSatis.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabSatis.Padding = new System.Windows.Forms.Padding(14);
             this.tabSatis.UseVisualStyleBackColor = false;
             this.tabSatis.Location = new System.Drawing.Point(4, 26);
@@ -741,10 +741,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSepet = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvSepet = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvSepet = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvSepet.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSepet.ForeColor = System.Drawing.Color.White;
-            hs_dgvSepet.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSepet.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvSepet.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSepet.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvSepet.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSepet.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvSepet.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvSepet.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvSepet.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -753,7 +753,7 @@
             ds_dgvSepet.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvSepet.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvSepet.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvSepet.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvSepet.BackColor = System.Drawing.Color.White;
             as_dgvSepet.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvSepet.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvSepet.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -891,7 +891,7 @@
             this.btnSepeteEkle.Size = new System.Drawing.Size(312, 40);
             this.btnSepeteEkle.TabIndex = 10;
             this.btnSepeteEkle.Text = "Sepete Ekle";
-            this.btnSepeteEkle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSepeteEkle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnSepeteEkle.ForeColor = System.Drawing.Color.White;
             this.btnSepeteEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSepeteEkle.FlatAppearance.BorderSize = 0;
@@ -905,7 +905,7 @@
             this.btnSepettenCikar.Size = new System.Drawing.Size(312, 40);
             this.btnSepettenCikar.TabIndex = 11;
             this.btnSepettenCikar.Text = "Seçileni Sepetten Çıkar";
-            this.btnSepettenCikar.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnSepettenCikar.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnSepettenCikar.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnSepettenCikar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSepettenCikar.FlatAppearance.BorderSize = 0;
@@ -949,7 +949,7 @@
             // tabMal
             this.tabMal.Name = "tabMal";
             this.tabMal.Text = "Mal Kabul";
-            this.tabMal.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabMal.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabMal.Padding = new System.Windows.Forms.Padding(14);
             this.tabMal.UseVisualStyleBackColor = false;
             this.tabMal.Location = new System.Drawing.Point(4, 26);
@@ -960,10 +960,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMalGecmis = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvMalGecmis = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvMalGecmis = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvMalGecmis.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMalGecmis.ForeColor = System.Drawing.Color.White;
-            hs_dgvMalGecmis.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMalGecmis.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvMalGecmis.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMalGecmis.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvMalGecmis.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMalGecmis.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvMalGecmis.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvMalGecmis.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvMalGecmis.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -972,7 +972,7 @@
             ds_dgvMalGecmis.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvMalGecmis.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvMalGecmis.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvMalGecmis.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvMalGecmis.BackColor = System.Drawing.Color.White;
             as_dgvMalGecmis.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvMalGecmis.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvMalGecmis.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -1012,10 +1012,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMalSepet = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvMalSepet = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvMalSepet = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvMalSepet.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMalSepet.ForeColor = System.Drawing.Color.White;
-            hs_dgvMalSepet.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMalSepet.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvMalSepet.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMalSepet.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvMalSepet.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMalSepet.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvMalSepet.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvMalSepet.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvMalSepet.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -1024,7 +1024,7 @@
             ds_dgvMalSepet.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvMalSepet.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvMalSepet.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvMalSepet.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvMalSepet.BackColor = System.Drawing.Color.White;
             as_dgvMalSepet.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvMalSepet.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvMalSepet.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -1138,7 +1138,7 @@
             this.btnMalEkle.Size = new System.Drawing.Size(312, 40);
             this.btnMalEkle.TabIndex = 10;
             this.btnMalEkle.Text = "Alıma Ekle";
-            this.btnMalEkle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnMalEkle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnMalEkle.ForeColor = System.Drawing.Color.White;
             this.btnMalEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMalEkle.FlatAppearance.BorderSize = 0;
@@ -1152,7 +1152,7 @@
             this.btnMalCikar.Size = new System.Drawing.Size(312, 40);
             this.btnMalCikar.TabIndex = 11;
             this.btnMalCikar.Text = "Seçileni Alımdan Çıkar";
-            this.btnMalCikar.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnMalCikar.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnMalCikar.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnMalCikar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMalCikar.FlatAppearance.BorderSize = 0;
@@ -1180,8 +1180,8 @@
             this.btnMalIptal.Size = new System.Drawing.Size(312, 40);
             this.btnMalIptal.TabIndex = 13;
             this.btnMalIptal.Text = "Alt Listeden Seçili Alımı İptal Et";
-            this.btnMalIptal.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnMalIptal.ForeColor = System.Drawing.Color.White;
+            this.btnMalIptal.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnMalIptal.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnMalIptal.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMalIptal.FlatAppearance.BorderSize = 0;
             this.btnMalIptal.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1212,7 +1212,7 @@
             // tabRapor
             this.tabRapor.Name = "tabRapor";
             this.tabRapor.Text = "Raporlar";
-            this.tabRapor.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabRapor.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabRapor.Padding = new System.Windows.Forms.Padding(14);
             this.tabRapor.UseVisualStyleBackColor = false;
             this.tabRapor.Location = new System.Drawing.Point(4, 26);
@@ -1223,10 +1223,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvRapor = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvRapor = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvRapor = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvRapor.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvRapor.ForeColor = System.Drawing.Color.White;
-            hs_dgvRapor.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvRapor.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvRapor.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvRapor.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvRapor.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvRapor.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvRapor.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvRapor.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvRapor.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -1235,7 +1235,7 @@
             ds_dgvRapor.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvRapor.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvRapor.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvRapor.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvRapor.BackColor = System.Drawing.Color.White;
             as_dgvRapor.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvRapor.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvRapor.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -1293,8 +1293,8 @@
             this.btnRaporCsv.Size = new System.Drawing.Size(312, 40);
             this.btnRaporCsv.TabIndex = 10;
             this.btnRaporCsv.Text = "CSV Olarak Kaydet";
-            this.btnRaporCsv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnRaporCsv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnRaporCsv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnRaporCsv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnRaporCsv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRaporCsv.FlatAppearance.BorderSize = 0;
             this.btnRaporCsv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1311,7 +1311,7 @@
             // tabUrunler
             this.tabUrunler.Name = "tabUrunler";
             this.tabUrunler.Text = "Ürünler";
-            this.tabUrunler.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabUrunler.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabUrunler.Padding = new System.Windows.Forms.Padding(14);
             this.tabUrunler.UseVisualStyleBackColor = false;
             this.tabUrunler.Location = new System.Drawing.Point(4, 26);
@@ -1322,10 +1322,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvUrunler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvUrunler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvUrunler = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvUrunler.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvUrunler.ForeColor = System.Drawing.Color.White;
-            hs_dgvUrunler.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvUrunler.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvUrunler.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvUrunler.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvUrunler.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvUrunler.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvUrunler.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvUrunler.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvUrunler.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -1334,7 +1334,7 @@
             ds_dgvUrunler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvUrunler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvUrunler.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvUrunler.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvUrunler.BackColor = System.Drawing.Color.White;
             as_dgvUrunler.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvUrunler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvUrunler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -1518,7 +1518,7 @@
             this.btnUrunler_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnUrunler_Guncelle.TabIndex = 11;
             this.btnUrunler_Guncelle.Text = "Seçileni Güncelle";
-            this.btnUrunler_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnUrunler_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnUrunler_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnUrunler_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUrunler_Guncelle.FlatAppearance.BorderSize = 0;
@@ -1532,8 +1532,8 @@
             this.btnUrunler_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnUrunler_Sil.TabIndex = 12;
             this.btnUrunler_Sil.Text = "Seçileni Sil";
-            this.btnUrunler_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnUrunler_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnUrunler_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnUrunler_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnUrunler_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUrunler_Sil.FlatAppearance.BorderSize = 0;
             this.btnUrunler_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1546,7 +1546,7 @@
             this.btnUrunler_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnUrunler_Temizle.TabIndex = 13;
             this.btnUrunler_Temizle.Text = "Temizle";
-            this.btnUrunler_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnUrunler_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnUrunler_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnUrunler_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUrunler_Temizle.FlatAppearance.BorderSize = 0;
@@ -1560,8 +1560,8 @@
             this.btnUrunler_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnUrunler_Csv.TabIndex = 14;
             this.btnUrunler_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnUrunler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnUrunler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnUrunler_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnUrunler_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnUrunler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUrunler_Csv.FlatAppearance.BorderSize = 0;
             this.btnUrunler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1596,7 +1596,7 @@
             // tabKategoriler
             this.tabKategoriler.Name = "tabKategoriler";
             this.tabKategoriler.Text = "Kategoriler";
-            this.tabKategoriler.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabKategoriler.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabKategoriler.Padding = new System.Windows.Forms.Padding(14);
             this.tabKategoriler.UseVisualStyleBackColor = false;
             this.tabKategoriler.Location = new System.Drawing.Point(4, 26);
@@ -1607,10 +1607,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvKategoriler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvKategoriler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvKategoriler = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvKategoriler.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvKategoriler.ForeColor = System.Drawing.Color.White;
-            hs_dgvKategoriler.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvKategoriler.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvKategoriler.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvKategoriler.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvKategoriler.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvKategoriler.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvKategoriler.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvKategoriler.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvKategoriler.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -1619,7 +1619,7 @@
             ds_dgvKategoriler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvKategoriler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvKategoriler.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvKategoriler.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvKategoriler.BackColor = System.Drawing.Color.White;
             as_dgvKategoriler.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvKategoriler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvKategoriler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -1720,7 +1720,7 @@
             this.btnKategoriler_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnKategoriler_Guncelle.TabIndex = 11;
             this.btnKategoriler_Guncelle.Text = "Seçileni Güncelle";
-            this.btnKategoriler_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnKategoriler_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnKategoriler_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnKategoriler_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnKategoriler_Guncelle.FlatAppearance.BorderSize = 0;
@@ -1734,8 +1734,8 @@
             this.btnKategoriler_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnKategoriler_Sil.TabIndex = 12;
             this.btnKategoriler_Sil.Text = "Seçileni Sil";
-            this.btnKategoriler_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnKategoriler_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnKategoriler_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnKategoriler_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnKategoriler_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnKategoriler_Sil.FlatAppearance.BorderSize = 0;
             this.btnKategoriler_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1748,7 +1748,7 @@
             this.btnKategoriler_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnKategoriler_Temizle.TabIndex = 13;
             this.btnKategoriler_Temizle.Text = "Temizle";
-            this.btnKategoriler_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnKategoriler_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnKategoriler_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnKategoriler_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnKategoriler_Temizle.FlatAppearance.BorderSize = 0;
@@ -1762,8 +1762,8 @@
             this.btnKategoriler_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnKategoriler_Csv.TabIndex = 14;
             this.btnKategoriler_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnKategoriler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnKategoriler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnKategoriler_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnKategoriler_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnKategoriler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnKategoriler_Csv.FlatAppearance.BorderSize = 0;
             this.btnKategoriler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1786,7 +1786,7 @@
             // tabMarkalar
             this.tabMarkalar.Name = "tabMarkalar";
             this.tabMarkalar.Text = "Markalar";
-            this.tabMarkalar.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabMarkalar.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabMarkalar.Padding = new System.Windows.Forms.Padding(14);
             this.tabMarkalar.UseVisualStyleBackColor = false;
             this.tabMarkalar.Location = new System.Drawing.Point(4, 26);
@@ -1797,10 +1797,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMarkalar = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvMarkalar = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvMarkalar = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvMarkalar.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMarkalar.ForeColor = System.Drawing.Color.White;
-            hs_dgvMarkalar.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMarkalar.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvMarkalar.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMarkalar.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvMarkalar.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMarkalar.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvMarkalar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvMarkalar.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvMarkalar.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -1809,7 +1809,7 @@
             ds_dgvMarkalar.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvMarkalar.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvMarkalar.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvMarkalar.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvMarkalar.BackColor = System.Drawing.Color.White;
             as_dgvMarkalar.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvMarkalar.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvMarkalar.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -1910,7 +1910,7 @@
             this.btnMarkalar_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnMarkalar_Guncelle.TabIndex = 11;
             this.btnMarkalar_Guncelle.Text = "Seçileni Güncelle";
-            this.btnMarkalar_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnMarkalar_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnMarkalar_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnMarkalar_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMarkalar_Guncelle.FlatAppearance.BorderSize = 0;
@@ -1924,8 +1924,8 @@
             this.btnMarkalar_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnMarkalar_Sil.TabIndex = 12;
             this.btnMarkalar_Sil.Text = "Seçileni Sil";
-            this.btnMarkalar_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnMarkalar_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnMarkalar_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnMarkalar_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnMarkalar_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMarkalar_Sil.FlatAppearance.BorderSize = 0;
             this.btnMarkalar_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1938,7 +1938,7 @@
             this.btnMarkalar_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnMarkalar_Temizle.TabIndex = 13;
             this.btnMarkalar_Temizle.Text = "Temizle";
-            this.btnMarkalar_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnMarkalar_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnMarkalar_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnMarkalar_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMarkalar_Temizle.FlatAppearance.BorderSize = 0;
@@ -1952,8 +1952,8 @@
             this.btnMarkalar_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnMarkalar_Csv.TabIndex = 14;
             this.btnMarkalar_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnMarkalar_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnMarkalar_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnMarkalar_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMarkalar_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnMarkalar_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMarkalar_Csv.FlatAppearance.BorderSize = 0;
             this.btnMarkalar_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1976,7 +1976,7 @@
             // tabTedarikciler
             this.tabTedarikciler.Name = "tabTedarikciler";
             this.tabTedarikciler.Text = "Tedarikçiler";
-            this.tabTedarikciler.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabTedarikciler.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabTedarikciler.Padding = new System.Windows.Forms.Padding(14);
             this.tabTedarikciler.UseVisualStyleBackColor = false;
             this.tabTedarikciler.Location = new System.Drawing.Point(4, 26);
@@ -1987,10 +1987,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvTedarikciler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvTedarikciler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvTedarikciler = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvTedarikciler.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvTedarikciler.ForeColor = System.Drawing.Color.White;
-            hs_dgvTedarikciler.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvTedarikciler.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvTedarikciler.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvTedarikciler.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvTedarikciler.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvTedarikciler.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvTedarikciler.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvTedarikciler.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvTedarikciler.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -1999,7 +1999,7 @@
             ds_dgvTedarikciler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvTedarikciler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvTedarikciler.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvTedarikciler.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvTedarikciler.BackColor = System.Drawing.Color.White;
             as_dgvTedarikciler.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvTedarikciler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvTedarikciler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -2139,7 +2139,7 @@
             this.btnTedarikciler_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnTedarikciler_Guncelle.TabIndex = 11;
             this.btnTedarikciler_Guncelle.Text = "Seçileni Güncelle";
-            this.btnTedarikciler_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnTedarikciler_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnTedarikciler_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnTedarikciler_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTedarikciler_Guncelle.FlatAppearance.BorderSize = 0;
@@ -2153,8 +2153,8 @@
             this.btnTedarikciler_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnTedarikciler_Sil.TabIndex = 12;
             this.btnTedarikciler_Sil.Text = "Seçileni Sil";
-            this.btnTedarikciler_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnTedarikciler_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnTedarikciler_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnTedarikciler_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnTedarikciler_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTedarikciler_Sil.FlatAppearance.BorderSize = 0;
             this.btnTedarikciler_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2167,7 +2167,7 @@
             this.btnTedarikciler_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnTedarikciler_Temizle.TabIndex = 13;
             this.btnTedarikciler_Temizle.Text = "Temizle";
-            this.btnTedarikciler_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnTedarikciler_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnTedarikciler_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnTedarikciler_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTedarikciler_Temizle.FlatAppearance.BorderSize = 0;
@@ -2181,8 +2181,8 @@
             this.btnTedarikciler_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnTedarikciler_Csv.TabIndex = 14;
             this.btnTedarikciler_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnTedarikciler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnTedarikciler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnTedarikciler_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnTedarikciler_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnTedarikciler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTedarikciler_Csv.FlatAppearance.BorderSize = 0;
             this.btnTedarikciler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2211,7 +2211,7 @@
             // tabMusteriler
             this.tabMusteriler.Name = "tabMusteriler";
             this.tabMusteriler.Text = "Müşteriler";
-            this.tabMusteriler.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabMusteriler.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabMusteriler.Padding = new System.Windows.Forms.Padding(14);
             this.tabMusteriler.UseVisualStyleBackColor = false;
             this.tabMusteriler.Location = new System.Drawing.Point(4, 26);
@@ -2222,10 +2222,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMusteriler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvMusteriler = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvMusteriler = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvMusteriler.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMusteriler.ForeColor = System.Drawing.Color.White;
-            hs_dgvMusteriler.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvMusteriler.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvMusteriler.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMusteriler.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvMusteriler.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvMusteriler.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvMusteriler.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvMusteriler.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvMusteriler.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -2234,7 +2234,7 @@
             ds_dgvMusteriler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvMusteriler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvMusteriler.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvMusteriler.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvMusteriler.BackColor = System.Drawing.Color.White;
             as_dgvMusteriler.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvMusteriler.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvMusteriler.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -2362,7 +2362,7 @@
             this.btnMusteriler_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnMusteriler_Guncelle.TabIndex = 11;
             this.btnMusteriler_Guncelle.Text = "Seçileni Güncelle";
-            this.btnMusteriler_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnMusteriler_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnMusteriler_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnMusteriler_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMusteriler_Guncelle.FlatAppearance.BorderSize = 0;
@@ -2376,8 +2376,8 @@
             this.btnMusteriler_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnMusteriler_Sil.TabIndex = 12;
             this.btnMusteriler_Sil.Text = "Seçileni Sil";
-            this.btnMusteriler_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnMusteriler_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnMusteriler_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnMusteriler_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnMusteriler_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMusteriler_Sil.FlatAppearance.BorderSize = 0;
             this.btnMusteriler_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2390,7 +2390,7 @@
             this.btnMusteriler_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnMusteriler_Temizle.TabIndex = 13;
             this.btnMusteriler_Temizle.Text = "Temizle";
-            this.btnMusteriler_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnMusteriler_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnMusteriler_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnMusteriler_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMusteriler_Temizle.FlatAppearance.BorderSize = 0;
@@ -2404,8 +2404,8 @@
             this.btnMusteriler_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnMusteriler_Csv.TabIndex = 14;
             this.btnMusteriler_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnMusteriler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnMusteriler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnMusteriler_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMusteriler_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnMusteriler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMusteriler_Csv.FlatAppearance.BorderSize = 0;
             this.btnMusteriler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2432,7 +2432,7 @@
             // tabSatislar
             this.tabSatislar.Name = "tabSatislar";
             this.tabSatislar.Text = "Satışlar";
-            this.tabSatislar.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabSatislar.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabSatislar.Padding = new System.Windows.Forms.Padding(14);
             this.tabSatislar.UseVisualStyleBackColor = false;
             this.tabSatislar.Location = new System.Drawing.Point(4, 26);
@@ -2443,10 +2443,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSatislar = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvSatislar = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvSatislar = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvSatislar.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSatislar.ForeColor = System.Drawing.Color.White;
-            hs_dgvSatislar.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSatislar.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvSatislar.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSatislar.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvSatislar.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSatislar.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvSatislar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvSatislar.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvSatislar.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -2455,7 +2455,7 @@
             ds_dgvSatislar.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvSatislar.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvSatislar.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvSatislar.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvSatislar.BackColor = System.Drawing.Color.White;
             as_dgvSatislar.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvSatislar.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvSatislar.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -2586,7 +2586,7 @@
             this.btnSatislar_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnSatislar_Guncelle.TabIndex = 11;
             this.btnSatislar_Guncelle.Text = "Seçileni Güncelle";
-            this.btnSatislar_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSatislar_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnSatislar_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnSatislar_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatislar_Guncelle.FlatAppearance.BorderSize = 0;
@@ -2600,8 +2600,8 @@
             this.btnSatislar_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnSatislar_Sil.TabIndex = 12;
             this.btnSatislar_Sil.Text = "Seçileni Sil";
-            this.btnSatislar_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnSatislar_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnSatislar_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnSatislar_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnSatislar_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatislar_Sil.FlatAppearance.BorderSize = 0;
             this.btnSatislar_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2614,7 +2614,7 @@
             this.btnSatislar_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnSatislar_Temizle.TabIndex = 13;
             this.btnSatislar_Temizle.Text = "Temizle";
-            this.btnSatislar_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnSatislar_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnSatislar_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnSatislar_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatislar_Temizle.FlatAppearance.BorderSize = 0;
@@ -2628,8 +2628,8 @@
             this.btnSatislar_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnSatislar_Csv.TabIndex = 14;
             this.btnSatislar_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnSatislar_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnSatislar_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnSatislar_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnSatislar_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnSatislar_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatislar_Csv.FlatAppearance.BorderSize = 0;
             this.btnSatislar_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2656,7 +2656,7 @@
             // tabSatisDetaylari
             this.tabSatisDetaylari.Name = "tabSatisDetaylari";
             this.tabSatisDetaylari.Text = "Satış Detayları";
-            this.tabSatisDetaylari.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabSatisDetaylari.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabSatisDetaylari.Padding = new System.Windows.Forms.Padding(14);
             this.tabSatisDetaylari.UseVisualStyleBackColor = false;
             this.tabSatisDetaylari.Location = new System.Drawing.Point(4, 26);
@@ -2667,10 +2667,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSatisDetaylari = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvSatisDetaylari = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvSatisDetaylari = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvSatisDetaylari.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSatisDetaylari.ForeColor = System.Drawing.Color.White;
-            hs_dgvSatisDetaylari.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvSatisDetaylari.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvSatisDetaylari.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSatisDetaylari.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvSatisDetaylari.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvSatisDetaylari.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvSatisDetaylari.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvSatisDetaylari.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvSatisDetaylari.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -2679,7 +2679,7 @@
             ds_dgvSatisDetaylari.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvSatisDetaylari.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvSatisDetaylari.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvSatisDetaylari.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvSatisDetaylari.BackColor = System.Drawing.Color.White;
             as_dgvSatisDetaylari.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvSatisDetaylari.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvSatisDetaylari.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -2809,7 +2809,7 @@
             this.btnSatisDetaylari_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnSatisDetaylari_Guncelle.TabIndex = 11;
             this.btnSatisDetaylari_Guncelle.Text = "Seçileni Güncelle";
-            this.btnSatisDetaylari_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSatisDetaylari_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnSatisDetaylari_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnSatisDetaylari_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatisDetaylari_Guncelle.FlatAppearance.BorderSize = 0;
@@ -2823,8 +2823,8 @@
             this.btnSatisDetaylari_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnSatisDetaylari_Sil.TabIndex = 12;
             this.btnSatisDetaylari_Sil.Text = "Seçileni Sil";
-            this.btnSatisDetaylari_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnSatisDetaylari_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnSatisDetaylari_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnSatisDetaylari_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnSatisDetaylari_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatisDetaylari_Sil.FlatAppearance.BorderSize = 0;
             this.btnSatisDetaylari_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2837,7 +2837,7 @@
             this.btnSatisDetaylari_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnSatisDetaylari_Temizle.TabIndex = 13;
             this.btnSatisDetaylari_Temizle.Text = "Temizle";
-            this.btnSatisDetaylari_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnSatisDetaylari_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnSatisDetaylari_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnSatisDetaylari_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatisDetaylari_Temizle.FlatAppearance.BorderSize = 0;
@@ -2851,8 +2851,8 @@
             this.btnSatisDetaylari_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnSatisDetaylari_Csv.TabIndex = 14;
             this.btnSatisDetaylari_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnSatisDetaylari_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnSatisDetaylari_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnSatisDetaylari_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnSatisDetaylari_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnSatisDetaylari_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSatisDetaylari_Csv.FlatAppearance.BorderSize = 0;
             this.btnSatisDetaylari_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -2879,7 +2879,7 @@
             // tabStokHareketLog
             this.tabStokHareketLog.Name = "tabStokHareketLog";
             this.tabStokHareketLog.Text = "Stok Hareketleri";
-            this.tabStokHareketLog.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.tabStokHareketLog.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.tabStokHareketLog.Padding = new System.Windows.Forms.Padding(14);
             this.tabStokHareketLog.UseVisualStyleBackColor = false;
             this.tabStokHareketLog.Location = new System.Drawing.Point(4, 26);
@@ -2890,10 +2890,10 @@
             System.Windows.Forms.DataGridViewCellStyle hs_dgvStokHareketLog = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle ds_dgvStokHareketLog = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle as_dgvStokHareketLog = new System.Windows.Forms.DataGridViewCellStyle();
-            hs_dgvStokHareketLog.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvStokHareketLog.ForeColor = System.Drawing.Color.White;
-            hs_dgvStokHareketLog.SelectionBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            hs_dgvStokHareketLog.SelectionForeColor = System.Drawing.Color.White;
+            hs_dgvStokHareketLog.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvStokHareketLog.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            hs_dgvStokHareketLog.SelectionBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            hs_dgvStokHareketLog.SelectionForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
             hs_dgvStokHareketLog.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             hs_dgvStokHareketLog.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             hs_dgvStokHareketLog.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -2902,7 +2902,7 @@
             ds_dgvStokHareketLog.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             ds_dgvStokHareketLog.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             ds_dgvStokHareketLog.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
-            as_dgvStokHareketLog.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
+            as_dgvStokHareketLog.BackColor = System.Drawing.Color.White;
             as_dgvStokHareketLog.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             as_dgvStokHareketLog.SelectionBackColor = System.Drawing.Color.FromArgb(254, 243, 199);
             as_dgvStokHareketLog.SelectionForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
@@ -3070,7 +3070,7 @@
             this.btnStokHareketLog_Guncelle.Size = new System.Drawing.Size(312, 40);
             this.btnStokHareketLog_Guncelle.TabIndex = 11;
             this.btnStokHareketLog_Guncelle.Text = "Seçileni Güncelle";
-            this.btnStokHareketLog_Guncelle.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnStokHareketLog_Guncelle.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.btnStokHareketLog_Guncelle.ForeColor = System.Drawing.Color.White;
             this.btnStokHareketLog_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStokHareketLog_Guncelle.FlatAppearance.BorderSize = 0;
@@ -3084,8 +3084,8 @@
             this.btnStokHareketLog_Sil.Size = new System.Drawing.Size(312, 40);
             this.btnStokHareketLog_Sil.TabIndex = 12;
             this.btnStokHareketLog_Sil.Text = "Seçileni Sil";
-            this.btnStokHareketLog_Sil.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnStokHareketLog_Sil.ForeColor = System.Drawing.Color.White;
+            this.btnStokHareketLog_Sil.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnStokHareketLog_Sil.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnStokHareketLog_Sil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStokHareketLog_Sil.FlatAppearance.BorderSize = 0;
             this.btnStokHareketLog_Sil.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -3098,7 +3098,7 @@
             this.btnStokHareketLog_Temizle.Size = new System.Drawing.Size(312, 40);
             this.btnStokHareketLog_Temizle.TabIndex = 13;
             this.btnStokHareketLog_Temizle.Text = "Temizle";
-            this.btnStokHareketLog_Temizle.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
+            this.btnStokHareketLog_Temizle.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.btnStokHareketLog_Temizle.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnStokHareketLog_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStokHareketLog_Temizle.FlatAppearance.BorderSize = 0;
@@ -3112,8 +3112,8 @@
             this.btnStokHareketLog_Csv.Size = new System.Drawing.Size(312, 40);
             this.btnStokHareketLog_Csv.TabIndex = 14;
             this.btnStokHareketLog_Csv.Text = "Listeyi CSV Olarak Kaydet";
-            this.btnStokHareketLog_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
-            this.btnStokHareketLog_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnStokHareketLog_Csv.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnStokHareketLog_Csv.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
             this.btnStokHareketLog_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStokHareketLog_Csv.FlatAppearance.BorderSize = 0;
             this.btnStokHareketLog_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -3166,7 +3166,7 @@
             // pnlIcerik
             this.pnlIcerik.Name = "pnlIcerik";
             this.pnlIcerik.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlIcerik.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.pnlIcerik.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.pnlIcerik.Controls.Add(this.tabSekmeler);
             // lblSayfa
             this.lblSayfa.Name = "lblSayfa";
@@ -3174,7 +3174,7 @@
             this.lblSayfa.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.lblSayfa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblSayfa.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.lblSayfa.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblSayfa.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.lblSayfa.Text = "Özet";
             // lblTarih
             this.lblTarih.Name = "lblTarih";
@@ -3194,14 +3194,14 @@
             // pnlUstCizgi
             this.pnlUstCizgi.Name = "pnlUstCizgi";
             this.pnlUstCizgi.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlUstCizgi.Size = new System.Drawing.Size(1000, 3);
-            this.pnlUstCizgi.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.pnlUstCizgi.Size = new System.Drawing.Size(1000, 1);
+            this.pnlUstCizgi.BackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             // lblLogo
             this.lblLogo.Name = "lblLogo";
             this.lblLogo.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblLogo.Size = new System.Drawing.Size(230, 62);
             this.lblLogo.Padding = new System.Windows.Forms.Padding(24, 14, 0, 0);
-            this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
             this.lblLogo.Text = "ŞOK MARKET";
             // lblLogoAlt
@@ -3209,7 +3209,7 @@
             this.lblLogoAlt.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblLogoAlt.Size = new System.Drawing.Size(230, 34);
             this.lblLogoAlt.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
-            this.lblLogoAlt.ForeColor = System.Drawing.Color.FromArgb(156, 163, 175);
+            this.lblLogoAlt.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
             this.lblLogoAlt.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.lblLogoAlt.Text = "Otomasyon Sistemi";
             // lblGrupGenel
@@ -3225,12 +3225,12 @@
             this.btnMenu_Ozet.Name = "btnMenu_Ozet";
             this.btnMenu_Ozet.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Ozet.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Ozet.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Ozet.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Ozet.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Ozet.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Ozet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Ozet.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Ozet.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Ozet.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Ozet.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Ozet.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Ozet.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Ozet.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Ozet.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3252,12 +3252,12 @@
             this.btnMenu_Satis.Name = "btnMenu_Satis";
             this.btnMenu_Satis.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Satis.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Satis.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Satis.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Satis.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Satis.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Satis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Satis.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Satis.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Satis.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Satis.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Satis.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Satis.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Satis.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Satis.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3270,12 +3270,12 @@
             this.btnMenu_Mal.Name = "btnMenu_Mal";
             this.btnMenu_Mal.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Mal.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Mal.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Mal.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Mal.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Mal.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Mal.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Mal.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Mal.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Mal.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Mal.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Mal.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Mal.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Mal.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Mal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3288,12 +3288,12 @@
             this.btnMenu_Rapor.Name = "btnMenu_Rapor";
             this.btnMenu_Rapor.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Rapor.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Rapor.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Rapor.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Rapor.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Rapor.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Rapor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Rapor.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Rapor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Rapor.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Rapor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Rapor.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Rapor.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Rapor.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Rapor.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3315,12 +3315,12 @@
             this.btnMenu_Urunler.Name = "btnMenu_Urunler";
             this.btnMenu_Urunler.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Urunler.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Urunler.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Urunler.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Urunler.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Urunler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Urunler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Urunler.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Urunler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Urunler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Urunler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Urunler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Urunler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Urunler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Urunler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3333,12 +3333,12 @@
             this.btnMenu_Kategoriler.Name = "btnMenu_Kategoriler";
             this.btnMenu_Kategoriler.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Kategoriler.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Kategoriler.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Kategoriler.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Kategoriler.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Kategoriler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Kategoriler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Kategoriler.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Kategoriler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Kategoriler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Kategoriler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Kategoriler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Kategoriler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Kategoriler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Kategoriler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3351,12 +3351,12 @@
             this.btnMenu_Markalar.Name = "btnMenu_Markalar";
             this.btnMenu_Markalar.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Markalar.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Markalar.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Markalar.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Markalar.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Markalar.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Markalar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Markalar.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Markalar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Markalar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Markalar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Markalar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Markalar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Markalar.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Markalar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3369,12 +3369,12 @@
             this.btnMenu_Tedarikciler.Name = "btnMenu_Tedarikciler";
             this.btnMenu_Tedarikciler.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Tedarikciler.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Tedarikciler.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Tedarikciler.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Tedarikciler.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Tedarikciler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Tedarikciler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Tedarikciler.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Tedarikciler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Tedarikciler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Tedarikciler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Tedarikciler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Tedarikciler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Tedarikciler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Tedarikciler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3387,12 +3387,12 @@
             this.btnMenu_Musteriler.Name = "btnMenu_Musteriler";
             this.btnMenu_Musteriler.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Musteriler.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Musteriler.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Musteriler.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Musteriler.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Musteriler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Musteriler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Musteriler.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Musteriler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Musteriler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Musteriler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Musteriler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Musteriler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Musteriler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Musteriler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3405,12 +3405,12 @@
             this.btnMenu_Satislar.Name = "btnMenu_Satislar";
             this.btnMenu_Satislar.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_Satislar.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_Satislar.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_Satislar.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_Satislar.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Satislar.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Satislar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_Satislar.FlatAppearance.BorderSize = 0;
-            this.btnMenu_Satislar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_Satislar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_Satislar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Satislar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_Satislar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Satislar.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Satislar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3423,12 +3423,12 @@
             this.btnMenu_SatisDetaylari.Name = "btnMenu_SatisDetaylari";
             this.btnMenu_SatisDetaylari.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_SatisDetaylari.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_SatisDetaylari.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_SatisDetaylari.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_SatisDetaylari.BackColor = System.Drawing.Color.White;
+            this.btnMenu_SatisDetaylari.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_SatisDetaylari.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_SatisDetaylari.FlatAppearance.BorderSize = 0;
-            this.btnMenu_SatisDetaylari.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_SatisDetaylari.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_SatisDetaylari.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_SatisDetaylari.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_SatisDetaylari.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_SatisDetaylari.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_SatisDetaylari.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3441,12 +3441,12 @@
             this.btnMenu_StokHareketLog.Name = "btnMenu_StokHareketLog";
             this.btnMenu_StokHareketLog.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMenu_StokHareketLog.Size = new System.Drawing.Size(230, 44);
-            this.btnMenu_StokHareketLog.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnMenu_StokHareketLog.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.btnMenu_StokHareketLog.BackColor = System.Drawing.Color.White;
+            this.btnMenu_StokHareketLog.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_StokHareketLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMenu_StokHareketLog.FlatAppearance.BorderSize = 0;
-            this.btnMenu_StokHareketLog.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.btnMenu_StokHareketLog.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            this.btnMenu_StokHareketLog.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_StokHareketLog.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnMenu_StokHareketLog.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_StokHareketLog.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_StokHareketLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3459,7 +3459,7 @@
             this.pnlMenu.Name = "pnlMenu";
             this.pnlMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMenu.Size = new System.Drawing.Size(230, 700);
-            this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.pnlMenu.BackColor = System.Drawing.Color.White;
             this.pnlMenu.Controls.Add(this.btnMenu_StokHareketLog);
             this.pnlMenu.Controls.Add(this.btnMenu_SatisDetaylari);
             this.pnlMenu.Controls.Add(this.btnMenu_Satislar);
@@ -3481,14 +3481,14 @@
             this.lblDurum.Name = "lblDurum";
             this.lblDurum.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lblDurum.Size = new System.Drawing.Size(1000, 30);
-            this.lblDurum.BackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            this.lblDurum.ForeColor = System.Drawing.Color.FromArgb(209, 213, 219);
+            this.lblDurum.BackColor = System.Drawing.Color.White;
+            this.lblDurum.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
             this.lblDurum.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.lblDurum.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // Form1
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.ClientSize = new System.Drawing.Size(1280, 760);
             this.Controls.Add(this.pnlIcerik);
             this.Controls.Add(this.lblDurum);
