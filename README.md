@@ -1,16 +1,24 @@
 # Şok Market Otomasyonu
 
-MS SQL Server (T-SQL) ile hazırlanmış bir market otomasyonu veritabanı projesidir. Ürün, stok, satış, müşteri ve tedarikçi kayıtlarını tutar.
+MS SQL Server (T-SQL) veritabanı ve C# Windows Forms arayüzü ile hazırlanmış bir market otomasyonu projesidir. Ürün, stok, satış, mal alımı, müşteri ve tedarikçi kayıtlarını yönetir.
 
 ## Özellikler
 
-- Birbiriyle ilişkili 8 tablo
+**Veritabanı**
+- Birbiriyle ilişkili tablolar, kısıtlamalar (PK, FK, UNIQUE, CHECK) ve indeksler
 - Satış, iade ve güncellemede stoğu otomatik ayarlayan trigger'lar
-- Satış toplamının otomatik hesaplanması
-- Stok hareketlerinin kayıt altına alınması
-- Satışı tek işlemde (transaction) kaydeden `usp_SatisYap` prosedürü
+- Satış toplamının ve stok hareketlerinin otomatik tutulması
+- Satışı tek işlemde (transaction) kaydeden `usp_SatisYap`
+- Tedarikçiden mal alımını kaydeden `usp_MalAlimiYap` (stok girişi) ve iptal prosedürü
 - Her tablo için listeleme, ekleme, güncelleme ve silme prosedürleri
-- Kritik stok, aylık satış ve kategori bazlı ciro raporları (view)
+- Kritik stok, ciro, kasiyer ve ürün raporları (view)
+
+**Arayüz (Windows Forms)**
+- Satış Yap: sepete ürün ekleme, satış fişi
+- Mal Kabul: tedarikçiden stok girişi, alım iptali
+- Raporlar: 12 rapor ve CSV olarak kaydetme
+- Her tablo için ekleme, güncelleme, silme ve arama
+- Alt çubukta kritik stok uyarısı
 
 ## Veritabanı Diyagramı
 
@@ -19,7 +27,12 @@ erDiagram
     Kategoriler ||--o{ Urunler : "icerir"
     Markalar ||--o{ Urunler : "uretir"
     Tedarikciler ||--o{ Urunler : "tedarik eder"
+    Tedarikciler ||--o{ MalAlimlari : "satar"
+    MalAlimlari ||--o{ MalAlimDetaylari : "icerir"
+    Urunler ||--o{ MalAlimDetaylari : "alinir"
     Musteriler ||--o{ Satislar : "yapar"
+    Kasiyerler ||--o{ Satislar : "kesar"
+    OdemeTipleri ||--o{ Satislar : "odenir"
     Satislar ||--o{ SatisDetaylari : "icerir"
     Urunler ||--o{ SatisDetaylari : "satilir"
     Urunler ||--o{ StokHareketLog : "kaydedilir"
@@ -65,8 +78,8 @@ erDiagram
         int MusteriID FK
         datetime SatisTarihi
         decimal ToplamTutar
-        nvarchar OdemeTipi
-        nvarchar KasiyerAdi
+        nvarchar OdemeTipi FK
+        nvarchar KasiyerAdi FK
     }
     SatisDetaylari {
         int DetayID PK
@@ -86,6 +99,31 @@ erDiagram
         datetime Tarih
         nvarchar Aciklama
     }
+    MalAlimlari {
+        int AlimID PK
+        int TedarikciID FK
+        datetime AlimTarihi
+        decimal ToplamMaliyet
+        nvarchar Aciklama
+    }
+    MalAlimDetaylari {
+        int DetayID PK
+        int AlimID FK
+        int UrunID FK
+        int Adet
+        decimal BirimMaliyet
+        decimal SatirToplam
+    }
+    Kasiyerler {
+        int KasiyerID PK
+        nvarchar AdSoyad UK
+        date IseGirisTarihi
+        bit AktifMi
+    }
+    OdemeTipleri {
+        int OdemeTipiID PK
+        nvarchar OdemeAdi UK
+    }
 ```
 
 ## Satış Akışı
@@ -103,21 +141,46 @@ flowchart TD
     G --> H["İşlem onaylanır"]
 ```
 
+## Mal Alımı Akışı
+
+```mermaid
+flowchart TD
+    A["usp_MalAlimiYap çağrılır"] --> B{"Ürünler bu tedarikçinin mi?"}
+    B -- Hayır --> X["Hata verilir, kayıt yapılmaz"]
+    B -- Evet --> C["Alım kaydı ve satırları eklenir"]
+    C --> D["Stok artar, GIRIS hareketi yazılır"]
+    D --> E["Toplam maliyet hesaplanır"]
+    E --> F["İşlem onaylanır"]
+```
+
 ## Kurulum
 
-1. `database.sql` dosyasını SQL Server Management Studio'da açın.
-2. `F5` ile çalıştırın.
+1. SQL Server Management Studio'da dosyaları **bu sırayla** açıp `F5` ile çalıştırın:
+   1. `database.sql` (ana veritabanı, örnek verilerle)
+   2. `kasiyer_odeme.sql` (isteğe bağlı: kasiyer ve ödeme tipi tabloları)
+   3. `mal_alimi.sql`
+   4. `raporlar.sql`
+2. `arayuz/SokMarketOtomasyon.slnx` dosyasını Visual Studio'da açın.
+3. Sunucu adınız farklıysa `Form1.cs` içindeki `Data Source=.` kısmını değiştirin.
+4. Yeşil ▶ butonuyla çalıştırın.
 
-Script tekrar çalıştırıldığında tablolar silinip örnek verilerle yeniden kurulur.
+`database.sql` tekrar çalıştırılırsa tablolar silinip örnek verilerle yeniden kurulur. Diğer dosyalar mevcut verileri silmez.
 
-## Örnek Satış
+## Örnek Kullanım
 
 ```sql
 USE SokMarketDB;
+
+-- Satış
 DECLARE @Sepet dbo.SatisSatirListesi;
 INSERT INTO @Sepet (UrunID, Adet) VALUES (1, 2), (4, 1);
 EXEC dbo.usp_SatisYap @MusteriID = 1, @OdemeTipi = N'Nakit',
      @KasiyerAdi = N'Ayse K.', @Satirlar = @Sepet;
+
+-- Mal alımı (UrunID 1 ve 2 aynı tedarikçinin ürünleri)
+DECLARE @Alim dbo.MalAlimSatirListesi;
+INSERT INTO @Alim (UrunID, Adet, BirimMaliyet) VALUES (1, 50, 25.00), (2, 20, 70.00);
+EXEC dbo.usp_MalAlimiYap @TedarikciID = 3, @Aciklama = N'Haftalık sipariş', @Satirlar = @Alim;
 ```
 
 ## Not
