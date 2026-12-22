@@ -15,11 +15,15 @@ MS SQL Server (T-SQL) veritabanı ve C# Windows Forms arayüzü ile hazırlanmı
 
 **Arayüz (Windows Forms)**
 - Koyu yan menü, özet paneli (ciro, stok değeri, kritik stok kartları, aylık ve kategori grafikleri)
-- Satış Yap: sepete ürün ekleme, satış fişi
+- Satış Yap: sepete ürün ekleme, barkod kutusuna yazıp Enter ile hızlı ekleme, satış fişi
 - Mal Kabul: tedarikçiden stok girişi, alım iptali
 - Raporlar: 12 rapor ve CSV olarak kaydetme
-- Her tablo için ekleme, güncelleme, silme ve arama
+- Her tablo için ekleme, güncelleme, silme, arama ve (aramayla süzülmüş) listeyi CSV'ye aktarma
+- Ürünler listesinde kritik stoktaki (50 ve altı) ürünler kırmızı gösterilir
 - Alt çubukta kritik stok uyarısı
+- Klavye kısayolları: `F5` yenile, `Ctrl+F` arama kutusu, `Ctrl+B` barkod kutusu
+
+**Test:** `testler.sql` satış, mal alımı, iptal, hatalı giriş ve tutarlılık kurallarını otomatik sınar.
 
 ## Veritabanı Diyagramı
 
@@ -161,6 +165,7 @@ flowchart TD
    2. `kasiyer_odeme.sql` (isteğe bağlı: kasiyer ve ödeme tipi tabloları)
    3. `mal_alimi.sql`
    4. `raporlar.sql`
+   5. `testler.sql` (isteğe bağlı: 14 otomatik test, işlem sonunda geri alınır, verinize dokunmaz)
 2. `arayuz/SokMarketOtomasyon.slnx` dosyasını Visual Studio'da açın.
 3. Sunucu adınız farklıysa `Form1.cs` içindeki `Data Source=.` kısmını değiştirin.
 4. Yeşil ▶ butonuyla çalıştırın.
