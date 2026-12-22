@@ -4,7 +4,10 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace SokMarketOtomasyon
 {
@@ -47,6 +50,19 @@ namespace SokMarketOtomasyon
         {
             InitializeComponent();
 
+            // Tum tablolarda sutun basliklari Turkce ve duzgun yazilir.
+            foreach (var izgara in IzgaralariBul(this))
+                izgara.DataBindingComplete += Izgara_DataBindingComplete;
+
+            // Ust sekme basliklari gizlenir, gezinme soldaki menuden yapilir.
+            // (Tasarim ekraninda sekmeler duzenleme icin gorunur kalir.)
+            tabSekmeler.Appearance = TabAppearance.FlatButtons;
+            tabSekmeler.ItemSize = new Size(0, 1);
+            tabSekmeler.SizeMode = TabSizeMode.Fixed;
+            lblTarih.Text = DateTime.Now.ToString("d MMMM yyyy, dddd", new CultureInfo("tr-TR"));
+            lblTarih.Font = new Font("Segoe UI", 10F);
+            MenuyuBoya();
+
             musteri = new Alan("MusteriID", "Müşteri", cmbSatis_Musteri, true)
                 .Kaynak("sp_Musteriler_Listele", "MusteriID", "AdSoyad");
             odeme = new Alan("OdemeTipi", "Ödeme tipi", cmbSatis_Odeme, true);
@@ -59,6 +75,7 @@ namespace SokMarketOtomasyon
             sepet.Columns.Add("BirimFiyat", typeof(decimal));
             sepet.Columns.Add("Tutar", typeof(decimal), "Adet * BirimFiyat");
             dgvSepet.DataSource = sepet;
+            dgvSepet.Columns["UrunID"].Visible = false;
             ToplamiYaz();
 
             malSepet.Columns.Add("UrunID", typeof(int));
@@ -67,6 +84,7 @@ namespace SokMarketOtomasyon
             malSepet.Columns.Add("BirimMaliyet", typeof(decimal));
             malSepet.Columns.Add("Tutar", typeof(decimal), "Adet * BirimMaliyet");
             dgvMalSepet.DataSource = malSepet;
+            dgvMalSepet.Columns["UrunID"].Visible = false;
             MalToplamiYaz();
 
             // Her sekmedeki kutularin hangi prosedur parametresine ait oldugu
@@ -123,7 +141,162 @@ namespace SokMarketOtomasyon
 
         private void tabSekmeler_SelectedIndexChanged(object sender, EventArgs e)
         {
+            MenuyuBoya();
             SekmeyiYenile();
+        }
+
+        // ---------------- Tablo gorunumu ----------------
+        private static readonly Dictionary<string, string> Basliklar = new Dictionary<string, string>
+        {
+            { "UrunID", "Ürün No" }, { "KategoriID", "Kategori No" }, { "MarkaID", "Marka No" }, { "TedarikciID", "Tedarikçi No" },
+            { "MusteriID", "Müşteri No" }, { "SatisID", "Satış No" }, { "DetayID", "Detay No" }, { "LogID", "Kayıt No" }, { "AlimID", "Alım No" },
+            { "UrunAdi", "Ürün Adı" }, { "Urun", "Ürün" }, { "KategoriAdi", "Kategori" }, { "MarkaAdi", "Marka" },
+            { "TedarikciAdi", "Tedarikçi" }, { "Tedarikci", "Tedarikçi" }, { "TedarikciTelefon", "Tedarikçi Telefon" },
+            { "BirimFiyat", "Birim Fiyat" }, { "BirimMaliyet", "Birim Maliyet" }, { "StokMiktari", "Stok" }, { "AktifMi", "Satışta" },
+            { "Aciklama", "Açıklama" }, { "Ulke", "Ülke" }, { "FirmaAdi", "Firma" }, { "YetkiliKisi", "Yetkili" },
+            { "Email", "E-posta" }, { "Sehir", "Şehir" }, { "AdSoyad", "Ad Soyad" }, { "KayitTarihi", "Kayıt Tarihi" },
+            { "MusteriAdi", "Müşteri" }, { "SatisTarihi", "Satış Tarihi" }, { "AlimTarihi", "Alım Tarihi" },
+            { "ToplamTutar", "Toplam Tutar" }, { "ToplamMaliyet", "Toplam Maliyet" }, { "OdemeTipi", "Ödeme Tipi" },
+            { "KasiyerAdi", "Kasiyer" }, { "SatirToplam", "Satır Toplamı" }, { "EskiStok", "Eski Stok" }, { "YeniStok", "Yeni Stok" },
+            { "HareketTipi", "Hareket" }, { "ToplamCiro", "Toplam Ciro" }, { "SatisSayisi", "Satış Sayısı" }, { "KalemSayisi", "Kalem Sayısı" },
+            { "ToplamAdet", "Toplam Adet" }, { "ToplamSatilanAdet", "Satılan Adet" }, { "UrunCesidi", "Ürün Çeşidi" },
+            { "ToplamStok", "Toplam Stok" }, { "StokDegeriTL", "Stok Değeri (TL)" }, { "AlisverisSayisi", "Alışveriş Sayısı" },
+            { "ToplamHarcama", "Toplam Harcama" }, { "OrtalamaSepetTutari", "Ort. Sepet" }, { "OrtalamaSepet", "Ort. Sepet" },
+            { "SonAlisverisTarihi", "Son Alışveriş" }, { "Yil", "Yıl" }, { "AyAdi", "Ay Adı" }, { "Gun", "Gün" }, { "YuzdePay", "Yüzde (%)" }
+        };
+
+        private static IEnumerable<DataGridView> IzgaralariBul(Control kap)
+        {
+            foreach (Control c in kap.Controls)
+            {
+                var izgara = c as DataGridView;
+                if (izgara != null) yield return izgara;
+                foreach (var alt in IzgaralariBul(c)) yield return alt;
+            }
+        }
+
+        // Sutun basliklarini duzeltir, son sutunu bos alani dolduracak sekilde genisletir.
+        private void Izgara_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            var izgara = (DataGridView)sender;
+            foreach (DataGridViewColumn sutun in izgara.Columns)
+            {
+                string baslik;
+                sutun.HeaderText = Basliklar.TryGetValue(sutun.Name, out baslik)
+                    ? baslik
+                    : Regex.Replace(sutun.Name, "(?<=[a-z])(?=[A-Z])", " ");
+            }
+
+            if (izgara.AutoSizeColumnsMode == DataGridViewAutoSizeColumnsMode.Fill) return;
+            var son = izgara.Columns.Cast<DataGridViewColumn>().LastOrDefault(c => c.Visible);
+            if (son != null)
+            {
+                son.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                son.MinimumWidth = 120;
+            }
+        }
+
+        // ---------------- Yan menu ----------------
+        private void btnMenu_Click(object sender, EventArgs e)
+        {
+            int sira = int.Parse((string)((Button)sender).Tag);
+            if (tabSekmeler.SelectedIndex == sira) SekmeyiYenile();
+            else tabSekmeler.SelectedIndex = sira;
+        }
+
+        // Acik sayfanin dugmesini sari yapar, sayfa basligini gunceller.
+        private void MenuyuBoya()
+        {
+            lblSayfa.Text = tabSekmeler.SelectedTab == null ? "" : tabSekmeler.SelectedTab.Text;
+            foreach (Button dugme in pnlMenu.Controls.OfType<Button>())
+            {
+                bool secili = int.Parse((string)dugme.Tag) == tabSekmeler.SelectedIndex;
+                dugme.BackColor = secili ? Color.FromArgb(255, 194, 14) : Color.FromArgb(17, 24, 39);
+                dugme.ForeColor = secili ? Color.FromArgb(17, 24, 39) : Color.FromArgb(209, 213, 219);
+                dugme.Font = new Font("Segoe UI", 10F, secili ? FontStyle.Bold : FontStyle.Regular);
+                dugme.FlatAppearance.MouseOverBackColor = secili ? Color.FromArgb(255, 194, 14) : Color.FromArgb(31, 41, 55);
+            }
+        }
+
+        // ---------------- Ozet paneli ----------------
+        private void OzetYenile()
+        {
+            var k = Veritabani.Sorgu(
+                "SELECT (SELECT ISNULL(SUM(ToplamTutar), 0) FROM dbo.Satislar) AS Ciro, " +
+                "(SELECT COUNT(*) FROM dbo.Satislar) AS Satis, " +
+                "(SELECT COUNT(*) FROM dbo.Urunler WHERE AktifMi = 1) AS Urun, " +
+                "(SELECT ISNULL(SUM(StokMiktari * BirimFiyat), 0) FROM dbo.Urunler) AS StokDeger, " +
+                "(SELECT COUNT(*) FROM dbo.Musteriler) AS Musteri, " +
+                "(SELECT COUNT(*) FROM dbo.vw_KritikStokUrunleri) AS Kritik").Rows[0];
+            var tr = new CultureInfo("tr-TR");
+            lblKartDeger_Ciro.Text = Convert.ToDecimal(k["Ciro"]).ToString("N0", tr) + " TL";
+            lblKartDeger_Satis.Text = Convert.ToInt32(k["Satis"]).ToString();
+            lblKartDeger_Urun.Text = Convert.ToInt32(k["Urun"]).ToString();
+            lblKartDeger_Stok.Text = Convert.ToDecimal(k["StokDeger"]).ToString("N0", tr) + " TL";
+            lblKartDeger_Musteri.Text = Convert.ToInt32(k["Musteri"]).ToString();
+            lblKartDeger_Kritik.Text = Convert.ToInt32(k["Kritik"]).ToString();
+
+            var koyu = Color.FromArgb(31, 41, 55);
+            var cizgi = Color.FromArgb(229, 231, 235);
+
+            // Aylik ciro (sutun grafik)
+            var aylik = Veritabani.Sorgu("SELECT Yil, Ay, ToplamCiro FROM dbo.vw_AylikSatisOzeti ORDER BY Yil, Ay");
+            var seri1 = new Series("Ciro") { ChartType = SeriesChartType.Column, Color = Color.FromArgb(255, 194, 14), IsValueShownAsLabel = true, LabelFormat = "N0" };
+            seri1["PointWidth"] = "0.55";
+            foreach (DataRow satir in aylik.Rows)
+                seri1.Points.AddXY(tr.DateTimeFormat.GetMonthName(Convert.ToInt32(satir["Ay"])) + " " + satir["Yil"], satir["ToplamCiro"]);
+            chartAylik.Series.Clear();
+            chartAylik.Series.Add(seri1);
+            chartAylik.Titles.Clear();
+            chartAylik.Titles.Add(new Title("Aylık ciro (TL)", Docking.Top, new Font("Segoe UI", 11F, FontStyle.Bold), koyu));
+            chartAreaAylik.AxisX.MajorGrid.Enabled = false;
+            chartAreaAylik.AxisY.MajorGrid.LineColor = cizgi;
+            chartAreaAylik.AxisY.LabelStyle.Format = "N0";
+            chartAreaAylik.AxisX.LineColor = cizgi;
+            chartAreaAylik.AxisY.LineColor = cizgi;
+
+            // Kategori bazli ciro (halka grafik)
+            var kategori = Veritabani.Sorgu("SELECT KategoriAdi, ToplamCiro FROM dbo.vw_KategoriBazliSatisOzeti ORDER BY ToplamCiro DESC");
+            var seri2 = new Series("Kategori") { ChartType = SeriesChartType.Doughnut, IsValueShownAsLabel = true, LabelFormat = "N0" };
+            seri2["DoughnutRadius"] = "55";
+            seri2["PieLabelStyle"] = "Disabled";
+            seri2.Label = "";
+            seri2.LegendText = "#VALX";
+            var renkler = new[]
+            {
+                Color.FromArgb(255, 194, 14), Color.FromArgb(31, 41, 55), Color.FromArgb(37, 99, 235), Color.FromArgb(22, 163, 74),
+                Color.FromArgb(220, 38, 38), Color.FromArgb(147, 51, 234), Color.FromArgb(14, 165, 233), Color.FromArgb(249, 115, 22),
+                Color.FromArgb(236, 72, 153), Color.FromArgb(107, 114, 128), Color.FromArgb(132, 204, 22), Color.FromArgb(20, 184, 166)
+            };
+            int sira = 0;
+            foreach (DataRow satir in kategori.Rows)
+            {
+                int nokta = seri2.Points.AddXY(satir["KategoriAdi"], satir["ToplamCiro"]);
+                seri2.Points[nokta].Color = renkler[sira++ % renkler.Length];
+                seri2.Points[nokta].ToolTip = satir["KategoriAdi"] + ": " + Convert.ToDecimal(satir["ToplamCiro"]).ToString("N0", tr) + " TL";
+            }
+            chartKategori.Series.Clear();
+            chartKategori.Series.Add(seri2);
+            chartKategori.Titles.Clear();
+            chartKategori.Titles.Add(new Title("Kategoriye göre ciro", Docking.Top, new Font("Segoe UI", 11F, FontStyle.Bold), koyu));
+            legendKategori.Docking = Docking.Right;
+            legendKategori.Font = new Font("Segoe UI", 9F);
+
+            dgvKritik.DataSource = Veritabani.Sorgu(
+                "SELECT UrunAdi AS [Ürün], StokMiktari AS [Stok], TedarikciAdi AS [Tedarikçi] " +
+                "FROM dbo.vw_KritikStokUrunleri ORDER BY StokMiktari");
+            dgvSonSatis.DataSource = Veritabani.Sorgu(
+                "SELECT TOP 8 SatisID AS [No], SatisTarihi AS [Tarih], MusteriAdi AS [Müşteri], ToplamTutar AS [Tutar] " +
+                "FROM dbo.vw_Satislar_Detay ORDER BY SatisID DESC");
+            dgvKritik.Columns[0].FillWeight = 170;
+            dgvKritik.Columns[1].FillWeight = 50;
+            dgvSonSatis.Columns[0].FillWeight = 45;
+            dgvSonSatis.Columns[1].FillWeight = 150;
+            foreach (DataGridViewColumn sutun in dgvSonSatis.Columns)
+            {
+                if (sutun.ValueType == typeof(decimal)) sutun.DefaultCellStyle.Format = "N2";
+                if (sutun.ValueType == typeof(DateTime)) sutun.DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
+            }
         }
 
         // Acik sekmenin verilerini yeniden okur.
@@ -131,7 +304,8 @@ namespace SokMarketOtomasyon
         {
             Veritabani.Dene(() =>
             {
-                if (tabSekmeler.SelectedTab == tabSatis) SatisYenile();
+                if (tabSekmeler.SelectedTab == tabOzet) OzetYenile();
+                else if (tabSekmeler.SelectedTab == tabSatis) SatisYenile();
                 else if (tabSekmeler.SelectedTab == tabMal) MalYenile();
                 else if (tabSekmeler.SelectedTab == tabRapor) RaporuGoster();
                 else Yenile(tablolar[tabSekmeler.SelectedTab]);
@@ -148,7 +322,7 @@ namespace SokMarketOtomasyon
                 lblDurum.Text = kritik == 0
                     ? "  Tüm ürünlerin stoğu yeterli."
                     : "  ⚠ Kritik stokta " + kritik + " ürün var (Raporlar → Kritik stok ürünleri).";
-                lblDurum.ForeColor = kritik == 0 ? Color.DarkGreen : Color.Firebrick;
+                lblDurum.ForeColor = kritik == 0 ? Color.FromArgb(134, 239, 172) : Color.FromArgb(252, 165, 165);
             }
             catch (SqlException)
             {
