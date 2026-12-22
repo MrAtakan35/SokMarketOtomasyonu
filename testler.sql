@@ -78,6 +78,17 @@ INSERT INTO @sonuclar VALUES (N'Tum tetikleyiciler (trigger) acik',
     CASE WHEN NOT EXISTS (SELECT 1 FROM sys.triggers WHERE is_disabled = 1 AND parent_class = 1) THEN N'PASS' ELSE N'FAIL' END);
 
 
+-- sadakat.sql calistirildiysa puan kurallari da sinanir
+IF OBJECT_ID('dbo.vw_MusteriPuanlari', 'V') IS NOT NULL
+BEGIN
+    INSERT INTO @sonuclar VALUES (N'Puan = harcama / 5 (asagi yuvarlanir)',
+        CASE WHEN NOT EXISTS (SELECT 1 FROM dbo.vw_MusteriPuanlari WHERE Puan <> FLOOR(ToplamHarcama / 5)) THEN N'PASS' ELSE N'FAIL' END);
+    INSERT INTO @sonuclar VALUES (N'Seviyeler dogru (Bronz/Gumus/Altin)',
+        CASE WHEN NOT EXISTS (SELECT 1 FROM dbo.vw_MusteriPuanlari
+                              WHERE Seviye <> CASE WHEN Puan >= 150 THEN N'Altın' WHEN Puan >= 50 THEN N'Gümüş' ELSE N'Bronz' END)
+             THEN N'PASS' ELSE N'FAIL' END);
+END
+
 -- ---------- 6) Hatali girisler reddediliyor ----------
 -- (Prosedurler hatada kendi transaction''ini geri alir; bu yuzden en sonda.)
 DECLARE @hata INT;
