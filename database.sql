@@ -73,6 +73,9 @@ IF TYPE_ID(N'dbo.SatisSatirListesi') IS NOT NULL DROP TYPE dbo.SatisSatirListesi
 GO
 
 -- Tablolar (bagimlilik sirasina gore - cocuktan ebeveyne)
+-- mal_alimi.sql daha once calistirildiysa bu tablolar Urunler'e bagli oldugu icin once silinir
+IF OBJECT_ID('dbo.MalAlimDetaylari', 'U') IS NOT NULL DROP TABLE dbo.MalAlimDetaylari;
+IF OBJECT_ID('dbo.MalAlimlari', 'U')      IS NOT NULL DROP TABLE dbo.MalAlimlari;
 IF OBJECT_ID('dbo.StokHareketLog', 'U') IS NOT NULL DROP TABLE dbo.StokHareketLog;
 IF OBJECT_ID('dbo.SatisDetaylari', 'U') IS NOT NULL DROP TABLE dbo.SatisDetaylari;
 IF OBJECT_ID('dbo.Satislar', 'U')       IS NOT NULL DROP TABLE dbo.Satislar;
