@@ -247,6 +247,7 @@
             this.btnSatislar_Sil = new System.Windows.Forms.Button();
             this.btnSatislar_Temizle = new System.Windows.Forms.Button();
             this.btnSatislar_Csv = new System.Windows.Forms.Button();
+            this.btnSatislar_Iade = new System.Windows.Forms.Button();
             this.tabSatisDetaylari = new System.Windows.Forms.TabPage();
             this.dgvSatisDetaylari = new System.Windows.Forms.DataGridView();
             this.pnlAraSatisDetaylari = new System.Windows.Forms.Panel();
@@ -1536,7 +1537,7 @@
             // cmbRapor_Tur
             this.cmbRapor_Tur.Name = "cmbRapor_Tur";
             this.cmbRapor_Tur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbRapor_Tur.Items.AddRange(new object[] { "En pahalı ürünler", "En çok satan ürünler", "En çok alışveriş yapan müşteriler", "Kategori bazlı satış özeti", "Marka bazlı stok durumu", "Kritik stok ürünleri", "Aylık satış özeti", "Günlük ciro", "Kasiyer performansı", "Ödeme tipi dağılımı", "Hiç satılmayan ürünler", "Mal alımları", "Müşteri puan durumu" });
+            this.cmbRapor_Tur.Items.AddRange(new object[] { "En pahalı ürünler", "En çok satan ürünler", "En çok alışveriş yapan müşteriler", "Kategori bazlı satış özeti", "Marka bazlı stok durumu", "Kritik stok ürünleri", "Aylık satış özeti", "Günlük ciro", "Kasiyer performansı", "Ödeme tipi dağılımı", "Hiç satılmayan ürünler", "Mal alımları", "Müşteri puan durumu", "Satış iadeleri" });
             this.cmbRapor_Tur.Location = new System.Drawing.Point(124, 18);
             this.cmbRapor_Tur.Size = new System.Drawing.Size(202, 25);
             this.cmbRapor_Tur.TabIndex = 1;
@@ -2890,6 +2891,20 @@
             this.btnSatislar_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSatislar_Csv.UseVisualStyleBackColor = false;
             this.btnSatislar_Csv.Click += new System.EventHandler(this.btnCsv_Click);
+            // btnSatislar_Iade
+            this.btnSatislar_Iade.Name = "btnSatislar_Iade";
+            this.btnSatislar_Iade.Location = new System.Drawing.Point(14, 422);
+            this.btnSatislar_Iade.Size = new System.Drawing.Size(312, 40);
+            this.btnSatislar_Iade.TabIndex = 15;
+            this.btnSatislar_Iade.Text = "Seçili Satışı İade Et";
+            this.btnSatislar_Iade.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnSatislar_Iade.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
+            this.btnSatislar_Iade.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSatislar_Iade.FlatAppearance.BorderSize = 0;
+            this.btnSatislar_Iade.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSatislar_Iade.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSatislar_Iade.UseVisualStyleBackColor = false;
+            this.btnSatislar_Iade.Click += new System.EventHandler(this.btnSatisIade_Click);
             this.pnlSatislar.Controls.Add(this.lbl_MusteriID_Satislar);
             this.pnlSatislar.Controls.Add(this.cmbSatislar_MusteriID);
             this.pnlSatislar.Controls.Add(this.lbl_SatisTarihi_Satislar);
@@ -2903,6 +2918,7 @@
             this.pnlSatislar.Controls.Add(this.btnSatislar_Sil);
             this.pnlSatislar.Controls.Add(this.btnSatislar_Temizle);
             this.pnlSatislar.Controls.Add(this.btnSatislar_Csv);
+            this.pnlSatislar.Controls.Add(this.btnSatislar_Iade);
             this.tabSatislar.Controls.Add(this.dgvSatislar);
             this.tabSatislar.Controls.Add(this.pnlAraSatislar);
             this.tabSatislar.Controls.Add(this.spcSatislar);
@@ -4198,6 +4214,7 @@
         private System.Windows.Forms.Button btnSatislar_Sil;
         private System.Windows.Forms.Button btnSatislar_Temizle;
         private System.Windows.Forms.Button btnSatislar_Csv;
+        private System.Windows.Forms.Button btnSatislar_Iade;
         private System.Windows.Forms.TabPage tabSatisDetaylari;
         private System.Windows.Forms.DataGridView dgvSatisDetaylari;
         private System.Windows.Forms.Panel pnlAraSatisDetaylari;

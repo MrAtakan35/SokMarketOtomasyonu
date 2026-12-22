@@ -14,9 +14,17 @@ namespace SokMarketOtomasyon
     // Gorunum Form1.Designer.cs dosyasinda, islemler bu dosyada.
     public partial class Form1 : Form
     {
-        // SQL Server adiniz farkliysa sadece "Data Source" kismini degistirin.
-        internal static string BaglantiCumlesi =
-            "Data Source=.;Initial Catalog=SokMarketDB;Integrated Security=True";
+        // Baglanti cumlesi App.config dosyasindaki "SokMarketDB" kaydindan okunur.
+        // SQL Server adiniz farkliysa kod yerine App.config icindeki "Data Source" kismini degistirin.
+        internal static string BaglantiCumlesi = BaglantiCumlesiniOku();
+
+        private static string BaglantiCumlesiniOku()
+        {
+            var kayit = System.Configuration.ConfigurationManager.ConnectionStrings["SokMarketDB"];
+            return kayit != null && !string.IsNullOrWhiteSpace(kayit.ConnectionString)
+                ? kayit.ConnectionString
+                : "Data Source=.;Initial Catalog=SokMarketDB;Integrated Security=True;Connect Timeout=5";
+        }
 
         internal static Action<string> Bildir = mesaj => MessageBox.Show(mesaj, "Şok Market");
         internal static Func<string, bool> Onayla = soru =>
@@ -44,7 +52,8 @@ namespace SokMarketOtomasyon
             { "Ödeme tipi dağılımı", "vw_OdemeTipiDagilimi" },
             { "Hiç satılmayan ürünler", "vw_HicSatilmayanUrunler" },
             { "Mal alımları", "vw_MalAlimlari" },
-            { "Müşteri puan durumu", "vw_MusteriPuanlari" }
+            { "Müşteri puan durumu", "vw_MusteriPuanlari" },
+            { "Satış iadeleri", "vw_SatisIadeleri" }
         };
 
         public Form1()
@@ -665,6 +674,24 @@ namespace SokMarketOtomasyon
                 SekmeyiYenile();
         }
 
+        // Secili satisi iade eder (iade.sql): stok geri eklenir, satis kaydi silinir, iade kaydi tutulur.
+        private void btnSatisIade_Click(object sender, EventArgs e)
+        {
+            if (Acik.SeciliId == null) { Bildir("Önce listeden iade edilecek satışı seçin."); return; }
+            int satisNo = Acik.SeciliId.Value;
+            if (!Onayla("Satış no " + satisNo + " iade edilsin mi?\n\nÜrünler stoğa geri eklenir, satış kaydı silinir ve iade kaydı tutulur.")) return;
+
+            DataTable sonuc = null;
+            bool oldu = Veritabani.Dene(() => sonuc = Veritabani.Getir("usp_SatisIade",
+                new SqlParameter("@SatisID", satisNo),
+                new SqlParameter("@Aciklama", "Arayüzden iade")));
+            if (!oldu) return;
+
+            Bildir("Satış iade edildi. Satış no: " + satisNo + ", iade tutarı: " +
+                   Convert.ToDecimal(sonuc.Rows[0]["ToplamTutar"]).ToString("N2") + " TL.\nÜrünler stoğa geri eklendi.");
+            SekmeyiYenile();
+        }
+
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             Temizle(Acik);
@@ -1022,6 +1049,14 @@ namespace SokMarketOtomasyon
                     Form1.Bildir("Bu ödeme tipi kayıtlı değil.");
                 else if (hata.Number == 2627 || hata.Number == 2601)
                     Form1.Bildir("Bu kayıt zaten var (aynı ad veya barkod).");
+                else if (hata.Number == 2812 || hata.Number == 208)
+                    Form1.Bildir("Bu özellik için gerekli SQL dosyası henüz çalıştırılmamış.\nREADME'deki kurulum sırasına bakın (sadakat.sql, iade.sql ...).");
+                else if (hata.Number == 4060)
+                    Form1.Bildir("SokMarketDB veritabanı bulunamadı.\nÖnce SQL Server'da database.sql dosyasını çalıştırın.");
+                else if (hata.Number == 18456)
+                    Form1.Bildir("SQL Server'a Windows hesabınızla giriş yapılamadı.\nApp.config içindeki bağlantı ayarını kontrol edin.");
+                else if (hata.Number == -1 || hata.Number == 2 || hata.Number == 53 || hata.Number == 26 || hata.Number == 40)
+                    Form1.Bildir("SQL Server'a bağlanılamadı.\nSunucu adı doğru mu? Uygulamanın yanındaki SokMarketOtomasyon.exe.config dosyasında (projede App.config) 'Data Source' kısmını kendi sunucu adınızla değiştirin (örnek: .\\SQLEXPRESS) ve uygulamayı yeniden başlatın.");
                 else
                     Form1.Bildir(hata.Errors[0].Message);
                 return false;
