@@ -43,7 +43,8 @@ namespace SokMarketOtomasyon
             { "Kasiyer performansı", "vw_KasiyerPerformansi" },
             { "Ödeme tipi dağılımı", "vw_OdemeTipiDagilimi" },
             { "Hiç satılmayan ürünler", "vw_HicSatilmayanUrunler" },
-            { "Mal alımları", "vw_MalAlimlari" }
+            { "Mal alımları", "vw_MalAlimlari" },
+            { "Müşteri puan durumu", "vw_MusteriPuanlari" }
         };
 
         public Form1()
@@ -68,7 +69,7 @@ namespace SokMarketOtomasyon
             tabSekmeler.SizeMode = TabSizeMode.Fixed;
             lblTarih.Text = DateTime.Now.ToString("d MMMM yyyy, dddd", new CultureInfo("tr-TR"));
             lblTarih.Font = new Font("Segoe UI", 10F);
-            MenuyuBoya();
+            KayitliTemayiYukle();
 
             musteri = new Alan("MusteriID", "Müşteri", cmbSatis_Musteri, true)
                 .Kaynak("sp_Musteriler_Listele", "MusteriID", "AdSoyad");
@@ -201,7 +202,7 @@ namespace SokMarketOtomasyon
                     object stok = satir.Cells["StokMiktari"].Value;
                     if (stok != null && stok != DBNull.Value && Convert.ToInt32(stok) <= 50)
                     {
-                        satir.DefaultCellStyle.ForeColor = Color.FromArgb(185, 28, 28);
+                        satir.DefaultCellStyle.ForeColor = koyuTema ? Color.FromArgb(252, 165, 165) : Color.FromArgb(185, 28, 28);
                         satir.Cells["StokMiktari"].Style.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
                     }
                 }
@@ -316,6 +317,118 @@ namespace SokMarketOtomasyon
             pnlHero.Invalidate();
         }
 
+        // ---------------- Koyu / acik tema ----------------
+        private bool koyuTema;
+
+        private static readonly string TemaDosyasi = System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SokMarketOtomasyon", "tema.txt");
+
+        private static Color Rgb(int r, int g, int b) { return Color.FromArgb(r, g, b); }
+
+        // Acik temadaki renk -> koyu temadaki karsiligi
+        private static readonly Color[][] ArkaPlanCiftleri =
+        {
+            new[] { Rgb(255, 255, 255), Rgb(30, 41, 59) },
+            new[] { Rgb(248, 250, 252), Rgb(15, 23, 42) },
+            new[] { Rgb(241, 245, 249), Rgb(51, 65, 85) },
+            new[] { Rgb(226, 232, 240), Rgb(71, 85, 105) }
+        };
+        private static readonly Color[][] YaziCiftleri =
+        {
+            new[] { Rgb(0, 0, 0),       Rgb(241, 245, 250) },
+            new[] { Rgb(17, 24, 39),    Rgb(241, 245, 249) },
+            new[] { Rgb(31, 41, 55),    Rgb(241, 245, 248) },
+            new[] { Rgb(55, 65, 81),    Rgb(203, 213, 225) },
+            new[] { Rgb(75, 85, 99),    Rgb(203, 213, 224) },
+            new[] { Rgb(107, 114, 128), Rgb(148, 163, 184) }
+        };
+
+        private static Color Cevir(Color renk, Color[][] ciftler, bool kuruya)
+        {
+            foreach (var cift in ciftler)
+            {
+                var kaynak = cift[kuruya ? 0 : 1];
+                if (renk.ToArgb() == kaynak.ToArgb()) return cift[kuruya ? 1 : 0];
+            }
+            return renk;
+        }
+
+        private void TemaUygula(Control kap, bool koyuya)
+        {
+            foreach (Control c in kap.Controls)
+            {
+                c.BackColor = Cevir(c.BackColor, ArkaPlanCiftleri, koyuya);
+                c.ForeColor = Cevir(c.ForeColor, YaziCiftleri, koyuya);
+                TemaUygula(c, koyuya);
+            }
+        }
+
+        private void IzgaraTemasi(DataGridView g)
+        {
+            Color kenar = koyuTema ? Rgb(51, 65, 85) : Rgb(229, 231, 235);
+            Color zemin = koyuTema ? Rgb(30, 41, 59) : Color.White;
+            Color yazi = koyuTema ? Rgb(226, 232, 240) : Rgb(31, 41, 55);
+            Color secZemin = koyuTema ? Rgb(71, 85, 105) : Rgb(254, 243, 199);
+            Color secYazi = koyuTema ? Color.White : Rgb(17, 24, 39);
+            var bosluk = new Padding(8, 0, 4, 0);
+
+            g.EnableHeadersVisualStyles = false;
+            g.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle(g.ColumnHeadersDefaultCellStyle)
+            {
+                BackColor = koyuTema ? Rgb(51, 65, 85) : Rgb(241, 245, 249),
+                SelectionBackColor = koyuTema ? Rgb(51, 65, 85) : Rgb(241, 245, 249),
+                ForeColor = koyuTema ? Rgb(226, 232, 240) : Rgb(55, 65, 81),
+                SelectionForeColor = koyuTema ? Rgb(226, 232, 240) : Rgb(55, 65, 81)
+            };
+            g.DefaultCellStyle = new DataGridViewCellStyle(g.DefaultCellStyle)
+            {
+                BackColor = zemin, ForeColor = yazi, SelectionBackColor = secZemin, SelectionForeColor = secYazi, Padding = bosluk
+            };
+            g.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle(g.AlternatingRowsDefaultCellStyle)
+            {
+                BackColor = koyuTema ? Rgb(36, 49, 68) : Color.White,
+                ForeColor = yazi, SelectionBackColor = secZemin, SelectionForeColor = secYazi, Padding = bosluk
+            };
+            g.GridColor = kenar;
+            g.BackgroundColor = zemin;
+        }
+        private void TemayiUygula(bool koyu, bool degisti)
+        {
+            if (degisti) TemaUygula(this, koyu);
+            BackColor = Cevir(BackColor, ArkaPlanCiftleri, koyu);
+            koyuTema = koyu;
+            foreach (var g in IzgaralariBul(this)) IzgaraTemasi(g);
+            btnTema.Text = koyu ? "Açık tema" : "Koyu tema";
+            btnTema.FlatAppearance.MouseOverBackColor = koyu ? Rgb(51, 65, 85) : Rgb(241, 245, 249);
+            lblMusteriPuan.BackColor = koyu ? Rgb(68, 54, 24) : Rgb(254, 243, 199);
+            lblMusteriPuan.ForeColor = koyu ? Rgb(253, 224, 71) : Rgb(120, 53, 15);
+            MenuyuBoya();
+        }
+
+        private void btnTema_Click(object sender, EventArgs e)
+        {
+            TemayiUygula(!koyuTema, true);
+            try
+            {
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(TemaDosyasi));
+                System.IO.File.WriteAllText(TemaDosyasi, koyuTema ? "koyu" : "acik");
+            }
+            catch (Exception) { /* secim kaydedilemezse onemli degil */ }
+            SekmeyiYenile();
+        }
+
+        private void KayitliTemayiYukle()
+        {
+            try
+            {
+                if (System.IO.File.Exists(TemaDosyasi) && System.IO.File.ReadAllText(TemaDosyasi).Trim() == "koyu")
+                    TemayiUygula(true, true);
+                else
+                    TemayiUygula(false, false);
+            }
+            catch (Exception) { TemayiUygula(false, false); }
+        }
+
         // ---------------- Yan menu ----------------
         private void btnMenu_Click(object sender, EventArgs e)
         {
@@ -331,10 +444,12 @@ namespace SokMarketOtomasyon
             foreach (Button dugme in pnlMenu.Controls.OfType<Button>())
             {
                 bool secili = int.Parse((string)dugme.Tag) == tabSekmeler.SelectedIndex;
-                dugme.BackColor = secili ? Color.FromArgb(254, 243, 199) : Color.White;
-                dugme.ForeColor = secili ? Color.FromArgb(120, 53, 15) : Color.FromArgb(75, 85, 99);
+                Color seciliZemin = koyuTema ? Rgb(68, 54, 24) : Rgb(254, 243, 199);
+                Color zemin = koyuTema ? Rgb(30, 41, 59) : Color.White;
+                dugme.BackColor = secili ? seciliZemin : zemin;
+                dugme.ForeColor = secili ? (koyuTema ? Rgb(253, 224, 71) : Rgb(120, 53, 15)) : (koyuTema ? Rgb(203, 213, 224) : Rgb(75, 85, 99));
                 dugme.Font = new Font("Segoe UI", 10F, secili ? FontStyle.Bold : FontStyle.Regular);
-                dugme.FlatAppearance.MouseOverBackColor = secili ? Color.FromArgb(254, 243, 199) : Color.FromArgb(241, 245, 249);
+                dugme.FlatAppearance.MouseOverBackColor = secili ? seciliZemin : (koyuTema ? Rgb(51, 65, 85) : Rgb(241, 245, 249));
             }
         }
 
@@ -356,12 +471,12 @@ namespace SokMarketOtomasyon
             lblKartDeger_Musteri.Text = Convert.ToInt32(k["Musteri"]).ToString();
             lblKartDeger_Kritik.Text = Convert.ToInt32(k["Kritik"]).ToString();
 
-            var koyu = Color.FromArgb(31, 41, 55);
-            var cizgi = Color.FromArgb(229, 231, 235);
+            var koyu = koyuTema ? Color.FromArgb(226, 232, 240) : Color.FromArgb(31, 41, 55);
+            var cizgi = koyuTema ? Color.FromArgb(51, 65, 85) : Color.FromArgb(229, 231, 235);
 
             // Aylik ciro (sutun grafik)
             var aylik = Veritabani.Sorgu("SELECT Yil, Ay, ToplamCiro FROM dbo.vw_AylikSatisOzeti ORDER BY Yil, Ay");
-            var seri1 = new Series("Ciro") { ChartType = SeriesChartType.Column, Color = Color.FromArgb(255, 194, 14), IsValueShownAsLabel = true, LabelFormat = "N0" };
+            var seri1 = new Series("Ciro") { ChartType = SeriesChartType.Column, Color = Color.FromArgb(255, 194, 14), IsValueShownAsLabel = true, LabelFormat = "N0", LabelForeColor = koyu };
             seri1["PointWidth"] = "0.55";
             foreach (DataRow satir in aylik.Rows)
                 seri1.Points.AddXY(tr.DateTimeFormat.GetMonthName(Convert.ToInt32(satir["Ay"])) + " " + satir["Yil"], satir["ToplamCiro"]);
@@ -384,7 +499,7 @@ namespace SokMarketOtomasyon
             seri2.LegendText = "#VALX";
             var renkler = new[]
             {
-                Color.FromArgb(255, 194, 14), Color.FromArgb(31, 41, 55), Color.FromArgb(37, 99, 235), Color.FromArgb(22, 163, 74),
+                Color.FromArgb(255, 194, 14), Color.FromArgb(100, 116, 139), Color.FromArgb(37, 99, 235), Color.FromArgb(22, 163, 74),
                 Color.FromArgb(220, 38, 38), Color.FromArgb(147, 51, 234), Color.FromArgb(14, 165, 233), Color.FromArgb(249, 115, 22),
                 Color.FromArgb(236, 72, 153), Color.FromArgb(107, 114, 128), Color.FromArgb(132, 204, 22), Color.FromArgb(20, 184, 166)
             };
@@ -401,6 +516,12 @@ namespace SokMarketOtomasyon
             chartKategori.Titles.Add(new Title("Kategoriye göre ciro", Docking.Top, new Font("Segoe UI", 11F, FontStyle.Bold), koyu));
             legendKategori.Docking = Docking.Right;
             legendKategori.Font = new Font("Segoe UI", 9F);
+            legendKategori.ForeColor = koyu;
+            legendKategori.BackColor = Color.Transparent;
+            chartAreaAylik.BackColor = Color.Transparent;
+            chartAreaKategori.BackColor = Color.Transparent;
+            chartAreaAylik.AxisX.LabelStyle.ForeColor = koyu;
+            chartAreaAylik.AxisY.LabelStyle.ForeColor = koyu;
 
             dgvKritik.DataSource = Veritabani.Sorgu(
                 "SELECT UrunAdi AS [Ürün], StokMiktari AS [Stok], TedarikciAdi AS [Tedarikçi] " +
@@ -443,7 +564,7 @@ namespace SokMarketOtomasyon
                 lblDurum.Text = kritik == 0
                     ? "  Tüm ürünlerin stoğu yeterli."
                     : "  ⚠ Kritik stokta " + kritik + " ürün var (Raporlar → Kritik stok ürünleri).";
-                lblDurum.ForeColor = kritik == 0 ? Color.FromArgb(22, 101, 52) : Color.FromArgb(185, 28, 28);
+                lblDurum.ForeColor = kritik == 0 ? (koyuTema ? Color.FromArgb(134, 239, 172) : Color.FromArgb(22, 101, 52)) : (koyuTema ? Color.FromArgb(252, 165, 165) : Color.FromArgb(185, 28, 28));
             }
             catch (SqlException)
             {
@@ -559,6 +680,7 @@ namespace SokMarketOtomasyon
             cmbSatis_Urun.ValueMember = "UrunID";
             cmbSatis_Urun.DisplayMember = "UrunAdi";
             cmbSatis_Urun.DataSource = urunler.DefaultView;
+            MusteriPuaniYaz();
         }
 
         private void btnSepeteEkle_Click(object sender, EventArgs e)
@@ -623,6 +745,39 @@ namespace SokMarketOtomasyon
             ToplamiYaz();
         }
 
+        // ---------------- Musteri puan karti (sadakat.sql) ----------------
+        // Secili musterinin puanini okur; sadakat.sql kurulu degilse null doner.
+        private string MusteriPuanMetni()
+        {
+            if (musteri.Oku() == DBNull.Value) return null;
+            try
+            {
+                var tablo = Veritabani.Getir("usp_MusteriPuanGetir", new SqlParameter("@MusteriID", musteri.Oku()));
+                if (tablo.Rows.Count == 0) return null;
+                var r = tablo.Rows[0];
+                string metin = "Puan: " + r["Puan"] + "  (" + r["Seviye"] + ")";
+                int kalan = Convert.ToInt32(r["SonrakiSeviyeIcinKalan"]);
+                return metin + (kalan > 0 ? " - sonraki seviyeye " + kalan + " puan" : " - en üst seviye");
+            }
+            catch (SqlException)
+            {
+                return null;
+            }
+        }
+
+        private void MusteriPuaniYaz()
+        {
+            string metin = musteri.Oku() == DBNull.Value ? null : MusteriPuanMetni();
+            lblMusteriPuan.Text = metin == null
+                ? "Müşteri puanı: (sadakat.sql kurulu değil ya da müşteri seçilmedi)"
+                : "Müşteri kartı\n" + metin;
+        }
+
+        private void cmbSatis_Musteri_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            MusteriPuaniYaz();
+        }
+
         private void ToplamiYaz()
         {
             object tutar = sepet.Compute("SUM(Tutar)", "");
@@ -652,6 +807,8 @@ namespace SokMarketOtomasyon
                 fis.AppendLine(satir["Adet"] + " x " + satir["Urun"] + "  =  " + Convert.ToDecimal(satir["Tutar"]).ToString("N2"));
             fis.AppendLine(new string('-', 40));
             fis.AppendLine("TOPLAM: " + Convert.ToDecimal(sonuc.Rows[0]["ToplamTutar"]).ToString("N2") + " TL   (" + cmbSatis_Odeme.Text + ")");
+            string puanMetni = MusteriPuanMetni();
+            if (puanMetni != null) fis.AppendLine(puanMetni);
             Bildir(fis.ToString());
 
             sepet.Clear();

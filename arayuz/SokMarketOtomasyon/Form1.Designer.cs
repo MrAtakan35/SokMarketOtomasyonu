@@ -97,6 +97,7 @@
             this.btnSepeteEkle = new System.Windows.Forms.Button();
             this.btnSepettenCikar = new System.Windows.Forms.Button();
             this.btnSatisiTamamla = new System.Windows.Forms.Button();
+            this.lblMusteriPuan = new System.Windows.Forms.Label();
             this.tabMal = new System.Windows.Forms.TabPage();
             this.dgvMalGecmis = new System.Windows.Forms.DataGridView();
             this.lblMalToplam = new System.Windows.Forms.Label();
@@ -297,6 +298,7 @@
             this.lblSayfa = new System.Windows.Forms.Label();
             this.lblTarih = new System.Windows.Forms.Label();
             this.pnlUst = new System.Windows.Forms.Panel();
+            this.btnTema = new System.Windows.Forms.Button();
             this.pnlUstCizgi = new System.Windows.Forms.Panel();
             this.lblLogo = new System.Windows.Forms.Label();
             this.lblLogoAlt = new System.Windows.Forms.Label();
@@ -1167,6 +1169,18 @@
             this.btnSatisiTamamla.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSatisiTamamla.UseVisualStyleBackColor = false;
             this.btnSatisiTamamla.Click += new System.EventHandler(this.btnSatisiTamamla_Click);
+            // lblMusteriPuan
+            this.lblMusteriPuan.Name = "lblMusteriPuan";
+            this.lblMusteriPuan.Location = new System.Drawing.Point(14, 412);
+            this.lblMusteriPuan.Size = new System.Drawing.Size(312, 64);
+            this.lblMusteriPuan.BackColor = System.Drawing.Color.FromArgb(254, 243, 199);
+            this.lblMusteriPuan.ForeColor = System.Drawing.Color.FromArgb(120, 53, 15);
+            this.lblMusteriPuan.Padding = new System.Windows.Forms.Padding(12, 0, 8, 0);
+            this.lblMusteriPuan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMusteriPuan.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblMusteriPuan.Text = "Müşteri puanı: -";
+            this.cmbSatis_Musteri.SelectedIndexChanged += new System.EventHandler(this.cmbSatis_Musteri_SelectedIndexChanged);
+            this.pnlSatis.Controls.Add(this.lblMusteriPuan);
             this.pnlSatis.Controls.Add(this.lbl_Barkod_Satis);
             this.pnlSatis.Controls.Add(this.txtSatis_Barkod);
             this.pnlSatis.Controls.Add(this.lbl_Musteri_Satis);
@@ -1522,7 +1536,7 @@
             // cmbRapor_Tur
             this.cmbRapor_Tur.Name = "cmbRapor_Tur";
             this.cmbRapor_Tur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbRapor_Tur.Items.AddRange(new object[] { "En pahalı ürünler", "En çok satan ürünler", "En çok alışveriş yapan müşteriler", "Kategori bazlı satış özeti", "Marka bazlı stok durumu", "Kritik stok ürünleri", "Aylık satış özeti", "Günlük ciro", "Kasiyer performansı", "Ödeme tipi dağılımı", "Hiç satılmayan ürünler", "Mal alımları" });
+            this.cmbRapor_Tur.Items.AddRange(new object[] { "En pahalı ürünler", "En çok satan ürünler", "En çok alışveriş yapan müşteriler", "Kategori bazlı satış özeti", "Marka bazlı stok durumu", "Kritik stok ürünleri", "Aylık satış özeti", "Günlük ciro", "Kasiyer performansı", "Ödeme tipi dağılımı", "Hiç satılmayan ürünler", "Mal alımları", "Müşteri puan durumu" });
             this.cmbRapor_Tur.Location = new System.Drawing.Point(124, 18);
             this.cmbRapor_Tur.Size = new System.Drawing.Size(202, 25);
             this.cmbRapor_Tur.TabIndex = 1;
@@ -3430,8 +3444,23 @@
             this.pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlUst.Size = new System.Drawing.Size(1000, 64);
             this.pnlUst.BackColor = System.Drawing.Color.White;
+            // btnTema
+            this.btnTema.Name = "btnTema";
+            this.btnTema.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnTema.Size = new System.Drawing.Size(120, 64);
+            this.btnTema.BackColor = System.Drawing.Color.White;
+            this.btnTema.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
+            this.btnTema.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTema.FlatAppearance.BorderSize = 0;
+            this.btnTema.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnTema.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTema.TabStop = false;
+            this.btnTema.Text = "Koyu tema";
+            this.btnTema.UseVisualStyleBackColor = false;
+            this.btnTema.Click += new System.EventHandler(this.btnTema_Click);
             this.pnlUst.Controls.Add(this.lblSayfa);
             this.pnlUst.Controls.Add(this.lblTarih);
+            this.pnlUst.Controls.Add(this.btnTema);
             // pnlUstCizgi
             this.pnlUstCizgi.Name = "pnlUstCizgi";
             this.pnlUstCizgi.Dock = System.Windows.Forms.DockStyle.Top;
@@ -4019,6 +4048,7 @@
         private System.Windows.Forms.Button btnSepeteEkle;
         private System.Windows.Forms.Button btnSepettenCikar;
         private System.Windows.Forms.Button btnSatisiTamamla;
+        private System.Windows.Forms.Label lblMusteriPuan;
         private System.Windows.Forms.TabPage tabMal;
         private System.Windows.Forms.DataGridView dgvMalGecmis;
         private System.Windows.Forms.Label lblMalToplam;
@@ -4219,6 +4249,7 @@
         private System.Windows.Forms.Label lblSayfa;
         private System.Windows.Forms.Label lblTarih;
         private System.Windows.Forms.Panel pnlUst;
+        private System.Windows.Forms.Button btnTema;
         private System.Windows.Forms.Panel pnlUstCizgi;
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Label lblLogoAlt;
