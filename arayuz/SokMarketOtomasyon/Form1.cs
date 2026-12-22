@@ -187,6 +187,18 @@ namespace SokMarketOtomasyon
                     : Regex.Replace(sutun.Name, "(?<=[a-z])(?=[A-Z])", " ");
             }
 
+            // Urunler listesinde kritik stoktaki (50 ve alti) satirlar kirmizi yazilir.
+            if (izgara == dgvUrunler && izgara.Columns.Contains("StokMiktari"))
+                foreach (DataGridViewRow satir in izgara.Rows)
+                {
+                    object stok = satir.Cells["StokMiktari"].Value;
+                    if (stok != null && stok != DBNull.Value && Convert.ToInt32(stok) <= 50)
+                    {
+                        satir.DefaultCellStyle.ForeColor = Color.FromArgb(185, 28, 28);
+                        satir.Cells["StokMiktari"].Style.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                    }
+                }
+
             if (izgara.AutoSizeColumnsMode == DataGridViewAutoSizeColumnsMode.Fill) return;
             var son = izgara.Columns.Cast<DataGridViewColumn>().LastOrDefault(c => c.Visible);
             if (son != null)
@@ -456,6 +468,44 @@ namespace SokMarketOtomasyon
             ToplamiYaz();
         }
 
+        // Barkod okuyucu / klavye: barkodu yazip Enter'a basinca urun sepete eklenir.
+        private void txtSatis_Barkod_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+
+            string barkod = txtSatis_Barkod.Text.Trim();
+            if (barkod == "") return;
+            var urunler = (DataView)cmbSatis_Urun.DataSource;
+            for (int i = 0; i < urunler.Count; i++)
+            {
+                if (Convert.ToString(urunler[i]["Barkod"]) == barkod)
+                {
+                    cmbSatis_Urun.SelectedIndex = i;
+                    btnSepeteEkle.PerformClick();
+                    txtSatis_Barkod.Clear();
+                    return;
+                }
+            }
+            Bildir("Bu barkoda ait satışta olan bir ürün bulunamadı: " + barkod);
+            txtSatis_Barkod.SelectAll();
+        }
+
+        // Klavye kisayollari: F5 yenile, Ctrl+F arama kutusuna git, Ctrl+B barkod kutusuna git.
+        protected override bool ProcessCmdKey(ref Message msg, Keys tus)
+        {
+            if (tus == Keys.F5) { SekmeyiYenile(); return true; }
+            if (tus == (Keys.Control | Keys.F) && tablolar.ContainsKey(tabSekmeler.SelectedTab))
+            {
+                Acik.Ara.Focus(); Acik.Ara.SelectAll(); return true;
+            }
+            if (tus == (Keys.Control | Keys.B) && tabSekmeler.SelectedTab == tabSatis)
+            {
+                txtSatis_Barkod.Focus(); return true;
+            }
+            return base.ProcessCmdKey(ref msg, tus);
+        }
+
         private void btnSepettenCikar_Click(object sender, EventArgs e)
         {
             if (dgvSepet.CurrentRow == null) return;
@@ -626,10 +676,21 @@ namespace SokMarketOtomasyon
 
         private void btnRaporCsv_Click(object sender, EventArgs e)
         {
-            var veri = dgvRapor.DataSource as DataTable;
-            if (veri == null || veri.Rows.Count == 0) { Bildir("Kaydedilecek rapor yok."); return; }
+            CsvKaydet(dgvRapor.DataSource as DataTable, cmbRapor_Tur.Text, "Rapor");
+        }
 
-            using (var pencere = new SaveFileDialog { Filter = "CSV dosyası|*.csv", FileName = cmbRapor_Tur.Text + ".csv" })
+        // Tablo sekmelerinde: aramayla suzulmus listeyi CSV olarak kaydeder.
+        private void btnCsv_Click(object sender, EventArgs e)
+        {
+            var veri = Acik.Izgara.DataSource as DataTable;
+            CsvKaydet(veri == null ? null : veri.DefaultView.ToTable(), tabSekmeler.SelectedTab.Text, "Liste");
+        }
+
+        private void CsvKaydet(DataTable veri, string ad, string tur)
+        {
+            if (veri == null || veri.Rows.Count == 0) { Bildir("Kaydedilecek kayıt yok."); return; }
+
+            using (var pencere = new SaveFileDialog { Filter = "CSV dosyası|*.csv", FileName = ad + ".csv" })
             {
                 if (pencere.ShowDialog() != DialogResult.OK) return;
 
@@ -640,7 +701,7 @@ namespace SokMarketOtomasyon
 
                 // BOM'lu UTF-8: Excel Turkce karakterleri dogru acar
                 System.IO.File.WriteAllText(pencere.FileName, metin.ToString(), new System.Text.UTF8Encoding(true));
-                Bildir("Rapor kaydedildi:\n" + pencere.FileName);
+                Bildir(tur + " kaydedildi:\n" + pencere.FileName);
             }
         }
 

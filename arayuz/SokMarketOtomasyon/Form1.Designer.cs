@@ -71,6 +71,8 @@
             this.cmbSatis_Urun = new System.Windows.Forms.ComboBox();
             this.lbl_Adet_Satis = new System.Windows.Forms.Label();
             this.numSatis_Adet = new System.Windows.Forms.NumericUpDown();
+            this.lbl_Barkod_Satis = new System.Windows.Forms.Label();
+            this.txtSatis_Barkod = new System.Windows.Forms.TextBox();
             this.btnSepeteEkle = new System.Windows.Forms.Button();
             this.btnSepettenCikar = new System.Windows.Forms.Button();
             this.btnSatisiTamamla = new System.Windows.Forms.Button();
@@ -128,6 +130,7 @@
             this.btnUrunler_Guncelle = new System.Windows.Forms.Button();
             this.btnUrunler_Sil = new System.Windows.Forms.Button();
             this.btnUrunler_Temizle = new System.Windows.Forms.Button();
+            this.btnUrunler_Csv = new System.Windows.Forms.Button();
             this.tabKategoriler = new System.Windows.Forms.TabPage();
             this.dgvKategoriler = new System.Windows.Forms.DataGridView();
             this.pnlAraKategoriler = new System.Windows.Forms.Panel();
@@ -143,6 +146,7 @@
             this.btnKategoriler_Guncelle = new System.Windows.Forms.Button();
             this.btnKategoriler_Sil = new System.Windows.Forms.Button();
             this.btnKategoriler_Temizle = new System.Windows.Forms.Button();
+            this.btnKategoriler_Csv = new System.Windows.Forms.Button();
             this.tabMarkalar = new System.Windows.Forms.TabPage();
             this.dgvMarkalar = new System.Windows.Forms.DataGridView();
             this.pnlAraMarkalar = new System.Windows.Forms.Panel();
@@ -158,6 +162,7 @@
             this.btnMarkalar_Guncelle = new System.Windows.Forms.Button();
             this.btnMarkalar_Sil = new System.Windows.Forms.Button();
             this.btnMarkalar_Temizle = new System.Windows.Forms.Button();
+            this.btnMarkalar_Csv = new System.Windows.Forms.Button();
             this.tabTedarikciler = new System.Windows.Forms.TabPage();
             this.dgvTedarikciler = new System.Windows.Forms.DataGridView();
             this.pnlAraTedarikciler = new System.Windows.Forms.Panel();
@@ -179,6 +184,7 @@
             this.btnTedarikciler_Guncelle = new System.Windows.Forms.Button();
             this.btnTedarikciler_Sil = new System.Windows.Forms.Button();
             this.btnTedarikciler_Temizle = new System.Windows.Forms.Button();
+            this.btnTedarikciler_Csv = new System.Windows.Forms.Button();
             this.tabMusteriler = new System.Windows.Forms.TabPage();
             this.dgvMusteriler = new System.Windows.Forms.DataGridView();
             this.pnlAraMusteriler = new System.Windows.Forms.Panel();
@@ -198,6 +204,7 @@
             this.btnMusteriler_Guncelle = new System.Windows.Forms.Button();
             this.btnMusteriler_Sil = new System.Windows.Forms.Button();
             this.btnMusteriler_Temizle = new System.Windows.Forms.Button();
+            this.btnMusteriler_Csv = new System.Windows.Forms.Button();
             this.tabSatislar = new System.Windows.Forms.TabPage();
             this.dgvSatislar = new System.Windows.Forms.DataGridView();
             this.pnlAraSatislar = new System.Windows.Forms.Panel();
@@ -217,6 +224,7 @@
             this.btnSatislar_Guncelle = new System.Windows.Forms.Button();
             this.btnSatislar_Sil = new System.Windows.Forms.Button();
             this.btnSatislar_Temizle = new System.Windows.Forms.Button();
+            this.btnSatislar_Csv = new System.Windows.Forms.Button();
             this.tabSatisDetaylari = new System.Windows.Forms.TabPage();
             this.dgvSatisDetaylari = new System.Windows.Forms.DataGridView();
             this.pnlAraSatisDetaylari = new System.Windows.Forms.Panel();
@@ -236,6 +244,7 @@
             this.btnSatisDetaylari_Guncelle = new System.Windows.Forms.Button();
             this.btnSatisDetaylari_Sil = new System.Windows.Forms.Button();
             this.btnSatisDetaylari_Temizle = new System.Windows.Forms.Button();
+            this.btnSatisDetaylari_Csv = new System.Windows.Forms.Button();
             this.tabStokHareketLog = new System.Windows.Forms.TabPage();
             this.dgvStokHareketLog = new System.Windows.Forms.DataGridView();
             this.pnlAraStokHareketLog = new System.Windows.Forms.Panel();
@@ -261,6 +270,7 @@
             this.btnStokHareketLog_Guncelle = new System.Windows.Forms.Button();
             this.btnStokHareketLog_Sil = new System.Windows.Forms.Button();
             this.btnStokHareketLog_Temizle = new System.Windows.Forms.Button();
+            this.btnStokHareketLog_Csv = new System.Windows.Forms.Button();
             this.tabSekmeler = new System.Windows.Forms.TabControl();
             this.pnlIcerik = new System.Windows.Forms.Panel();
             this.lblSayfa = new System.Windows.Forms.Label();
@@ -861,9 +871,23 @@
             this.numSatis_Adet.TabIndex = 5;
             this.numSatis_Adet.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numSatis_Adet.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // lbl_Barkod_Satis
+            this.lbl_Barkod_Satis.Name = "lbl_Barkod_Satis";
+            this.lbl_Barkod_Satis.Location = new System.Drawing.Point(14, 211);
+            this.lbl_Barkod_Satis.Size = new System.Drawing.Size(106, 23);
+            this.lbl_Barkod_Satis.TabIndex = 0;
+            this.lbl_Barkod_Satis.Text = "Barkod (Enter)";
+            this.lbl_Barkod_Satis.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
+            // txtSatis_Barkod
+            this.txtSatis_Barkod.Name = "txtSatis_Barkod";
+            this.txtSatis_Barkod.MaxLength = 30;
+            this.txtSatis_Barkod.Location = new System.Drawing.Point(124, 208);
+            this.txtSatis_Barkod.Size = new System.Drawing.Size(202, 25);
+            this.txtSatis_Barkod.TabIndex = 6;
+            this.txtSatis_Barkod.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSatis_Barkod_KeyDown);
             // btnSepeteEkle
             this.btnSepeteEkle.Name = "btnSepeteEkle";
-            this.btnSepeteEkle.Location = new System.Drawing.Point(14, 214);
+            this.btnSepeteEkle.Location = new System.Drawing.Point(14, 252);
             this.btnSepeteEkle.Size = new System.Drawing.Size(312, 40);
             this.btnSepeteEkle.TabIndex = 10;
             this.btnSepeteEkle.Text = "Sepete Ekle";
@@ -877,7 +901,7 @@
             this.btnSepeteEkle.Click += new System.EventHandler(this.btnSepeteEkle_Click);
             // btnSepettenCikar
             this.btnSepettenCikar.Name = "btnSepettenCikar";
-            this.btnSepettenCikar.Location = new System.Drawing.Point(14, 262);
+            this.btnSepettenCikar.Location = new System.Drawing.Point(14, 300);
             this.btnSepettenCikar.Size = new System.Drawing.Size(312, 40);
             this.btnSepettenCikar.TabIndex = 11;
             this.btnSepettenCikar.Text = "Seçileni Sepetten Çıkar";
@@ -891,7 +915,7 @@
             this.btnSepettenCikar.Click += new System.EventHandler(this.btnSepettenCikar_Click);
             // btnSatisiTamamla
             this.btnSatisiTamamla.Name = "btnSatisiTamamla";
-            this.btnSatisiTamamla.Location = new System.Drawing.Point(14, 310);
+            this.btnSatisiTamamla.Location = new System.Drawing.Point(14, 348);
             this.btnSatisiTamamla.Size = new System.Drawing.Size(312, 40);
             this.btnSatisiTamamla.TabIndex = 12;
             this.btnSatisiTamamla.Text = "Satışı Tamamla";
@@ -903,6 +927,8 @@
             this.btnSatisiTamamla.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSatisiTamamla.UseVisualStyleBackColor = false;
             this.btnSatisiTamamla.Click += new System.EventHandler(this.btnSatisiTamamla_Click);
+            this.pnlSatis.Controls.Add(this.lbl_Barkod_Satis);
+            this.pnlSatis.Controls.Add(this.txtSatis_Barkod);
             this.pnlSatis.Controls.Add(this.lbl_Musteri_Satis);
             this.pnlSatis.Controls.Add(this.cmbSatis_Musteri);
             this.pnlSatis.Controls.Add(this.lbl_Odeme_Satis);
@@ -1528,6 +1554,20 @@
             this.btnUrunler_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnUrunler_Temizle.UseVisualStyleBackColor = false;
             this.btnUrunler_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnUrunler_Csv
+            this.btnUrunler_Csv.Name = "btnUrunler_Csv";
+            this.btnUrunler_Csv.Location = new System.Drawing.Point(14, 526);
+            this.btnUrunler_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnUrunler_Csv.TabIndex = 14;
+            this.btnUrunler_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnUrunler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnUrunler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnUrunler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUrunler_Csv.FlatAppearance.BorderSize = 0;
+            this.btnUrunler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUrunler_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnUrunler_Csv.UseVisualStyleBackColor = false;
+            this.btnUrunler_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlUrunler.Controls.Add(this.lbl_UrunAdi_Urunler);
             this.pnlUrunler.Controls.Add(this.txtUrunler_UrunAdi);
             this.pnlUrunler.Controls.Add(this.lbl_Barkod_Urunler);
@@ -1548,6 +1588,7 @@
             this.pnlUrunler.Controls.Add(this.btnUrunler_Guncelle);
             this.pnlUrunler.Controls.Add(this.btnUrunler_Sil);
             this.pnlUrunler.Controls.Add(this.btnUrunler_Temizle);
+            this.pnlUrunler.Controls.Add(this.btnUrunler_Csv);
             this.tabUrunler.Controls.Add(this.dgvUrunler);
             this.tabUrunler.Controls.Add(this.pnlAraUrunler);
             this.tabUrunler.Controls.Add(this.spcUrunler);
@@ -1715,6 +1756,20 @@
             this.btnKategoriler_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnKategoriler_Temizle.UseVisualStyleBackColor = false;
             this.btnKategoriler_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnKategoriler_Csv
+            this.btnKategoriler_Csv.Name = "btnKategoriler_Csv";
+            this.btnKategoriler_Csv.Location = new System.Drawing.Point(14, 298);
+            this.btnKategoriler_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnKategoriler_Csv.TabIndex = 14;
+            this.btnKategoriler_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnKategoriler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnKategoriler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnKategoriler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKategoriler_Csv.FlatAppearance.BorderSize = 0;
+            this.btnKategoriler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnKategoriler_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnKategoriler_Csv.UseVisualStyleBackColor = false;
+            this.btnKategoriler_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlKategoriler.Controls.Add(this.lbl_KategoriAdi_Kategoriler);
             this.pnlKategoriler.Controls.Add(this.txtKategoriler_KategoriAdi);
             this.pnlKategoriler.Controls.Add(this.lbl_Aciklama_Kategoriler);
@@ -1723,6 +1778,7 @@
             this.pnlKategoriler.Controls.Add(this.btnKategoriler_Guncelle);
             this.pnlKategoriler.Controls.Add(this.btnKategoriler_Sil);
             this.pnlKategoriler.Controls.Add(this.btnKategoriler_Temizle);
+            this.pnlKategoriler.Controls.Add(this.btnKategoriler_Csv);
             this.tabKategoriler.Controls.Add(this.dgvKategoriler);
             this.tabKategoriler.Controls.Add(this.pnlAraKategoriler);
             this.tabKategoriler.Controls.Add(this.spcKategoriler);
@@ -1890,6 +1946,20 @@
             this.btnMarkalar_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnMarkalar_Temizle.UseVisualStyleBackColor = false;
             this.btnMarkalar_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnMarkalar_Csv
+            this.btnMarkalar_Csv.Name = "btnMarkalar_Csv";
+            this.btnMarkalar_Csv.Location = new System.Drawing.Point(14, 298);
+            this.btnMarkalar_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnMarkalar_Csv.TabIndex = 14;
+            this.btnMarkalar_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnMarkalar_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnMarkalar_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnMarkalar_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMarkalar_Csv.FlatAppearance.BorderSize = 0;
+            this.btnMarkalar_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMarkalar_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnMarkalar_Csv.UseVisualStyleBackColor = false;
+            this.btnMarkalar_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlMarkalar.Controls.Add(this.lbl_MarkaAdi_Markalar);
             this.pnlMarkalar.Controls.Add(this.txtMarkalar_MarkaAdi);
             this.pnlMarkalar.Controls.Add(this.lbl_Ulke_Markalar);
@@ -1898,6 +1968,7 @@
             this.pnlMarkalar.Controls.Add(this.btnMarkalar_Guncelle);
             this.pnlMarkalar.Controls.Add(this.btnMarkalar_Sil);
             this.pnlMarkalar.Controls.Add(this.btnMarkalar_Temizle);
+            this.pnlMarkalar.Controls.Add(this.btnMarkalar_Csv);
             this.tabMarkalar.Controls.Add(this.dgvMarkalar);
             this.tabMarkalar.Controls.Add(this.pnlAraMarkalar);
             this.tabMarkalar.Controls.Add(this.spcMarkalar);
@@ -2104,6 +2175,20 @@
             this.btnTedarikciler_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnTedarikciler_Temizle.UseVisualStyleBackColor = false;
             this.btnTedarikciler_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnTedarikciler_Csv
+            this.btnTedarikciler_Csv.Name = "btnTedarikciler_Csv";
+            this.btnTedarikciler_Csv.Location = new System.Drawing.Point(14, 412);
+            this.btnTedarikciler_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnTedarikciler_Csv.TabIndex = 14;
+            this.btnTedarikciler_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnTedarikciler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnTedarikciler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnTedarikciler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTedarikciler_Csv.FlatAppearance.BorderSize = 0;
+            this.btnTedarikciler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTedarikciler_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnTedarikciler_Csv.UseVisualStyleBackColor = false;
+            this.btnTedarikciler_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlTedarikciler.Controls.Add(this.lbl_FirmaAdi_Tedarikciler);
             this.pnlTedarikciler.Controls.Add(this.txtTedarikciler_FirmaAdi);
             this.pnlTedarikciler.Controls.Add(this.lbl_YetkiliKisi_Tedarikciler);
@@ -2118,6 +2203,7 @@
             this.pnlTedarikciler.Controls.Add(this.btnTedarikciler_Guncelle);
             this.pnlTedarikciler.Controls.Add(this.btnTedarikciler_Sil);
             this.pnlTedarikciler.Controls.Add(this.btnTedarikciler_Temizle);
+            this.pnlTedarikciler.Controls.Add(this.btnTedarikciler_Csv);
             this.tabTedarikciler.Controls.Add(this.dgvTedarikciler);
             this.tabTedarikciler.Controls.Add(this.pnlAraTedarikciler);
             this.tabTedarikciler.Controls.Add(this.spcTedarikciler);
@@ -2312,6 +2398,20 @@
             this.btnMusteriler_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnMusteriler_Temizle.UseVisualStyleBackColor = false;
             this.btnMusteriler_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnMusteriler_Csv
+            this.btnMusteriler_Csv.Name = "btnMusteriler_Csv";
+            this.btnMusteriler_Csv.Location = new System.Drawing.Point(14, 374);
+            this.btnMusteriler_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnMusteriler_Csv.TabIndex = 14;
+            this.btnMusteriler_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnMusteriler_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnMusteriler_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnMusteriler_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMusteriler_Csv.FlatAppearance.BorderSize = 0;
+            this.btnMusteriler_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMusteriler_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnMusteriler_Csv.UseVisualStyleBackColor = false;
+            this.btnMusteriler_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlMusteriler.Controls.Add(this.lbl_AdSoyad_Musteriler);
             this.pnlMusteriler.Controls.Add(this.txtMusteriler_AdSoyad);
             this.pnlMusteriler.Controls.Add(this.lbl_Telefon_Musteriler);
@@ -2324,6 +2424,7 @@
             this.pnlMusteriler.Controls.Add(this.btnMusteriler_Guncelle);
             this.pnlMusteriler.Controls.Add(this.btnMusteriler_Sil);
             this.pnlMusteriler.Controls.Add(this.btnMusteriler_Temizle);
+            this.pnlMusteriler.Controls.Add(this.btnMusteriler_Csv);
             this.tabMusteriler.Controls.Add(this.dgvMusteriler);
             this.tabMusteriler.Controls.Add(this.pnlAraMusteriler);
             this.tabMusteriler.Controls.Add(this.spcMusteriler);
@@ -2521,6 +2622,20 @@
             this.btnSatislar_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSatislar_Temizle.UseVisualStyleBackColor = false;
             this.btnSatislar_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnSatislar_Csv
+            this.btnSatislar_Csv.Name = "btnSatislar_Csv";
+            this.btnSatislar_Csv.Location = new System.Drawing.Point(14, 374);
+            this.btnSatislar_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnSatislar_Csv.TabIndex = 14;
+            this.btnSatislar_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnSatislar_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnSatislar_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnSatislar_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSatislar_Csv.FlatAppearance.BorderSize = 0;
+            this.btnSatislar_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSatislar_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSatislar_Csv.UseVisualStyleBackColor = false;
+            this.btnSatislar_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlSatislar.Controls.Add(this.lbl_MusteriID_Satislar);
             this.pnlSatislar.Controls.Add(this.cmbSatislar_MusteriID);
             this.pnlSatislar.Controls.Add(this.lbl_SatisTarihi_Satislar);
@@ -2533,6 +2648,7 @@
             this.pnlSatislar.Controls.Add(this.btnSatislar_Guncelle);
             this.pnlSatislar.Controls.Add(this.btnSatislar_Sil);
             this.pnlSatislar.Controls.Add(this.btnSatislar_Temizle);
+            this.pnlSatislar.Controls.Add(this.btnSatislar_Csv);
             this.tabSatislar.Controls.Add(this.dgvSatislar);
             this.tabSatislar.Controls.Add(this.pnlAraSatislar);
             this.tabSatislar.Controls.Add(this.spcSatislar);
@@ -2729,6 +2845,20 @@
             this.btnSatisDetaylari_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSatisDetaylari_Temizle.UseVisualStyleBackColor = false;
             this.btnSatisDetaylari_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnSatisDetaylari_Csv
+            this.btnSatisDetaylari_Csv.Name = "btnSatisDetaylari_Csv";
+            this.btnSatisDetaylari_Csv.Location = new System.Drawing.Point(14, 374);
+            this.btnSatisDetaylari_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnSatisDetaylari_Csv.TabIndex = 14;
+            this.btnSatisDetaylari_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnSatisDetaylari_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnSatisDetaylari_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnSatisDetaylari_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSatisDetaylari_Csv.FlatAppearance.BorderSize = 0;
+            this.btnSatisDetaylari_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSatisDetaylari_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSatisDetaylari_Csv.UseVisualStyleBackColor = false;
+            this.btnSatisDetaylari_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlSatisDetaylari.Controls.Add(this.lbl_SatisID_SatisDetaylari);
             this.pnlSatisDetaylari.Controls.Add(this.cmbSatisDetaylari_SatisID);
             this.pnlSatisDetaylari.Controls.Add(this.lbl_UrunID_SatisDetaylari);
@@ -2741,6 +2871,7 @@
             this.pnlSatisDetaylari.Controls.Add(this.btnSatisDetaylari_Guncelle);
             this.pnlSatisDetaylari.Controls.Add(this.btnSatisDetaylari_Sil);
             this.pnlSatisDetaylari.Controls.Add(this.btnSatisDetaylari_Temizle);
+            this.pnlSatisDetaylari.Controls.Add(this.btnSatisDetaylari_Csv);
             this.tabSatisDetaylari.Controls.Add(this.dgvSatisDetaylari);
             this.tabSatisDetaylari.Controls.Add(this.pnlAraSatisDetaylari);
             this.tabSatisDetaylari.Controls.Add(this.spcSatisDetaylari);
@@ -2975,6 +3106,20 @@
             this.btnStokHareketLog_Temizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnStokHareketLog_Temizle.UseVisualStyleBackColor = false;
             this.btnStokHareketLog_Temizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // btnStokHareketLog_Csv
+            this.btnStokHareketLog_Csv.Name = "btnStokHareketLog_Csv";
+            this.btnStokHareketLog_Csv.Location = new System.Drawing.Point(14, 488);
+            this.btnStokHareketLog_Csv.Size = new System.Drawing.Size(312, 40);
+            this.btnStokHareketLog_Csv.TabIndex = 14;
+            this.btnStokHareketLog_Csv.Text = "Listeyi CSV Olarak Kaydet";
+            this.btnStokHareketLog_Csv.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.btnStokHareketLog_Csv.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnStokHareketLog_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStokHareketLog_Csv.FlatAppearance.BorderSize = 0;
+            this.btnStokHareketLog_Csv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStokHareketLog_Csv.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnStokHareketLog_Csv.UseVisualStyleBackColor = false;
+            this.btnStokHareketLog_Csv.Click += new System.EventHandler(this.btnCsv_Click);
             this.pnlStokHareketLog.Controls.Add(this.lbl_UrunID_StokHareketLog);
             this.pnlStokHareketLog.Controls.Add(this.cmbStokHareketLog_UrunID);
             this.pnlStokHareketLog.Controls.Add(this.lbl_EskiStok_StokHareketLog);
@@ -2993,6 +3138,7 @@
             this.pnlStokHareketLog.Controls.Add(this.btnStokHareketLog_Guncelle);
             this.pnlStokHareketLog.Controls.Add(this.btnStokHareketLog_Sil);
             this.pnlStokHareketLog.Controls.Add(this.btnStokHareketLog_Temizle);
+            this.pnlStokHareketLog.Controls.Add(this.btnStokHareketLog_Csv);
             this.tabStokHareketLog.Controls.Add(this.dgvStokHareketLog);
             this.tabStokHareketLog.Controls.Add(this.pnlAraStokHareketLog);
             this.tabStokHareketLog.Controls.Add(this.spcStokHareketLog);
@@ -3566,6 +3712,8 @@
         private System.Windows.Forms.ComboBox cmbSatis_Urun;
         private System.Windows.Forms.Label lbl_Adet_Satis;
         private System.Windows.Forms.NumericUpDown numSatis_Adet;
+        private System.Windows.Forms.Label lbl_Barkod_Satis;
+        private System.Windows.Forms.TextBox txtSatis_Barkod;
         private System.Windows.Forms.Button btnSepeteEkle;
         private System.Windows.Forms.Button btnSepettenCikar;
         private System.Windows.Forms.Button btnSatisiTamamla;
@@ -3623,6 +3771,7 @@
         private System.Windows.Forms.Button btnUrunler_Guncelle;
         private System.Windows.Forms.Button btnUrunler_Sil;
         private System.Windows.Forms.Button btnUrunler_Temizle;
+        private System.Windows.Forms.Button btnUrunler_Csv;
         private System.Windows.Forms.TabPage tabKategoriler;
         private System.Windows.Forms.DataGridView dgvKategoriler;
         private System.Windows.Forms.Panel pnlAraKategoriler;
@@ -3638,6 +3787,7 @@
         private System.Windows.Forms.Button btnKategoriler_Guncelle;
         private System.Windows.Forms.Button btnKategoriler_Sil;
         private System.Windows.Forms.Button btnKategoriler_Temizle;
+        private System.Windows.Forms.Button btnKategoriler_Csv;
         private System.Windows.Forms.TabPage tabMarkalar;
         private System.Windows.Forms.DataGridView dgvMarkalar;
         private System.Windows.Forms.Panel pnlAraMarkalar;
@@ -3653,6 +3803,7 @@
         private System.Windows.Forms.Button btnMarkalar_Guncelle;
         private System.Windows.Forms.Button btnMarkalar_Sil;
         private System.Windows.Forms.Button btnMarkalar_Temizle;
+        private System.Windows.Forms.Button btnMarkalar_Csv;
         private System.Windows.Forms.TabPage tabTedarikciler;
         private System.Windows.Forms.DataGridView dgvTedarikciler;
         private System.Windows.Forms.Panel pnlAraTedarikciler;
@@ -3674,6 +3825,7 @@
         private System.Windows.Forms.Button btnTedarikciler_Guncelle;
         private System.Windows.Forms.Button btnTedarikciler_Sil;
         private System.Windows.Forms.Button btnTedarikciler_Temizle;
+        private System.Windows.Forms.Button btnTedarikciler_Csv;
         private System.Windows.Forms.TabPage tabMusteriler;
         private System.Windows.Forms.DataGridView dgvMusteriler;
         private System.Windows.Forms.Panel pnlAraMusteriler;
@@ -3693,6 +3845,7 @@
         private System.Windows.Forms.Button btnMusteriler_Guncelle;
         private System.Windows.Forms.Button btnMusteriler_Sil;
         private System.Windows.Forms.Button btnMusteriler_Temizle;
+        private System.Windows.Forms.Button btnMusteriler_Csv;
         private System.Windows.Forms.TabPage tabSatislar;
         private System.Windows.Forms.DataGridView dgvSatislar;
         private System.Windows.Forms.Panel pnlAraSatislar;
@@ -3712,6 +3865,7 @@
         private System.Windows.Forms.Button btnSatislar_Guncelle;
         private System.Windows.Forms.Button btnSatislar_Sil;
         private System.Windows.Forms.Button btnSatislar_Temizle;
+        private System.Windows.Forms.Button btnSatislar_Csv;
         private System.Windows.Forms.TabPage tabSatisDetaylari;
         private System.Windows.Forms.DataGridView dgvSatisDetaylari;
         private System.Windows.Forms.Panel pnlAraSatisDetaylari;
@@ -3731,6 +3885,7 @@
         private System.Windows.Forms.Button btnSatisDetaylari_Guncelle;
         private System.Windows.Forms.Button btnSatisDetaylari_Sil;
         private System.Windows.Forms.Button btnSatisDetaylari_Temizle;
+        private System.Windows.Forms.Button btnSatisDetaylari_Csv;
         private System.Windows.Forms.TabPage tabStokHareketLog;
         private System.Windows.Forms.DataGridView dgvStokHareketLog;
         private System.Windows.Forms.Panel pnlAraStokHareketLog;
@@ -3756,6 +3911,7 @@
         private System.Windows.Forms.Button btnStokHareketLog_Guncelle;
         private System.Windows.Forms.Button btnStokHareketLog_Sil;
         private System.Windows.Forms.Button btnStokHareketLog_Temizle;
+        private System.Windows.Forms.Button btnStokHareketLog_Csv;
         private System.Windows.Forms.TabControl tabSekmeler;
         private System.Windows.Forms.Panel pnlIcerik;
         private System.Windows.Forms.Label lblSayfa;
