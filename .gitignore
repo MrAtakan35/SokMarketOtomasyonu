@@ -1,0 +1,21 @@
+﻿## Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.cache
+packages/
+TestResults/
+
+## Yerel yedekler ve ciktilar
+*.bak
+*.log
+database_yedek.sql
+db_install_output.txt
+
+## Isletim sistemi
+Thumbs.db
+.DS_Store
