@@ -54,6 +54,13 @@ namespace SokMarketOtomasyon
             foreach (var izgara in IzgaralariBul(this))
                 izgara.DataBindingComplete += Izgara_DataBindingComplete;
 
+            // Cizimli paneller titremesin
+            foreach (Control c in new Control[] { pnlHero })
+            {
+                typeof(Control).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(c, true, null);
+                c.Resize += (o, a) => ((Control)o).Invalidate();
+            }
+
             // Ust sekme basliklari gizlenir, gezinme soldaki menuden yapilir.
             // (Tasarim ekraninda sekmeler duzenleme icin gorunur kalir.)
             tabSekmeler.Appearance = TabAppearance.FlatButtons;
@@ -208,6 +215,107 @@ namespace SokMarketOtomasyon
             }
         }
 
+        // ---------------- Ana sayfa cizimleri (logo, desen) ----------------
+        private static void SepetCiz(Graphics g, RectangleF r, Color renk)
+        {
+            using (var kalem = new Pen(renk, Math.Max(2f, r.Width / 11f)) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round, LineJoin = System.Drawing.Drawing2D.LineJoin.Round })
+            using (var firca = new SolidBrush(renk))
+            {
+                Func<float, float, PointF> n = (x, y) => new PointF(r.X + r.Width * x, r.Y + r.Height * y);
+                g.DrawLines(kalem, new[] { n(0.16f, 0.27f), n(0.28f, 0.27f), n(0.38f, 0.64f), n(0.76f, 0.64f), n(0.84f, 0.38f), n(0.31f, 0.38f) });
+                float tekerlek = r.Width * 0.07f;
+                var a = n(0.42f, 0.76f); var b = n(0.72f, 0.76f);
+                g.FillEllipse(firca, a.X - tekerlek, a.Y - tekerlek, tekerlek * 2, tekerlek * 2);
+                g.FillEllipse(firca, b.X - tekerlek, b.Y - tekerlek, tekerlek * 2, tekerlek * 2);
+            }
+        }
+
+        private static void LogoCiz(Graphics g, RectangleF alan)
+        {
+            using (var sari = new SolidBrush(Color.FromArgb(255, 194, 14)))
+                g.FillEllipse(sari, alan);
+            SepetCiz(g, new RectangleF(alan.X + alan.Width * 0.12f, alan.Y + alan.Height * 0.08f, alan.Width * 0.76f, alan.Height * 0.76f), Color.FromArgb(17, 24, 39));
+        }
+
+        private void lblLogo_Paint(object sender, PaintEventArgs e)
+        {
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            LogoCiz(e.Graphics, new RectangleF(22, 12, 42, 42));
+        }
+
+        // Kisayol kartlarina yari saydam dairelerden desen cizer (yazinin altinda kalir).
+        private void btnHizli_Paint(object sender, PaintEventArgs e)
+        {
+            var d = (Control)sender;
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var acik = new SolidBrush(Color.FromArgb(38, 255, 255, 255)))
+            {
+                g.FillEllipse(acik, d.Width - 70, -40, 120, 120);
+                g.FillEllipse(acik, -30, d.Height - 50, 90, 90);
+            }
+            using (var kalem = new Pen(Color.FromArgb(90, 255, 255, 255), 3))
+                g.DrawLine(kalem, d.Width / 2 - 22, d.Height - 26, d.Width / 2 + 22, d.Height - 26);
+        }
+
+        private void pnlHero_Paint(object sender, PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            var p = (Control)sender;
+            int w = p.ClientSize.Width, h = p.ClientSize.Height;
+            if (w < 10 || h < 10) return;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+
+            using (var zemin = new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(0, 0, w, h), Color.FromArgb(17, 24, 39), Color.FromArgb(55, 65, 81), 20f))
+                g.FillRectangle(zemin, 0, 0, w, h);
+
+            // nokta deseni
+            using (var nokta = new SolidBrush(Color.FromArgb(22, 255, 255, 255)))
+                for (int x = 14; x < w; x += 26)
+                    for (int y = 14; y < h; y += 26)
+                        g.FillEllipse(nokta, x, y, 3, 3);
+
+            // sag taraf: sari serit ve daireler
+            using (var serit1 = new SolidBrush(Color.FromArgb(255, 194, 14)))
+                g.FillPolygon(serit1, new[] { new Point(w - 300, 0), new Point(w - 210, 0), new Point(w - 330, h), new Point(w - 420, h) });
+            using (var serit2 = new SolidBrush(Color.FromArgb(90, 255, 194, 14)))
+                g.FillPolygon(serit2, new[] { new Point(w - 190, 0), new Point(w - 150, 0), new Point(w - 270, h), new Point(w - 310, h) });
+            using (var daire = new SolidBrush(Color.FromArgb(40, 255, 194, 14)))
+            {
+                g.FillEllipse(daire, w - 190, -60, 260, 260);
+                g.FillEllipse(daire, w - 110, 90, 170, 170);
+            }
+            using (var kalem = new Pen(Color.FromArgb(70, 255, 255, 255), 2))
+                g.DrawEllipse(kalem, w - 160, 30, 120, 120);
+            LogoCiz(g, new RectangleF(w - 150, 40, 100, 100));
+
+            // sol taraf: logo ve yazilar
+            LogoCiz(g, new RectangleF(40, 42, 118, 118));
+            using (var buyuk = new Font("Segoe UI", 30F, FontStyle.Bold))
+            using (var orta = new Font("Segoe UI", 13F, FontStyle.Bold))
+            using (var kucuk = new Font("Segoe UI", 11F))
+            {
+                g.DrawString("Hoş geldiniz", buyuk, Brushes.White, 182, 34);
+                using (var sari = new SolidBrush(Color.FromArgb(255, 194, 14)))
+                    g.DrawString("ŞOK MARKET OTOMASYON SİSTEMİ", orta, sari, 186, 96);
+                using (var gri = new SolidBrush(Color.FromArgb(209, 213, 219)))
+                    g.DrawString(DateTime.Now.ToString("d MMMM yyyy, dddd", new CultureInfo("tr-TR")), kucuk, gri, 187, 128);
+            }
+        }
+
+        private void AnaYenile()
+        {
+            var k = Veritabani.Sorgu(
+                "SELECT (SELECT ISNULL(SUM(ToplamTutar), 0) FROM dbo.Satislar) AS Ciro, " +
+                "(SELECT COUNT(*) FROM dbo.Satislar) AS Satis, " +
+                "(SELECT COUNT(*) FROM dbo.vw_KritikStokUrunleri) AS Kritik").Rows[0];
+            lblKartDeger_AnaCiro.Text = Convert.ToDecimal(k["Ciro"]).ToString("N0", new CultureInfo("tr-TR")) + " TL";
+            lblKartDeger_AnaSatis.Text = Convert.ToInt32(k["Satis"]).ToString();
+            lblKartDeger_AnaKritik.Text = Convert.ToInt32(k["Kritik"]).ToString();
+            pnlHero.Invalidate();
+        }
+
         // ---------------- Yan menu ----------------
         private void btnMenu_Click(object sender, EventArgs e)
         {
@@ -316,7 +424,8 @@ namespace SokMarketOtomasyon
         {
             Veritabani.Dene(() =>
             {
-                if (tabSekmeler.SelectedTab == tabOzet) OzetYenile();
+                if (tabSekmeler.SelectedTab == tabAna) AnaYenile();
+                else if (tabSekmeler.SelectedTab == tabOzet) OzetYenile();
                 else if (tabSekmeler.SelectedTab == tabSatis) SatisYenile();
                 else if (tabSekmeler.SelectedTab == tabMal) MalYenile();
                 else if (tabSekmeler.SelectedTab == tabRapor) RaporuGoster();

@@ -17,6 +17,27 @@
 
         private void InitializeComponent()
         {
+            this.tabAna = new System.Windows.Forms.TabPage();
+            this.pnlHero = new System.Windows.Forms.Panel();
+            this.tlpHizli = new System.Windows.Forms.TableLayoutPanel();
+            this.btnHizli_Satis = new System.Windows.Forms.Button();
+            this.btnHizli_Mal = new System.Windows.Forms.Button();
+            this.btnHizli_Urunler = new System.Windows.Forms.Button();
+            this.btnHizli_Rapor = new System.Windows.Forms.Button();
+            this.btnHizli_Ozet = new System.Windows.Forms.Button();
+            this.tlpBilgi = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlKart_AnaCiro = new System.Windows.Forms.Panel();
+            this.pnlKartSerit_AnaCiro = new System.Windows.Forms.Panel();
+            this.lblKartBaslik_AnaCiro = new System.Windows.Forms.Label();
+            this.lblKartDeger_AnaCiro = new System.Windows.Forms.Label();
+            this.pnlKart_AnaSatis = new System.Windows.Forms.Panel();
+            this.pnlKartSerit_AnaSatis = new System.Windows.Forms.Panel();
+            this.lblKartBaslik_AnaSatis = new System.Windows.Forms.Label();
+            this.lblKartDeger_AnaSatis = new System.Windows.Forms.Label();
+            this.pnlKart_AnaKritik = new System.Windows.Forms.Panel();
+            this.pnlKartSerit_AnaKritik = new System.Windows.Forms.Panel();
+            this.lblKartBaslik_AnaKritik = new System.Windows.Forms.Label();
+            this.lblKartDeger_AnaKritik = new System.Windows.Forms.Label();
             this.tabOzet = new System.Windows.Forms.TabPage();
             this.tlpKartlar = new System.Windows.Forms.TableLayoutPanel();
             this.pnlKart_Ciro = new System.Windows.Forms.Panel();
@@ -280,6 +301,7 @@
             this.lblLogo = new System.Windows.Forms.Label();
             this.lblLogoAlt = new System.Windows.Forms.Label();
             this.lblGrupGenel = new System.Windows.Forms.Label();
+            this.btnMenu_Ana = new System.Windows.Forms.Button();
             this.btnMenu_Ozet = new System.Windows.Forms.Button();
             this.lblGrupIslem = new System.Windows.Forms.Label();
             this.btnMenu_Satis = new System.Windows.Forms.Button();
@@ -322,6 +344,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.numStokHareketLog_EskiStok)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStokHareketLog_YeniStok)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStokHareketLog_Adet)).BeginInit();
+            this.tabAna.SuspendLayout();
+            this.pnlHero.SuspendLayout();
+            this.tlpHizli.SuspendLayout();
+            this.tlpBilgi.SuspendLayout();
+            this.pnlKart_AnaCiro.SuspendLayout();
+            this.pnlKartSerit_AnaCiro.SuspendLayout();
+            this.pnlKart_AnaSatis.SuspendLayout();
+            this.pnlKartSerit_AnaSatis.SuspendLayout();
+            this.pnlKart_AnaKritik.SuspendLayout();
+            this.pnlKartSerit_AnaKritik.SuspendLayout();
             this.tabOzet.SuspendLayout();
             this.tlpKartlar.SuspendLayout();
             this.pnlKart_Ciro.SuspendLayout();
@@ -386,6 +418,214 @@
             this.pnlUstCizgi.SuspendLayout();
             this.pnlMenu.SuspendLayout();
             this.SuspendLayout();
+            // tabAna
+            this.tabAna.Name = "tabAna";
+            this.tabAna.Text = "Ana Sayfa";
+            this.tabAna.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.tabAna.Padding = new System.Windows.Forms.Padding(14);
+            this.tabAna.UseVisualStyleBackColor = false;
+            this.tabAna.Location = new System.Drawing.Point(4, 26);
+            this.tabAna.Size = new System.Drawing.Size(1000, 600);
+            this.tabAna.TabIndex = 0;
+            this.tabAna.Padding = new System.Windows.Forms.Padding(0);
+            // pnlHero
+            this.pnlHero.Name = "pnlHero";
+            this.pnlHero.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHero.Size = new System.Drawing.Size(1000, 210);
+            this.pnlHero.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlHero_Paint);
+            // tlpHizli
+            this.tlpHizli.Name = "tlpHizli";
+            this.tlpHizli.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpHizli.Size = new System.Drawing.Size(1000, 150);
+            this.tlpHizli.Padding = new System.Windows.Forms.Padding(20, 24, 8, 8);
+            this.tlpHizli.ColumnCount = 5;
+            this.tlpHizli.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpHizli.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpHizli.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpHizli.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpHizli.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tlpHizli.RowCount = 1;
+            this.tlpHizli.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            // btnHizli_Satis
+            this.btnHizli_Satis.Name = "btnHizli_Satis";
+            this.btnHizli_Satis.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnHizli_Satis.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.btnHizli_Satis.BackColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnHizli_Satis.ForeColor = System.Drawing.Color.White;
+            this.btnHizli_Satis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHizli_Satis.FlatAppearance.BorderSize = 0;
+            this.btnHizli_Satis.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHizli_Satis.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btnHizli_Satis.Tag = "2";
+            this.btnHizli_Satis.TabStop = false;
+            this.btnHizli_Satis.Text = "Satış Yap";
+            this.btnHizli_Satis.UseVisualStyleBackColor = false;
+            this.btnHizli_Satis.Click += new System.EventHandler(this.btnMenu_Click);
+            this.btnHizli_Satis.Paint += new System.Windows.Forms.PaintEventHandler(this.btnHizli_Paint);
+            this.tlpHizli.Controls.Add(this.btnHizli_Satis, 0, 0);
+            // btnHizli_Mal
+            this.btnHizli_Mal.Name = "btnHizli_Mal";
+            this.btnHizli_Mal.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnHizli_Mal.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.btnHizli_Mal.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnHizli_Mal.ForeColor = System.Drawing.Color.White;
+            this.btnHizli_Mal.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHizli_Mal.FlatAppearance.BorderSize = 0;
+            this.btnHizli_Mal.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHizli_Mal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btnHizli_Mal.Tag = "3";
+            this.btnHizli_Mal.TabStop = false;
+            this.btnHizli_Mal.Text = "Mal Kabul";
+            this.btnHizli_Mal.UseVisualStyleBackColor = false;
+            this.btnHizli_Mal.Click += new System.EventHandler(this.btnMenu_Click);
+            this.btnHizli_Mal.Paint += new System.Windows.Forms.PaintEventHandler(this.btnHizli_Paint);
+            this.tlpHizli.Controls.Add(this.btnHizli_Mal, 1, 0);
+            // btnHizli_Urunler
+            this.btnHizli_Urunler.Name = "btnHizli_Urunler";
+            this.btnHizli_Urunler.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnHizli_Urunler.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.btnHizli_Urunler.BackColor = System.Drawing.Color.FromArgb(245, 158, 11);
+            this.btnHizli_Urunler.ForeColor = System.Drawing.Color.White;
+            this.btnHizli_Urunler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHizli_Urunler.FlatAppearance.BorderSize = 0;
+            this.btnHizli_Urunler.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHizli_Urunler.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btnHizli_Urunler.Tag = "5";
+            this.btnHizli_Urunler.TabStop = false;
+            this.btnHizli_Urunler.Text = "Ürünler";
+            this.btnHizli_Urunler.UseVisualStyleBackColor = false;
+            this.btnHizli_Urunler.Click += new System.EventHandler(this.btnMenu_Click);
+            this.btnHizli_Urunler.Paint += new System.Windows.Forms.PaintEventHandler(this.btnHizli_Paint);
+            this.tlpHizli.Controls.Add(this.btnHizli_Urunler, 2, 0);
+            // btnHizli_Rapor
+            this.btnHizli_Rapor.Name = "btnHizli_Rapor";
+            this.btnHizli_Rapor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnHizli_Rapor.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.btnHizli_Rapor.BackColor = System.Drawing.Color.FromArgb(147, 51, 234);
+            this.btnHizli_Rapor.ForeColor = System.Drawing.Color.White;
+            this.btnHizli_Rapor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHizli_Rapor.FlatAppearance.BorderSize = 0;
+            this.btnHizli_Rapor.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHizli_Rapor.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btnHizli_Rapor.Tag = "4";
+            this.btnHizli_Rapor.TabStop = false;
+            this.btnHizli_Rapor.Text = "Raporlar";
+            this.btnHizli_Rapor.UseVisualStyleBackColor = false;
+            this.btnHizli_Rapor.Click += new System.EventHandler(this.btnMenu_Click);
+            this.btnHizli_Rapor.Paint += new System.Windows.Forms.PaintEventHandler(this.btnHizli_Paint);
+            this.tlpHizli.Controls.Add(this.btnHizli_Rapor, 3, 0);
+            // btnHizli_Ozet
+            this.btnHizli_Ozet.Name = "btnHizli_Ozet";
+            this.btnHizli_Ozet.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnHizli_Ozet.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.btnHizli_Ozet.BackColor = System.Drawing.Color.FromArgb(225, 29, 72);
+            this.btnHizli_Ozet.ForeColor = System.Drawing.Color.White;
+            this.btnHizli_Ozet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHizli_Ozet.FlatAppearance.BorderSize = 0;
+            this.btnHizli_Ozet.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHizli_Ozet.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btnHizli_Ozet.Tag = "1";
+            this.btnHizli_Ozet.TabStop = false;
+            this.btnHizli_Ozet.Text = "Özet";
+            this.btnHizli_Ozet.UseVisualStyleBackColor = false;
+            this.btnHizli_Ozet.Click += new System.EventHandler(this.btnMenu_Click);
+            this.btnHizli_Ozet.Paint += new System.Windows.Forms.PaintEventHandler(this.btnHizli_Paint);
+            this.tlpHizli.Controls.Add(this.btnHizli_Ozet, 4, 0);
+            // tlpBilgi
+            this.tlpBilgi.Name = "tlpBilgi";
+            this.tlpBilgi.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpBilgi.Size = new System.Drawing.Size(1000, 120);
+            this.tlpBilgi.Padding = new System.Windows.Forms.Padding(20, 12, 8, 8);
+            this.tlpBilgi.ColumnCount = 3;
+            this.tlpBilgi.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
+            this.tlpBilgi.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
+            this.tlpBilgi.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
+            this.tlpBilgi.RowCount = 1;
+            this.tlpBilgi.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            // pnlKart_AnaCiro
+            this.pnlKart_AnaCiro.Name = "pnlKart_AnaCiro";
+            this.pnlKart_AnaCiro.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlKart_AnaCiro.BackColor = System.Drawing.Color.White;
+            this.pnlKart_AnaCiro.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            // pnlKartSerit_AnaCiro
+            this.pnlKartSerit_AnaCiro.Name = "pnlKartSerit_AnaCiro";
+            this.pnlKartSerit_AnaCiro.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlKartSerit_AnaCiro.BackColor = System.Drawing.Color.FromArgb(255, 194, 14);
+            this.pnlKartSerit_AnaCiro.Size = new System.Drawing.Size(6, 100);
+            // lblKartBaslik_AnaCiro
+            this.lblKartBaslik_AnaCiro.Name = "lblKartBaslik_AnaCiro";
+            this.lblKartBaslik_AnaCiro.Location = new System.Drawing.Point(20, 16);
+            this.lblKartBaslik_AnaCiro.AutoSize = true;
+            this.lblKartBaslik_AnaCiro.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
+            this.lblKartBaslik_AnaCiro.Text = "Toplam ciro";
+            // lblKartDeger_AnaCiro
+            this.lblKartDeger_AnaCiro.Name = "lblKartDeger_AnaCiro";
+            this.lblKartDeger_AnaCiro.Location = new System.Drawing.Point(18, 44);
+            this.lblKartDeger_AnaCiro.AutoSize = true;
+            this.lblKartDeger_AnaCiro.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.lblKartDeger_AnaCiro.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
+            this.lblKartDeger_AnaCiro.Text = "0";
+            this.pnlKart_AnaCiro.Controls.Add(this.lblKartDeger_AnaCiro);
+            this.pnlKart_AnaCiro.Controls.Add(this.lblKartBaslik_AnaCiro);
+            this.pnlKart_AnaCiro.Controls.Add(this.pnlKartSerit_AnaCiro);
+            // pnlKart_AnaSatis
+            this.pnlKart_AnaSatis.Name = "pnlKart_AnaSatis";
+            this.pnlKart_AnaSatis.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlKart_AnaSatis.BackColor = System.Drawing.Color.White;
+            this.pnlKart_AnaSatis.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            // pnlKartSerit_AnaSatis
+            this.pnlKartSerit_AnaSatis.Name = "pnlKartSerit_AnaSatis";
+            this.pnlKartSerit_AnaSatis.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlKartSerit_AnaSatis.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.pnlKartSerit_AnaSatis.Size = new System.Drawing.Size(6, 100);
+            // lblKartBaslik_AnaSatis
+            this.lblKartBaslik_AnaSatis.Name = "lblKartBaslik_AnaSatis";
+            this.lblKartBaslik_AnaSatis.Location = new System.Drawing.Point(20, 16);
+            this.lblKartBaslik_AnaSatis.AutoSize = true;
+            this.lblKartBaslik_AnaSatis.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
+            this.lblKartBaslik_AnaSatis.Text = "Toplam satış sayısı";
+            // lblKartDeger_AnaSatis
+            this.lblKartDeger_AnaSatis.Name = "lblKartDeger_AnaSatis";
+            this.lblKartDeger_AnaSatis.Location = new System.Drawing.Point(18, 44);
+            this.lblKartDeger_AnaSatis.AutoSize = true;
+            this.lblKartDeger_AnaSatis.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.lblKartDeger_AnaSatis.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
+            this.lblKartDeger_AnaSatis.Text = "0";
+            this.pnlKart_AnaSatis.Controls.Add(this.lblKartDeger_AnaSatis);
+            this.pnlKart_AnaSatis.Controls.Add(this.lblKartBaslik_AnaSatis);
+            this.pnlKart_AnaSatis.Controls.Add(this.pnlKartSerit_AnaSatis);
+            // pnlKart_AnaKritik
+            this.pnlKart_AnaKritik.Name = "pnlKart_AnaKritik";
+            this.pnlKart_AnaKritik.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlKart_AnaKritik.BackColor = System.Drawing.Color.White;
+            this.pnlKart_AnaKritik.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            // pnlKartSerit_AnaKritik
+            this.pnlKartSerit_AnaKritik.Name = "pnlKartSerit_AnaKritik";
+            this.pnlKartSerit_AnaKritik.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlKartSerit_AnaKritik.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            this.pnlKartSerit_AnaKritik.Size = new System.Drawing.Size(6, 100);
+            // lblKartBaslik_AnaKritik
+            this.lblKartBaslik_AnaKritik.Name = "lblKartBaslik_AnaKritik";
+            this.lblKartBaslik_AnaKritik.Location = new System.Drawing.Point(20, 16);
+            this.lblKartBaslik_AnaKritik.AutoSize = true;
+            this.lblKartBaslik_AnaKritik.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
+            this.lblKartBaslik_AnaKritik.Text = "Kritik stoktaki ürün";
+            // lblKartDeger_AnaKritik
+            this.lblKartDeger_AnaKritik.Name = "lblKartDeger_AnaKritik";
+            this.lblKartDeger_AnaKritik.Location = new System.Drawing.Point(18, 44);
+            this.lblKartDeger_AnaKritik.AutoSize = true;
+            this.lblKartDeger_AnaKritik.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.lblKartDeger_AnaKritik.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
+            this.lblKartDeger_AnaKritik.Text = "0";
+            this.pnlKart_AnaKritik.Controls.Add(this.lblKartDeger_AnaKritik);
+            this.pnlKart_AnaKritik.Controls.Add(this.lblKartBaslik_AnaKritik);
+            this.pnlKart_AnaKritik.Controls.Add(this.pnlKartSerit_AnaKritik);
+            this.tlpBilgi.Controls.Add(this.pnlKart_AnaCiro, 0, 0);
+            this.tlpBilgi.Controls.Add(this.pnlKart_AnaSatis, 1, 0);
+            this.tlpBilgi.Controls.Add(this.pnlKart_AnaKritik, 2, 0);
+            this.tabAna.Controls.Add(this.tlpBilgi);
+            this.tabAna.Controls.Add(this.tlpHizli);
+            this.tabAna.Controls.Add(this.pnlHero);
             // tabOzet
             this.tabOzet.Name = "tabOzet";
             this.tabOzet.Text = "Özet";
@@ -394,7 +634,7 @@
             this.tabOzet.UseVisualStyleBackColor = false;
             this.tabOzet.Location = new System.Drawing.Point(4, 26);
             this.tabOzet.Size = new System.Drawing.Size(1000, 600);
-            this.tabOzet.TabIndex = 0;
+            this.tabOzet.TabIndex = 1;
             // tlpKartlar
             this.tlpKartlar.Name = "tlpKartlar";
             this.tlpKartlar.Dock = System.Windows.Forms.DockStyle.Top;
@@ -735,7 +975,7 @@
             this.tabSatis.UseVisualStyleBackColor = false;
             this.tabSatis.Location = new System.Drawing.Point(4, 26);
             this.tabSatis.Size = new System.Drawing.Size(1000, 600);
-            this.tabSatis.TabIndex = 1;
+            this.tabSatis.TabIndex = 2;
             // dgvSepet
             this.dgvSepet.Name = "dgvSepet";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSepet = new System.Windows.Forms.DataGridViewCellStyle();
@@ -954,7 +1194,7 @@
             this.tabMal.UseVisualStyleBackColor = false;
             this.tabMal.Location = new System.Drawing.Point(4, 26);
             this.tabMal.Size = new System.Drawing.Size(1000, 600);
-            this.tabMal.TabIndex = 2;
+            this.tabMal.TabIndex = 3;
             // dgvMalGecmis
             this.dgvMalGecmis.Name = "dgvMalGecmis";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMalGecmis = new System.Windows.Forms.DataGridViewCellStyle();
@@ -1217,7 +1457,7 @@
             this.tabRapor.UseVisualStyleBackColor = false;
             this.tabRapor.Location = new System.Drawing.Point(4, 26);
             this.tabRapor.Size = new System.Drawing.Size(1000, 600);
-            this.tabRapor.TabIndex = 3;
+            this.tabRapor.TabIndex = 4;
             // dgvRapor
             this.dgvRapor.Name = "dgvRapor";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvRapor = new System.Windows.Forms.DataGridViewCellStyle();
@@ -1316,7 +1556,7 @@
             this.tabUrunler.UseVisualStyleBackColor = false;
             this.tabUrunler.Location = new System.Drawing.Point(4, 26);
             this.tabUrunler.Size = new System.Drawing.Size(1000, 600);
-            this.tabUrunler.TabIndex = 4;
+            this.tabUrunler.TabIndex = 5;
             // dgvUrunler
             this.dgvUrunler.Name = "dgvUrunler";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvUrunler = new System.Windows.Forms.DataGridViewCellStyle();
@@ -1601,7 +1841,7 @@
             this.tabKategoriler.UseVisualStyleBackColor = false;
             this.tabKategoriler.Location = new System.Drawing.Point(4, 26);
             this.tabKategoriler.Size = new System.Drawing.Size(1000, 600);
-            this.tabKategoriler.TabIndex = 5;
+            this.tabKategoriler.TabIndex = 6;
             // dgvKategoriler
             this.dgvKategoriler.Name = "dgvKategoriler";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvKategoriler = new System.Windows.Forms.DataGridViewCellStyle();
@@ -1791,7 +2031,7 @@
             this.tabMarkalar.UseVisualStyleBackColor = false;
             this.tabMarkalar.Location = new System.Drawing.Point(4, 26);
             this.tabMarkalar.Size = new System.Drawing.Size(1000, 600);
-            this.tabMarkalar.TabIndex = 6;
+            this.tabMarkalar.TabIndex = 7;
             // dgvMarkalar
             this.dgvMarkalar.Name = "dgvMarkalar";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMarkalar = new System.Windows.Forms.DataGridViewCellStyle();
@@ -1981,7 +2221,7 @@
             this.tabTedarikciler.UseVisualStyleBackColor = false;
             this.tabTedarikciler.Location = new System.Drawing.Point(4, 26);
             this.tabTedarikciler.Size = new System.Drawing.Size(1000, 600);
-            this.tabTedarikciler.TabIndex = 7;
+            this.tabTedarikciler.TabIndex = 8;
             // dgvTedarikciler
             this.dgvTedarikciler.Name = "dgvTedarikciler";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvTedarikciler = new System.Windows.Forms.DataGridViewCellStyle();
@@ -2216,7 +2456,7 @@
             this.tabMusteriler.UseVisualStyleBackColor = false;
             this.tabMusteriler.Location = new System.Drawing.Point(4, 26);
             this.tabMusteriler.Size = new System.Drawing.Size(1000, 600);
-            this.tabMusteriler.TabIndex = 8;
+            this.tabMusteriler.TabIndex = 9;
             // dgvMusteriler
             this.dgvMusteriler.Name = "dgvMusteriler";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvMusteriler = new System.Windows.Forms.DataGridViewCellStyle();
@@ -2437,7 +2677,7 @@
             this.tabSatislar.UseVisualStyleBackColor = false;
             this.tabSatislar.Location = new System.Drawing.Point(4, 26);
             this.tabSatislar.Size = new System.Drawing.Size(1000, 600);
-            this.tabSatislar.TabIndex = 9;
+            this.tabSatislar.TabIndex = 10;
             // dgvSatislar
             this.dgvSatislar.Name = "dgvSatislar";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSatislar = new System.Windows.Forms.DataGridViewCellStyle();
@@ -2661,7 +2901,7 @@
             this.tabSatisDetaylari.UseVisualStyleBackColor = false;
             this.tabSatisDetaylari.Location = new System.Drawing.Point(4, 26);
             this.tabSatisDetaylari.Size = new System.Drawing.Size(1000, 600);
-            this.tabSatisDetaylari.TabIndex = 10;
+            this.tabSatisDetaylari.TabIndex = 11;
             // dgvSatisDetaylari
             this.dgvSatisDetaylari.Name = "dgvSatisDetaylari";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvSatisDetaylari = new System.Windows.Forms.DataGridViewCellStyle();
@@ -2884,7 +3124,7 @@
             this.tabStokHareketLog.UseVisualStyleBackColor = false;
             this.tabStokHareketLog.Location = new System.Drawing.Point(4, 26);
             this.tabStokHareketLog.Size = new System.Drawing.Size(1000, 600);
-            this.tabStokHareketLog.TabIndex = 11;
+            this.tabStokHareketLog.TabIndex = 12;
             // dgvStokHareketLog
             this.dgvStokHareketLog.Name = "dgvStokHareketLog";
             System.Windows.Forms.DataGridViewCellStyle hs_dgvStokHareketLog = new System.Windows.Forms.DataGridViewCellStyle();
@@ -3150,6 +3390,7 @@
             this.tabSekmeler.Location = new System.Drawing.Point(0, 0);
             this.tabSekmeler.Size = new System.Drawing.Size(1000, 600);
             this.tabSekmeler.TabIndex = 0;
+            this.tabSekmeler.Controls.Add(this.tabAna);
             this.tabSekmeler.Controls.Add(this.tabOzet);
             this.tabSekmeler.Controls.Add(this.tabSatis);
             this.tabSekmeler.Controls.Add(this.tabMal);
@@ -3175,7 +3416,7 @@
             this.lblSayfa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblSayfa.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblSayfa.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblSayfa.Text = "Özet";
+            this.lblSayfa.Text = "Ana Sayfa";
             // lblTarih
             this.lblTarih.Name = "lblTarih";
             this.lblTarih.Dock = System.Windows.Forms.DockStyle.Right;
@@ -3200,10 +3441,11 @@
             this.lblLogo.Name = "lblLogo";
             this.lblLogo.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblLogo.Size = new System.Drawing.Size(230, 62);
-            this.lblLogo.Padding = new System.Windows.Forms.Padding(24, 14, 0, 0);
+            this.lblLogo.Padding = new System.Windows.Forms.Padding(72, 14, 0, 0);
             this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
             this.lblLogo.Text = "ŞOK MARKET";
+            this.lblLogo.Paint += new System.Windows.Forms.PaintEventHandler(this.lblLogo_Paint);
             // lblLogoAlt
             this.lblLogoAlt.Name = "lblLogoAlt";
             this.lblLogoAlt.Dock = System.Windows.Forms.DockStyle.Top;
@@ -3215,16 +3457,34 @@
             // lblGrupGenel
             this.lblGrupGenel.Name = "lblGrupGenel";
             this.lblGrupGenel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblGrupGenel.Size = new System.Drawing.Size(230, 40);
+            this.lblGrupGenel.Size = new System.Drawing.Size(230, 32);
             this.lblGrupGenel.Padding = new System.Windows.Forms.Padding(24, 0, 0, 6);
             this.lblGrupGenel.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             this.lblGrupGenel.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
             this.lblGrupGenel.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.lblGrupGenel.Text = "GENEL";
+            // btnMenu_Ana
+            this.btnMenu_Ana.Name = "btnMenu_Ana";
+            this.btnMenu_Ana.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnMenu_Ana.Size = new System.Drawing.Size(230, 37);
+            this.btnMenu_Ana.BackColor = System.Drawing.Color.White;
+            this.btnMenu_Ana.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
+            this.btnMenu_Ana.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMenu_Ana.FlatAppearance.BorderSize = 0;
+            this.btnMenu_Ana.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnMenu_Ana.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnMenu_Ana.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMenu_Ana.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
+            this.btnMenu_Ana.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMenu_Ana.Tag = "0";
+            this.btnMenu_Ana.TabStop = false;
+            this.btnMenu_Ana.Text = "Ana Sayfa";
+            this.btnMenu_Ana.UseVisualStyleBackColor = false;
+            this.btnMenu_Ana.Click += new System.EventHandler(this.btnMenu_Click);
             // btnMenu_Ozet
             this.btnMenu_Ozet.Name = "btnMenu_Ozet";
             this.btnMenu_Ozet.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Ozet.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Ozet.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Ozet.BackColor = System.Drawing.Color.White;
             this.btnMenu_Ozet.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Ozet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3234,7 +3494,7 @@
             this.btnMenu_Ozet.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Ozet.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Ozet.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Ozet.Tag = "0";
+            this.btnMenu_Ozet.Tag = "1";
             this.btnMenu_Ozet.TabStop = false;
             this.btnMenu_Ozet.Text = "Özet";
             this.btnMenu_Ozet.UseVisualStyleBackColor = false;
@@ -3242,7 +3502,7 @@
             // lblGrupIslem
             this.lblGrupIslem.Name = "lblGrupIslem";
             this.lblGrupIslem.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblGrupIslem.Size = new System.Drawing.Size(230, 40);
+            this.lblGrupIslem.Size = new System.Drawing.Size(230, 32);
             this.lblGrupIslem.Padding = new System.Windows.Forms.Padding(24, 0, 0, 6);
             this.lblGrupIslem.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             this.lblGrupIslem.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
@@ -3251,7 +3511,7 @@
             // btnMenu_Satis
             this.btnMenu_Satis.Name = "btnMenu_Satis";
             this.btnMenu_Satis.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Satis.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Satis.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Satis.BackColor = System.Drawing.Color.White;
             this.btnMenu_Satis.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Satis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3261,7 +3521,7 @@
             this.btnMenu_Satis.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Satis.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Satis.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Satis.Tag = "1";
+            this.btnMenu_Satis.Tag = "2";
             this.btnMenu_Satis.TabStop = false;
             this.btnMenu_Satis.Text = "Satış Yap";
             this.btnMenu_Satis.UseVisualStyleBackColor = false;
@@ -3269,7 +3529,7 @@
             // btnMenu_Mal
             this.btnMenu_Mal.Name = "btnMenu_Mal";
             this.btnMenu_Mal.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Mal.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Mal.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Mal.BackColor = System.Drawing.Color.White;
             this.btnMenu_Mal.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Mal.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3279,7 +3539,7 @@
             this.btnMenu_Mal.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Mal.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Mal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Mal.Tag = "2";
+            this.btnMenu_Mal.Tag = "3";
             this.btnMenu_Mal.TabStop = false;
             this.btnMenu_Mal.Text = "Mal Kabul";
             this.btnMenu_Mal.UseVisualStyleBackColor = false;
@@ -3287,7 +3547,7 @@
             // btnMenu_Rapor
             this.btnMenu_Rapor.Name = "btnMenu_Rapor";
             this.btnMenu_Rapor.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Rapor.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Rapor.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Rapor.BackColor = System.Drawing.Color.White;
             this.btnMenu_Rapor.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Rapor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3297,7 +3557,7 @@
             this.btnMenu_Rapor.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Rapor.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Rapor.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Rapor.Tag = "3";
+            this.btnMenu_Rapor.Tag = "4";
             this.btnMenu_Rapor.TabStop = false;
             this.btnMenu_Rapor.Text = "Raporlar";
             this.btnMenu_Rapor.UseVisualStyleBackColor = false;
@@ -3305,7 +3565,7 @@
             // lblGrupKayit
             this.lblGrupKayit.Name = "lblGrupKayit";
             this.lblGrupKayit.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblGrupKayit.Size = new System.Drawing.Size(230, 40);
+            this.lblGrupKayit.Size = new System.Drawing.Size(230, 32);
             this.lblGrupKayit.Padding = new System.Windows.Forms.Padding(24, 0, 0, 6);
             this.lblGrupKayit.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             this.lblGrupKayit.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
@@ -3314,7 +3574,7 @@
             // btnMenu_Urunler
             this.btnMenu_Urunler.Name = "btnMenu_Urunler";
             this.btnMenu_Urunler.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Urunler.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Urunler.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Urunler.BackColor = System.Drawing.Color.White;
             this.btnMenu_Urunler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Urunler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3324,7 +3584,7 @@
             this.btnMenu_Urunler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Urunler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Urunler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Urunler.Tag = "4";
+            this.btnMenu_Urunler.Tag = "5";
             this.btnMenu_Urunler.TabStop = false;
             this.btnMenu_Urunler.Text = "Ürünler";
             this.btnMenu_Urunler.UseVisualStyleBackColor = false;
@@ -3332,7 +3592,7 @@
             // btnMenu_Kategoriler
             this.btnMenu_Kategoriler.Name = "btnMenu_Kategoriler";
             this.btnMenu_Kategoriler.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Kategoriler.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Kategoriler.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Kategoriler.BackColor = System.Drawing.Color.White;
             this.btnMenu_Kategoriler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Kategoriler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3342,7 +3602,7 @@
             this.btnMenu_Kategoriler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Kategoriler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Kategoriler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Kategoriler.Tag = "5";
+            this.btnMenu_Kategoriler.Tag = "6";
             this.btnMenu_Kategoriler.TabStop = false;
             this.btnMenu_Kategoriler.Text = "Kategoriler";
             this.btnMenu_Kategoriler.UseVisualStyleBackColor = false;
@@ -3350,7 +3610,7 @@
             // btnMenu_Markalar
             this.btnMenu_Markalar.Name = "btnMenu_Markalar";
             this.btnMenu_Markalar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Markalar.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Markalar.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Markalar.BackColor = System.Drawing.Color.White;
             this.btnMenu_Markalar.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Markalar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3360,7 +3620,7 @@
             this.btnMenu_Markalar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Markalar.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Markalar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Markalar.Tag = "6";
+            this.btnMenu_Markalar.Tag = "7";
             this.btnMenu_Markalar.TabStop = false;
             this.btnMenu_Markalar.Text = "Markalar";
             this.btnMenu_Markalar.UseVisualStyleBackColor = false;
@@ -3368,7 +3628,7 @@
             // btnMenu_Tedarikciler
             this.btnMenu_Tedarikciler.Name = "btnMenu_Tedarikciler";
             this.btnMenu_Tedarikciler.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Tedarikciler.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Tedarikciler.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Tedarikciler.BackColor = System.Drawing.Color.White;
             this.btnMenu_Tedarikciler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Tedarikciler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3378,7 +3638,7 @@
             this.btnMenu_Tedarikciler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Tedarikciler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Tedarikciler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Tedarikciler.Tag = "7";
+            this.btnMenu_Tedarikciler.Tag = "8";
             this.btnMenu_Tedarikciler.TabStop = false;
             this.btnMenu_Tedarikciler.Text = "Tedarikçiler";
             this.btnMenu_Tedarikciler.UseVisualStyleBackColor = false;
@@ -3386,7 +3646,7 @@
             // btnMenu_Musteriler
             this.btnMenu_Musteriler.Name = "btnMenu_Musteriler";
             this.btnMenu_Musteriler.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Musteriler.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Musteriler.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Musteriler.BackColor = System.Drawing.Color.White;
             this.btnMenu_Musteriler.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Musteriler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3396,7 +3656,7 @@
             this.btnMenu_Musteriler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Musteriler.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Musteriler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Musteriler.Tag = "8";
+            this.btnMenu_Musteriler.Tag = "9";
             this.btnMenu_Musteriler.TabStop = false;
             this.btnMenu_Musteriler.Text = "Müşteriler";
             this.btnMenu_Musteriler.UseVisualStyleBackColor = false;
@@ -3404,7 +3664,7 @@
             // btnMenu_Satislar
             this.btnMenu_Satislar.Name = "btnMenu_Satislar";
             this.btnMenu_Satislar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_Satislar.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_Satislar.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_Satislar.BackColor = System.Drawing.Color.White;
             this.btnMenu_Satislar.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_Satislar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3414,7 +3674,7 @@
             this.btnMenu_Satislar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_Satislar.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_Satislar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_Satislar.Tag = "9";
+            this.btnMenu_Satislar.Tag = "10";
             this.btnMenu_Satislar.TabStop = false;
             this.btnMenu_Satislar.Text = "Satışlar";
             this.btnMenu_Satislar.UseVisualStyleBackColor = false;
@@ -3422,7 +3682,7 @@
             // btnMenu_SatisDetaylari
             this.btnMenu_SatisDetaylari.Name = "btnMenu_SatisDetaylari";
             this.btnMenu_SatisDetaylari.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_SatisDetaylari.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_SatisDetaylari.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_SatisDetaylari.BackColor = System.Drawing.Color.White;
             this.btnMenu_SatisDetaylari.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_SatisDetaylari.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3432,7 +3692,7 @@
             this.btnMenu_SatisDetaylari.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_SatisDetaylari.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_SatisDetaylari.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_SatisDetaylari.Tag = "10";
+            this.btnMenu_SatisDetaylari.Tag = "11";
             this.btnMenu_SatisDetaylari.TabStop = false;
             this.btnMenu_SatisDetaylari.Text = "Satış Detayları";
             this.btnMenu_SatisDetaylari.UseVisualStyleBackColor = false;
@@ -3440,7 +3700,7 @@
             // btnMenu_StokHareketLog
             this.btnMenu_StokHareketLog.Name = "btnMenu_StokHareketLog";
             this.btnMenu_StokHareketLog.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenu_StokHareketLog.Size = new System.Drawing.Size(230, 44);
+            this.btnMenu_StokHareketLog.Size = new System.Drawing.Size(230, 37);
             this.btnMenu_StokHareketLog.BackColor = System.Drawing.Color.White;
             this.btnMenu_StokHareketLog.ForeColor = System.Drawing.Color.FromArgb(75, 85, 99);
             this.btnMenu_StokHareketLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -3450,7 +3710,7 @@
             this.btnMenu_StokHareketLog.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMenu_StokHareketLog.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnMenu_StokHareketLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMenu_StokHareketLog.Tag = "11";
+            this.btnMenu_StokHareketLog.Tag = "12";
             this.btnMenu_StokHareketLog.TabStop = false;
             this.btnMenu_StokHareketLog.Text = "Stok Hareketleri";
             this.btnMenu_StokHareketLog.UseVisualStyleBackColor = false;
@@ -3474,6 +3734,7 @@
             this.pnlMenu.Controls.Add(this.btnMenu_Satis);
             this.pnlMenu.Controls.Add(this.lblGrupIslem);
             this.pnlMenu.Controls.Add(this.btnMenu_Ozet);
+            this.pnlMenu.Controls.Add(this.btnMenu_Ana);
             this.pnlMenu.Controls.Add(this.lblGrupGenel);
             this.pnlMenu.Controls.Add(this.lblLogoAlt);
             this.pnlMenu.Controls.Add(this.lblLogo);
@@ -3527,6 +3788,26 @@
             ((System.ComponentModel.ISupportInitialize)(this.numStokHareketLog_EskiStok)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStokHareketLog_YeniStok)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStokHareketLog_Adet)).EndInit();
+            this.tabAna.ResumeLayout(false);
+            this.tabAna.PerformLayout();
+            this.pnlHero.ResumeLayout(false);
+            this.pnlHero.PerformLayout();
+            this.tlpHizli.ResumeLayout(false);
+            this.tlpHizli.PerformLayout();
+            this.tlpBilgi.ResumeLayout(false);
+            this.tlpBilgi.PerformLayout();
+            this.pnlKart_AnaCiro.ResumeLayout(false);
+            this.pnlKart_AnaCiro.PerformLayout();
+            this.pnlKartSerit_AnaCiro.ResumeLayout(false);
+            this.pnlKartSerit_AnaCiro.PerformLayout();
+            this.pnlKart_AnaSatis.ResumeLayout(false);
+            this.pnlKart_AnaSatis.PerformLayout();
+            this.pnlKartSerit_AnaSatis.ResumeLayout(false);
+            this.pnlKartSerit_AnaSatis.PerformLayout();
+            this.pnlKart_AnaKritik.ResumeLayout(false);
+            this.pnlKart_AnaKritik.PerformLayout();
+            this.pnlKartSerit_AnaKritik.ResumeLayout(false);
+            this.pnlKartSerit_AnaKritik.PerformLayout();
             this.tabOzet.ResumeLayout(false);
             this.tabOzet.PerformLayout();
             this.tlpKartlar.ResumeLayout(false);
@@ -3658,6 +3939,27 @@
 
         #endregion
 
+        private System.Windows.Forms.TabPage tabAna;
+        private System.Windows.Forms.Panel pnlHero;
+        private System.Windows.Forms.TableLayoutPanel tlpHizli;
+        private System.Windows.Forms.Button btnHizli_Satis;
+        private System.Windows.Forms.Button btnHizli_Mal;
+        private System.Windows.Forms.Button btnHizli_Urunler;
+        private System.Windows.Forms.Button btnHizli_Rapor;
+        private System.Windows.Forms.Button btnHizli_Ozet;
+        private System.Windows.Forms.TableLayoutPanel tlpBilgi;
+        private System.Windows.Forms.Panel pnlKart_AnaCiro;
+        private System.Windows.Forms.Panel pnlKartSerit_AnaCiro;
+        private System.Windows.Forms.Label lblKartBaslik_AnaCiro;
+        private System.Windows.Forms.Label lblKartDeger_AnaCiro;
+        private System.Windows.Forms.Panel pnlKart_AnaSatis;
+        private System.Windows.Forms.Panel pnlKartSerit_AnaSatis;
+        private System.Windows.Forms.Label lblKartBaslik_AnaSatis;
+        private System.Windows.Forms.Label lblKartDeger_AnaSatis;
+        private System.Windows.Forms.Panel pnlKart_AnaKritik;
+        private System.Windows.Forms.Panel pnlKartSerit_AnaKritik;
+        private System.Windows.Forms.Label lblKartBaslik_AnaKritik;
+        private System.Windows.Forms.Label lblKartDeger_AnaKritik;
         private System.Windows.Forms.TabPage tabOzet;
         private System.Windows.Forms.TableLayoutPanel tlpKartlar;
         private System.Windows.Forms.Panel pnlKart_Ciro;
@@ -3921,6 +4223,7 @@
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Label lblLogoAlt;
         private System.Windows.Forms.Label lblGrupGenel;
+        private System.Windows.Forms.Button btnMenu_Ana;
         private System.Windows.Forms.Button btnMenu_Ozet;
         private System.Windows.Forms.Label lblGrupIslem;
         private System.Windows.Forms.Button btnMenu_Satis;
