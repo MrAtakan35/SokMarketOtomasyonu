@@ -66,6 +66,24 @@ EXEC dbo.usp_MalAlimiIptal @AlimID = @AlimID;
 SELECT @StokSonra = StokMiktari FROM dbo.Urunler WHERE UrunID = @UrunID;
 INSERT INTO @sonuclar VALUES (N'Alim iptali stogu geri aldi', CASE WHEN @StokSonra = @StokOnce THEN N'PASS' ELSE N'FAIL' END);
 
+-- iade.sql calistirildiysa satis iadesi de sinanir
+IF OBJECT_ID('dbo.usp_SatisIade', 'P') IS NOT NULL
+BEGIN
+    DECLARE @iadeSatis INT = (SELECT MAX(SatisID) FROM dbo.Satislar);
+    DECLARE @iadeAdet INT = (SELECT ISNULL(SUM(Adet), 0) FROM dbo.SatisDetaylari WHERE SatisID = @iadeSatis AND UrunID = @UrunID);
+    DECLARE @iadeStokOnce INT = (SELECT StokMiktari FROM dbo.Urunler WHERE UrunID = @UrunID);
+    DECLARE @iadeTutar DECIMAL(12,2) = (SELECT ToplamTutar FROM dbo.Satislar WHERE SatisID = @iadeSatis);
+    EXEC dbo.usp_SatisIade @SatisID = @iadeSatis, @Aciklama = N'otomatik test';
+    INSERT INTO @sonuclar VALUES (N'Iade: satis kaydi silindi',
+        CASE WHEN NOT EXISTS (SELECT 1 FROM dbo.Satislar WHERE SatisID = @iadeSatis) THEN N'PASS' ELSE N'FAIL' END);
+    INSERT INTO @sonuclar VALUES (N'Iade: urunler stoga geri eklendi',
+        CASE WHEN (SELECT StokMiktari FROM dbo.Urunler WHERE UrunID = @UrunID) = @iadeStokOnce + @iadeAdet THEN N'PASS' ELSE N'FAIL' END);
+    INSERT INTO @sonuclar VALUES (N'Iade: iade kaydi ve tutar dogru',
+        CASE WHEN EXISTS (SELECT 1 FROM dbo.SatisIadeleri WHERE SatisID = @iadeSatis AND ToplamTutar = @iadeTutar) THEN N'PASS' ELSE N'FAIL' END);
+    INSERT INTO @sonuclar VALUES (N'Iade: stok logu IADE olarak yazildi',
+        CASE WHEN EXISTS (SELECT 1 FROM dbo.StokHareketLog WHERE UrunID = @UrunID AND HareketTipi = N'IADE' AND Aciklama LIKE N'%SatisID=' + CAST(@iadeSatis AS NVARCHAR(20))) THEN N'PASS' ELSE N'FAIL' END);
+END
+
 -- ---------- 5) Genel tutarlilik: toplamlar ve stok zinciri ----------
 INSERT INTO @sonuclar VALUES (N'Tum satis toplamlari detaylarla eslesiyor',
     CASE WHEN NOT EXISTS (
