@@ -17,9 +17,10 @@ MS SQL Server (T-SQL) veritabanı ve C# Windows Forms arayüzü ile hazırlanmı
 - Koyu yan menü, özet paneli (ciro, stok değeri, kritik stok kartları, aylık ve kategori grafikleri)
 - Satış Yap: sepete ürün ekleme, barkod kutusuna yazıp Enter ile hızlı ekleme, satış fişi
 - Mal Kabul: tedarikçiden stok girişi, alım iptali
-- Raporlar: 13 rapor ve CSV olarak kaydetme
+- Raporlar: 14 rapor ve CSV olarak kaydetme
 - Her tablo için ekleme, güncelleme, silme, arama ve (aramayla süzülmüş) listeyi CSV'ye aktarma
 - Ürünler listesinde kritik stoktaki (50 ve altı) ürünler kırmızı gösterilir
+- Satış iadesi: Satışlar sayfasından seçili satışı iade etme (stok geri gelir, iade kaydı tutulur)
 - Alt çubukta kritik stok uyarısı
 - Müşteri puan kartı: her 5 TL = 1 puan, Bronz / Gümüş / Altın seviyeleri, satış ekranında ve fişte gösterilir
 - Koyu / açık tema anahtarı (seçim hatırlanır)
@@ -56,7 +57,7 @@ erDiagram
     Satislar ||--o{ SatisDetaylari : "icerir"
     Urunler ||--o{ SatisDetaylari : "satilir"
     Urunler ||--o{ StokHareketLog : "kaydedilir"
-
+    Musteriler ||--o{ SatisIadeleri : "iade eder"
     Kategoriler {
         int KategoriID PK
         nvarchar KategoriAdi UK
@@ -134,6 +135,13 @@ erDiagram
         decimal BirimMaliyet
         decimal SatirToplam
     }
+    SatisIadeleri {
+        int IadeID PK
+        int SatisID
+        int MusteriID FK
+        decimal ToplamTutar
+        datetime IadeTarihi
+    }
     Kasiyerler {
         int KasiyerID PK
         nvarchar AdSoyad UK
@@ -181,7 +189,8 @@ flowchart TD
    3. `mal_alimi.sql`
    4. `raporlar.sql`
    5. `sadakat.sql` (müşteri puan kartı: puan görünümü ve seviyeler)
-   6. `testler.sql` (isteğe bağlı: 16 otomatik test, işlem sonunda geri alınır, verinize dokunmaz)
+   6. `iade.sql` (satış iadesi: iade tablosu ve prosedürü)
+   7. `testler.sql` (isteğe bağlı: 20 otomatik test, işlem sonunda geri alınır, verinize dokunmaz)
 2. `arayuz/SokMarketOtomasyon.slnx` dosyasını Visual Studio'da açın.
 3. SQL Server adınız farklıysa (örneğin `.\SQLEXPRESS`) `arayuz/SokMarketOtomasyon/App.config` içindeki `Data Source` kısmını değiştirin. Kod açmaya gerek yoktur.
 4. Yeşil ▶ butonuyla çalıştırın.
