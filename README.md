@@ -27,6 +27,19 @@ MS SQL Server (T-SQL) veritabanı ve C# Windows Forms arayüzü ile hazırlanmı
 
 **Test:** `testler.sql` satış, mal alımı, iptal, hatalı giriş ve tutarlılık kurallarını otomatik sınar.
 
+## Ekran Görüntüleri
+
+Ekranlardaki müşteri ve ürün verileri tamamen örnektir.
+
+| Ana Sayfa | Özet (açık tema) |
+|---|---|
+| ![Ana Sayfa](docs/ana-sayfa.png) | ![Özet](docs/ozet.png) |
+
+| Satış Yap (müşteri puan kartı ile) | Özet (koyu tema) |
+|---|---|
+| ![Satış Yap](docs/satis-yap.png) | ![Koyu tema](docs/ozet-koyu-tema.png) |
+
+![Ürünler](docs/urunler.png)
 ## Veritabanı Diyagramı
 
 ```mermaid
@@ -170,7 +183,7 @@ flowchart TD
    5. `sadakat.sql` (müşteri puan kartı: puan görünümü ve seviyeler)
    6. `testler.sql` (isteğe bağlı: 16 otomatik test, işlem sonunda geri alınır, verinize dokunmaz)
 2. `arayuz/SokMarketOtomasyon.slnx` dosyasını Visual Studio'da açın.
-3. Sunucu adınız farklıysa `Form1.cs` içindeki `Data Source=.` kısmını değiştirin.
+3. SQL Server adınız farklıysa (örneğin `.\SQLEXPRESS`) `arayuz/SokMarketOtomasyon/App.config` içindeki `Data Source` kısmını değiştirin. Kod açmaya gerek yoktur.
 4. Yeşil ▶ butonuyla çalıştırın.
 
 `database.sql` tekrar çalıştırılırsa tablolar silinip örnek verilerle yeniden kurulur. Diğer dosyalar mevcut verileri silmez.
