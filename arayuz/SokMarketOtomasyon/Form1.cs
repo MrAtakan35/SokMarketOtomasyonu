@@ -21,7 +21,27 @@ namespace SokMarketOtomasyon
 
         private readonly Dictionary<TabPage, Tablo> tablolar = new Dictionary<TabPage, Tablo>();
         private readonly DataTable sepet = new DataTable();
+        private readonly DataTable malSepet = new DataTable();
+        private DataTable malUrunleri;
+        private bool malYukleniyor;
         private Alan musteri, odeme, kasiyer;
+
+        // Rapor adi -> veritabanindaki view adi
+        private static readonly Dictionary<string, string> raporlar = new Dictionary<string, string>
+        {
+            { "En pahalı ürünler", "vw_EnPahaliUrunler" },
+            { "En çok satan ürünler", "vw_EnCokSatanUrunler" },
+            { "En çok alışveriş yapan müşteriler", "vw_EnCokAlisverisYapanMusteriler" },
+            { "Kategori bazlı satış özeti", "vw_KategoriBazliSatisOzeti" },
+            { "Marka bazlı stok durumu", "vw_MarkaBazliStokDurumu" },
+            { "Kritik stok ürünleri", "vw_KritikStokUrunleri" },
+            { "Aylık satış özeti", "vw_AylikSatisOzeti" },
+            { "Günlük ciro", "vw_GunlukCiro" },
+            { "Kasiyer performansı", "vw_KasiyerPerformansi" },
+            { "Ödeme tipi dağılımı", "vw_OdemeTipiDagilimi" },
+            { "Hiç satılmayan ürünler", "vw_HicSatilmayanUrunler" },
+            { "Mal alımları", "vw_MalAlimlari" }
+        };
 
         public Form1()
         {
@@ -41,8 +61,16 @@ namespace SokMarketOtomasyon
             dgvSepet.DataSource = sepet;
             ToplamiYaz();
 
+            malSepet.Columns.Add("UrunID", typeof(int));
+            malSepet.Columns.Add("Urun", typeof(string));
+            malSepet.Columns.Add("Adet", typeof(int));
+            malSepet.Columns.Add("BirimMaliyet", typeof(decimal));
+            malSepet.Columns.Add("Tutar", typeof(decimal), "Adet * BirimMaliyet");
+            dgvMalSepet.DataSource = malSepet;
+            MalToplamiYaz();
+
             // Her sekmedeki kutularin hangi prosedur parametresine ait oldugu
-            tablolar.Add(tabUrunler, new Tablo("Urunler", "UrunID", dgvUrunler,
+            tablolar.Add(tabUrunler, new Tablo("Urunler", "UrunID", dgvUrunler, txtAraUrunler,
                     new Alan("UrunAdi", "Ürün adı", txtUrunler_UrunAdi, true),
                     new Alan("Barkod", "Barkod", txtUrunler_Barkod, true),
                     new Alan("KategoriID", "Kategori", cmbUrunler_KategoriID, true).Kaynak("sp_Kategoriler_Listele", "KategoriID", "KategoriAdi"),
@@ -51,34 +79,34 @@ namespace SokMarketOtomasyon
                     new Alan("BirimFiyat", "Birim fiyat", numUrunler_BirimFiyat, false),
                     new Alan("StokMiktari", "Stok", numUrunler_StokMiktari, false),
                     new Alan("AktifMi", "Satışta", chkUrunler_AktifMi, false)));
-            tablolar.Add(tabKategoriler, new Tablo("Kategoriler", "KategoriID", dgvKategoriler,
+            tablolar.Add(tabKategoriler, new Tablo("Kategoriler", "KategoriID", dgvKategoriler, txtAraKategoriler,
                     new Alan("KategoriAdi", "Kategori adı", txtKategoriler_KategoriAdi, true),
                     new Alan("Aciklama", "Açıklama", txtKategoriler_Aciklama, false)));
-            tablolar.Add(tabMarkalar, new Tablo("Markalar", "MarkaID", dgvMarkalar,
+            tablolar.Add(tabMarkalar, new Tablo("Markalar", "MarkaID", dgvMarkalar, txtAraMarkalar,
                     new Alan("MarkaAdi", "Marka adı", txtMarkalar_MarkaAdi, true),
                     new Alan("Ulke", "Ülke", txtMarkalar_Ulke, true)));
-            tablolar.Add(tabTedarikciler, new Tablo("Tedarikciler", "TedarikciID", dgvTedarikciler,
+            tablolar.Add(tabTedarikciler, new Tablo("Tedarikciler", "TedarikciID", dgvTedarikciler, txtAraTedarikciler,
                     new Alan("FirmaAdi", "Firma adı", txtTedarikciler_FirmaAdi, true),
                     new Alan("YetkiliKisi", "Yetkili kişi", txtTedarikciler_YetkiliKisi, false),
                     new Alan("Telefon", "Telefon", txtTedarikciler_Telefon, false),
                     new Alan("Email", "E-posta", txtTedarikciler_Email, false),
                     new Alan("Sehir", "Şehir", txtTedarikciler_Sehir, false)));
-            tablolar.Add(tabMusteriler, new Tablo("Musteriler", "MusteriID", dgvMusteriler,
+            tablolar.Add(tabMusteriler, new Tablo("Musteriler", "MusteriID", dgvMusteriler, txtAraMusteriler,
                     new Alan("AdSoyad", "Ad soyad", txtMusteriler_AdSoyad, true),
                     new Alan("Telefon", "Telefon", txtMusteriler_Telefon, false),
                     new Alan("Email", "E-posta", txtMusteriler_Email, false),
                     new Alan("KayitTarihi", "Kayıt tarihi", dtpMusteriler_KayitTarihi, false)));
-            tablolar.Add(tabSatislar, new Tablo("Satislar", "SatisID", dgvSatislar,
+            tablolar.Add(tabSatislar, new Tablo("Satislar", "SatisID", dgvSatislar, txtAraSatislar,
                     new Alan("MusteriID", "Müşteri", cmbSatislar_MusteriID, true).Kaynak("sp_Musteriler_Listele", "MusteriID", "AdSoyad"),
                     new Alan("SatisTarihi", "Satış tarihi", dtpSatislar_SatisTarihi, false),
                     new Alan("OdemeTipi", "Ödeme tipi", cmbSatislar_OdemeTipi, false),
                     new Alan("KasiyerAdi", "Kasiyer", txtSatislar_KasiyerAdi, true)));
-            tablolar.Add(tabSatisDetaylari, new Tablo("SatisDetaylari", "DetayID", dgvSatisDetaylari,
+            tablolar.Add(tabSatisDetaylari, new Tablo("SatisDetaylari", "DetayID", dgvSatisDetaylari, txtAraSatisDetaylari,
                     new Alan("SatisID", "Satış no", cmbSatisDetaylari_SatisID, true).Kaynak("sp_Satislar_Listele", "SatisID", "SatisID"),
                     new Alan("UrunID", "Ürün", cmbSatisDetaylari_UrunID, true).Kaynak("sp_Urunler_Listele", "UrunID", "UrunAdi"),
                     new Alan("Adet", "Adet", numSatisDetaylari_Adet, false),
                     new Alan("BirimFiyat", "Birim fiyat", numSatisDetaylari_BirimFiyat, false)));
-            tablolar.Add(tabStokHareketLog, new Tablo("StokHareketLog", "LogID", dgvStokHareketLog,
+            tablolar.Add(tabStokHareketLog, new Tablo("StokHareketLog", "LogID", dgvStokHareketLog, txtAraStokHareketLog,
                     new Alan("UrunID", "Ürün", cmbStokHareketLog_UrunID, true).Kaynak("sp_Urunler_Listele", "UrunID", "UrunAdi"),
                     new Alan("EskiStok", "Eski stok", numStokHareketLog_EskiStok, false),
                     new Alan("YeniStok", "Yeni stok", numStokHareketLog_YeniStok, false),
@@ -104,8 +132,28 @@ namespace SokMarketOtomasyon
             Veritabani.Dene(() =>
             {
                 if (tabSekmeler.SelectedTab == tabSatis) SatisYenile();
+                else if (tabSekmeler.SelectedTab == tabMal) MalYenile();
+                else if (tabSekmeler.SelectedTab == tabRapor) RaporuGoster();
                 else Yenile(tablolar[tabSekmeler.SelectedTab]);
             });
+            DurumuYaz();
+        }
+
+        // Alt cubukta kritik stoktaki urun sayisini gosterir.
+        private void DurumuYaz()
+        {
+            try
+            {
+                var kritik = Convert.ToInt32(Veritabani.Sorgu("SELECT COUNT(*) FROM dbo.vw_KritikStokUrunleri").Rows[0][0]);
+                lblDurum.Text = kritik == 0
+                    ? "  Tüm ürünlerin stoğu yeterli."
+                    : "  ⚠ Kritik stokta " + kritik + " ürün var (Raporlar → Kritik stok ürünleri).";
+                lblDurum.ForeColor = kritik == 0 ? Color.DarkGreen : Color.Firebrick;
+            }
+            catch (SqlException)
+            {
+                lblDurum.Text = "";
+            }
         }
 
         // ---------------- Tablo sekmeleri ----------------
@@ -119,7 +167,32 @@ namespace SokMarketOtomasyon
             foreach (var alan in tablo.Alanlar)
                 alan.ListeyiDoldur();
             tablo.Izgara.DataSource = Veritabani.Getir("sp_" + tablo.Ad + "_Listele");
+            Filtrele(tablo);
             Temizle(tablo);
+        }
+
+        private void txtAra_TextChanged(object sender, EventArgs e)
+        {
+            Filtrele(Acik);
+        }
+
+        // Arama kutusuna yazilan metni tum sutunlarda arar.
+        private static void Filtrele(Tablo tablo)
+        {
+            var veri = tablo.Izgara.DataSource as DataTable;
+            if (veri == null) return;
+
+            string aranan = tablo.Ara.Text.Trim().Replace("'", "''")
+                .Replace("[", "[[]").Replace("%", "[%]").Replace("*", "[*]");
+            if (aranan == "")
+            {
+                veri.DefaultView.RowFilter = "";
+                return;
+            }
+
+            var kosullar = veri.Columns.Cast<DataColumn>()
+                .Select(k => "Convert([" + k.ColumnName + "], 'System.String') LIKE '%" + aranan + "%'");
+            veri.DefaultView.RowFilter = string.Join(" OR ", kosullar);
         }
 
         private void Temizle(Tablo tablo)
@@ -237,11 +310,169 @@ namespace SokMarketOtomasyon
                 new SqlParameter("@Satirlar", SqlDbType.Structured) { TypeName = "dbo.SatisSatirListesi", Value = satirlar }));
             if (!oldu) return;
 
-            Bildir("Satış kaydedildi. Satış no: " + sonuc.Rows[0]["SatisID"] +
-                   ", toplam: " + Convert.ToDecimal(sonuc.Rows[0]["ToplamTutar"]).ToString("N2") + " TL");
+            var fis = new System.Text.StringBuilder();
+            fis.AppendLine("ŞOK MARKET - SATIŞ FİŞİ");
+            fis.AppendLine("Satış no: " + sonuc.Rows[0]["SatisID"] + "    " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"));
+            fis.AppendLine("Müşteri: " + cmbSatis_Musteri.Text + "    Kasiyer: " + txtSatis_Kasiyer.Text);
+            fis.AppendLine(new string('-', 40));
+            foreach (DataRow satir in sepet.Rows)
+                fis.AppendLine(satir["Adet"] + " x " + satir["Urun"] + "  =  " + Convert.ToDecimal(satir["Tutar"]).ToString("N2"));
+            fis.AppendLine(new string('-', 40));
+            fis.AppendLine("TOPLAM: " + Convert.ToDecimal(sonuc.Rows[0]["ToplamTutar"]).ToString("N2") + " TL   (" + cmbSatis_Odeme.Text + ")");
+            Bildir(fis.ToString());
+
             sepet.Clear();
             ToplamiYaz();
             SekmeyiYenile();
+        }
+
+        // ---------------- Mal Kabul sekmesi (usp_MalAlimiYap) ----------------
+        private void MalYenile()
+        {
+            malYukleniyor = true;
+            malUrunleri = Veritabani.Getir("sp_Urunler_Listele");
+            cmbMal_Tedarikci.ValueMember = "TedarikciID";
+            cmbMal_Tedarikci.DisplayMember = "FirmaAdi";
+            cmbMal_Tedarikci.DataSource = Veritabani.Getir("sp_Tedarikciler_Listele");
+            malYukleniyor = false;
+
+            MalUrunleriFiltrele();
+            dgvMalGecmis.DataSource = Veritabani.Sorgu("SELECT * FROM dbo.vw_MalAlimlari ORDER BY AlimID DESC");
+        }
+
+        private void cmbMal_Tedarikci_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (malYukleniyor) return;
+            malSepet.Clear();          // sepet tek tedarikciye aittir
+            MalToplamiYaz();
+            MalUrunleriFiltrele();
+        }
+
+        // Yalnizca secili tedarikcinin urunleri gosterilir.
+        private void MalUrunleriFiltrele()
+        {
+            if (malUrunleri == null || cmbMal_Tedarikci.SelectedValue == null) return;
+            var gorunum = new DataView(malUrunleri) { RowFilter = "TedarikciID = " + Convert.ToInt32(cmbMal_Tedarikci.SelectedValue) };
+            cmbMal_Urun.ValueMember = "UrunID";
+            cmbMal_Urun.DisplayMember = "UrunAdi";
+            cmbMal_Urun.DataSource = gorunum;
+        }
+
+        // Urun secilince maliyet icin satis fiyatinin %70'i onerilir.
+        private void cmbMal_Urun_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var secili = cmbMal_Urun.SelectedItem as DataRowView;
+            if (secili != null)
+                numMal_Maliyet.Value = Math.Round(Convert.ToDecimal(secili["BirimFiyat"]) * 0.7m, 2);
+        }
+
+        private void btnMalEkle_Click(object sender, EventArgs e)
+        {
+            var secili = cmbMal_Urun.SelectedItem as DataRowView;
+            if (secili == null) { Bildir("Önce bir ürün seçin."); return; }
+
+            int id = (int)secili["UrunID"];
+            var satir = malSepet.Rows.Cast<DataRow>().FirstOrDefault(r => (int)r["UrunID"] == id);
+            if (satir == null)
+                malSepet.Rows.Add(id, secili["UrunAdi"], (int)numMal_Adet.Value, numMal_Maliyet.Value);
+            else
+            {
+                satir["Adet"] = (int)satir["Adet"] + (int)numMal_Adet.Value;
+                satir["BirimMaliyet"] = numMal_Maliyet.Value;
+            }
+            numMal_Adet.Value = 1;
+            MalToplamiYaz();
+        }
+
+        private void btnMalCikar_Click(object sender, EventArgs e)
+        {
+            if (dgvMalSepet.CurrentRow == null) return;
+            ((DataRowView)dgvMalSepet.CurrentRow.DataBoundItem).Row.Delete();
+            malSepet.AcceptChanges();
+            MalToplamiYaz();
+        }
+
+        private void MalToplamiYaz()
+        {
+            object tutar = malSepet.Compute("SUM(Tutar)", "");
+            lblMalToplam.Text = "Alım toplamı: " + (tutar == DBNull.Value ? 0m : Convert.ToDecimal(tutar)).ToString("N2") +
+                                " TL    |    Geçmiş alımlar aşağıda";
+        }
+
+        private void btnMalKaydet_Click(object sender, EventArgs e)
+        {
+            if (cmbMal_Tedarikci.SelectedValue == null) { Bildir("Tedarikçi seçin."); return; }
+
+            var satirlar = malSepet.DefaultView.ToTable(false, "UrunID", "Adet", "BirimMaliyet");
+            object aciklama = txtMal_Aciklama.Text.Trim() == "" ? (object)DBNull.Value : txtMal_Aciklama.Text.Trim();
+            DataTable sonuc = null;
+            bool oldu = Veritabani.Dene(() => sonuc = Veritabani.Getir("usp_MalAlimiYap",
+                new SqlParameter("@TedarikciID", cmbMal_Tedarikci.SelectedValue),
+                new SqlParameter("@Aciklama", aciklama),
+                new SqlParameter("@Satirlar", SqlDbType.Structured) { TypeName = "dbo.MalAlimSatirListesi", Value = satirlar }));
+            if (!oldu) return;
+
+            Bildir("Mal alımı kaydedildi, stoklar güncellendi. Alım no: " + sonuc.Rows[0]["AlimID"] +
+                   ", toplam: " + Convert.ToDecimal(sonuc.Rows[0]["ToplamMaliyet"]).ToString("N2") + " TL");
+            malSepet.Clear();
+            txtMal_Aciklama.Clear();
+            MalToplamiYaz();
+            SekmeyiYenile();
+        }
+
+        // Alt listede secili alimi iptal eder, stoklar geri duser.
+        private void btnMalIptal_Click(object sender, EventArgs e)
+        {
+            if (dgvMalGecmis.CurrentRow == null) { Bildir("Alt listeden iptal edilecek alımı seçin."); return; }
+            var alim = ((DataRowView)dgvMalGecmis.CurrentRow.DataBoundItem).Row;
+            if (!Onayla("Alım no " + alim["AlimID"] + " iptal edilsin mi? Stoklar geri düşer.")) return;
+
+            if (Veritabani.Dene(() => Veritabani.Getir("usp_MalAlimiIptal", new SqlParameter("@AlimID", alim["AlimID"]))))
+                SekmeyiYenile();
+        }
+
+        // ---------------- Raporlar sekmesi ----------------
+        private void cmbRapor_Tur_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (tabSekmeler.SelectedTab == tabRapor)
+                Veritabani.Dene(RaporuGoster);
+        }
+
+        private void RaporuGoster()
+        {
+            if (cmbRapor_Tur.SelectedIndex < 0) cmbRapor_Tur.SelectedIndex = 0;
+            // Rapor adi sabit listeden gelir (kullanici yazmaz).
+            dgvRapor.DataSource = Veritabani.Sorgu("SELECT * FROM dbo." + raporlar[cmbRapor_Tur.Text]);
+
+            // Para ve ortalama sutunlari 2 basamakla gosterilir
+            foreach (DataGridViewColumn sutun in dgvRapor.Columns)
+                if (sutun.ValueType == typeof(decimal))
+                    sutun.DefaultCellStyle.Format = "N2";
+        }
+
+        private void btnRaporCsv_Click(object sender, EventArgs e)
+        {
+            var veri = dgvRapor.DataSource as DataTable;
+            if (veri == null || veri.Rows.Count == 0) { Bildir("Kaydedilecek rapor yok."); return; }
+
+            using (var pencere = new SaveFileDialog { Filter = "CSV dosyası|*.csv", FileName = cmbRapor_Tur.Text + ".csv" })
+            {
+                if (pencere.ShowDialog() != DialogResult.OK) return;
+
+                var metin = new System.Text.StringBuilder();
+                metin.AppendLine(string.Join(";", veri.Columns.Cast<DataColumn>().Select(k => Tirnakla(k.ColumnName))));
+                foreach (DataRow satir in veri.Rows)
+                    metin.AppendLine(string.Join(";", satir.ItemArray.Select(d => Tirnakla(Convert.ToString(d)))));
+
+                // BOM'lu UTF-8: Excel Turkce karakterleri dogru acar
+                System.IO.File.WriteAllText(pencere.FileName, metin.ToString(), new System.Text.UTF8Encoding(true));
+                Bildir("Rapor kaydedildi:\n" + pencere.FileName);
+            }
+        }
+
+        private static string Tirnakla(string deger)
+        {
+            return "\"" + (deger ?? "").Replace("\"", "\"\"") + "\"";
         }
     }
     // ---------------- Veritabani islemleri (hepsi stored procedure ile) ----------------
@@ -260,6 +491,18 @@ namespace SokMarketOtomasyon
             }
         }
 
+        // Sadece okuma amacli SELECT (rapor ve ozet bilgileri icin)
+        public static DataTable Sorgu(string sql)
+        {
+            using (var baglanti = new SqlConnection(Form1.BaglantiCumlesi))
+            using (var adaptor = new SqlDataAdapter(sql, baglanti))
+            {
+                var tablo = new DataTable();
+                adaptor.Fill(tablo);
+                return tablo;
+            }
+        }
+
         // Hata olursa kullaniciya gosterir ve false dondurur.
         public static bool Dene(Action islem)
         {
@@ -272,6 +515,10 @@ namespace SokMarketOtomasyon
             {
                 if (hata.Number == 547 && hata.Message.Contains("REFERENCE"))
                     Form1.Bildir("Bu kayıt başka tablolarda kullanıldığı için silinemez veya değiştirilemez.");
+                else if (hata.Number == 547 && hata.Message.Contains("FK_Satislar_Kasiyerler"))
+                    Form1.Bildir("Bu kasiyer kayıtlı değil. Önce veritabanına ekleyin:\nEXEC dbo.usp_Kasiyer_Ekle N'Ad Soyad';");
+                else if (hata.Number == 547 && hata.Message.Contains("FK_Satislar_OdemeTipleri"))
+                    Form1.Bildir("Bu ödeme tipi kayıtlı değil.");
                 else if (hata.Number == 2627 || hata.Number == 2601)
                     Form1.Bildir("Bu kayıt zaten var (aynı ad veya barkod).");
                 else
@@ -286,14 +533,16 @@ namespace SokMarketOtomasyon
     {
         public readonly string Ad, IdKolonu;
         public readonly DataGridView Izgara;
+        public readonly TextBox Ara;
         public readonly Alan[] Alanlar;
         public int? SeciliId;
 
-        public Tablo(string ad, string idKolonu, DataGridView izgara, params Alan[] alanlar)
+        public Tablo(string ad, string idKolonu, DataGridView izgara, TextBox ara, params Alan[] alanlar)
         {
             Ad = ad;
             IdKolonu = idKolonu;
             Izgara = izgara;
+            Ara = ara;
             Alanlar = alanlar;
         }
     }

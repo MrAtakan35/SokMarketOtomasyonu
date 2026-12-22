@@ -34,8 +34,36 @@
             this.btnSepettenCikar = new System.Windows.Forms.Button();
             this.btnSatisiTamamla = new System.Windows.Forms.Button();
             this.lblToplam = new System.Windows.Forms.Label();
+            this.tabMal = new System.Windows.Forms.TabPage();
+            this.dgvMalGecmis = new System.Windows.Forms.DataGridView();
+            this.lblMalToplam = new System.Windows.Forms.Label();
+            this.dgvMalSepet = new System.Windows.Forms.DataGridView();
+            this.pnlMal = new System.Windows.Forms.Panel();
+            this.lbl_Tedarikci_Mal = new System.Windows.Forms.Label();
+            this.cmbMal_Tedarikci = new System.Windows.Forms.ComboBox();
+            this.lbl_Urun_Mal = new System.Windows.Forms.Label();
+            this.cmbMal_Urun = new System.Windows.Forms.ComboBox();
+            this.lbl_Adet_Mal = new System.Windows.Forms.Label();
+            this.numMal_Adet = new System.Windows.Forms.NumericUpDown();
+            this.lbl_Maliyet_Mal = new System.Windows.Forms.Label();
+            this.numMal_Maliyet = new System.Windows.Forms.NumericUpDown();
+            this.lbl_Aciklama_Mal = new System.Windows.Forms.Label();
+            this.txtMal_Aciklama = new System.Windows.Forms.TextBox();
+            this.btnMalEkle = new System.Windows.Forms.Button();
+            this.btnMalCikar = new System.Windows.Forms.Button();
+            this.btnMalKaydet = new System.Windows.Forms.Button();
+            this.btnMalIptal = new System.Windows.Forms.Button();
+            this.tabRapor = new System.Windows.Forms.TabPage();
+            this.dgvRapor = new System.Windows.Forms.DataGridView();
+            this.pnlRapor = new System.Windows.Forms.Panel();
+            this.lbl_Tur_Rapor = new System.Windows.Forms.Label();
+            this.cmbRapor_Tur = new System.Windows.Forms.ComboBox();
+            this.btnRaporCsv = new System.Windows.Forms.Button();
             this.tabUrunler = new System.Windows.Forms.TabPage();
             this.dgvUrunler = new System.Windows.Forms.DataGridView();
+            this.pnlAraUrunler = new System.Windows.Forms.Panel();
+            this.lblAraUrunler = new System.Windows.Forms.Label();
+            this.txtAraUrunler = new System.Windows.Forms.TextBox();
             this.pnlUrunler = new System.Windows.Forms.Panel();
             this.lbl_UrunAdi_Urunler = new System.Windows.Forms.Label();
             this.txtUrunler_UrunAdi = new System.Windows.Forms.TextBox();
@@ -59,6 +87,9 @@
             this.btnUrunler_Temizle = new System.Windows.Forms.Button();
             this.tabKategoriler = new System.Windows.Forms.TabPage();
             this.dgvKategoriler = new System.Windows.Forms.DataGridView();
+            this.pnlAraKategoriler = new System.Windows.Forms.Panel();
+            this.lblAraKategoriler = new System.Windows.Forms.Label();
+            this.txtAraKategoriler = new System.Windows.Forms.TextBox();
             this.pnlKategoriler = new System.Windows.Forms.Panel();
             this.lbl_KategoriAdi_Kategoriler = new System.Windows.Forms.Label();
             this.txtKategoriler_KategoriAdi = new System.Windows.Forms.TextBox();
@@ -70,6 +101,9 @@
             this.btnKategoriler_Temizle = new System.Windows.Forms.Button();
             this.tabMarkalar = new System.Windows.Forms.TabPage();
             this.dgvMarkalar = new System.Windows.Forms.DataGridView();
+            this.pnlAraMarkalar = new System.Windows.Forms.Panel();
+            this.lblAraMarkalar = new System.Windows.Forms.Label();
+            this.txtAraMarkalar = new System.Windows.Forms.TextBox();
             this.pnlMarkalar = new System.Windows.Forms.Panel();
             this.lbl_MarkaAdi_Markalar = new System.Windows.Forms.Label();
             this.txtMarkalar_MarkaAdi = new System.Windows.Forms.TextBox();
@@ -81,6 +115,9 @@
             this.btnMarkalar_Temizle = new System.Windows.Forms.Button();
             this.tabTedarikciler = new System.Windows.Forms.TabPage();
             this.dgvTedarikciler = new System.Windows.Forms.DataGridView();
+            this.pnlAraTedarikciler = new System.Windows.Forms.Panel();
+            this.lblAraTedarikciler = new System.Windows.Forms.Label();
+            this.txtAraTedarikciler = new System.Windows.Forms.TextBox();
             this.pnlTedarikciler = new System.Windows.Forms.Panel();
             this.lbl_FirmaAdi_Tedarikciler = new System.Windows.Forms.Label();
             this.txtTedarikciler_FirmaAdi = new System.Windows.Forms.TextBox();
@@ -98,6 +135,9 @@
             this.btnTedarikciler_Temizle = new System.Windows.Forms.Button();
             this.tabMusteriler = new System.Windows.Forms.TabPage();
             this.dgvMusteriler = new System.Windows.Forms.DataGridView();
+            this.pnlAraMusteriler = new System.Windows.Forms.Panel();
+            this.lblAraMusteriler = new System.Windows.Forms.Label();
+            this.txtAraMusteriler = new System.Windows.Forms.TextBox();
             this.pnlMusteriler = new System.Windows.Forms.Panel();
             this.lbl_AdSoyad_Musteriler = new System.Windows.Forms.Label();
             this.txtMusteriler_AdSoyad = new System.Windows.Forms.TextBox();
@@ -113,6 +153,9 @@
             this.btnMusteriler_Temizle = new System.Windows.Forms.Button();
             this.tabSatislar = new System.Windows.Forms.TabPage();
             this.dgvSatislar = new System.Windows.Forms.DataGridView();
+            this.pnlAraSatislar = new System.Windows.Forms.Panel();
+            this.lblAraSatislar = new System.Windows.Forms.Label();
+            this.txtAraSatislar = new System.Windows.Forms.TextBox();
             this.pnlSatislar = new System.Windows.Forms.Panel();
             this.lbl_MusteriID_Satislar = new System.Windows.Forms.Label();
             this.cmbSatislar_MusteriID = new System.Windows.Forms.ComboBox();
@@ -128,6 +171,9 @@
             this.btnSatislar_Temizle = new System.Windows.Forms.Button();
             this.tabSatisDetaylari = new System.Windows.Forms.TabPage();
             this.dgvSatisDetaylari = new System.Windows.Forms.DataGridView();
+            this.pnlAraSatisDetaylari = new System.Windows.Forms.Panel();
+            this.lblAraSatisDetaylari = new System.Windows.Forms.Label();
+            this.txtAraSatisDetaylari = new System.Windows.Forms.TextBox();
             this.pnlSatisDetaylari = new System.Windows.Forms.Panel();
             this.lbl_SatisID_SatisDetaylari = new System.Windows.Forms.Label();
             this.cmbSatisDetaylari_SatisID = new System.Windows.Forms.ComboBox();
@@ -143,6 +189,9 @@
             this.btnSatisDetaylari_Temizle = new System.Windows.Forms.Button();
             this.tabStokHareketLog = new System.Windows.Forms.TabPage();
             this.dgvStokHareketLog = new System.Windows.Forms.DataGridView();
+            this.pnlAraStokHareketLog = new System.Windows.Forms.Panel();
+            this.lblAraStokHareketLog = new System.Windows.Forms.Label();
+            this.txtAraStokHareketLog = new System.Windows.Forms.TextBox();
             this.pnlStokHareketLog = new System.Windows.Forms.Panel();
             this.lbl_UrunID_StokHareketLog = new System.Windows.Forms.Label();
             this.cmbStokHareketLog_UrunID = new System.Windows.Forms.ComboBox();
@@ -163,9 +212,15 @@
             this.btnStokHareketLog_Sil = new System.Windows.Forms.Button();
             this.btnStokHareketLog_Temizle = new System.Windows.Forms.Button();
             this.tabSekmeler = new System.Windows.Forms.TabControl();
+            this.lblDurum = new System.Windows.Forms.Label();
             this.lblBaslik = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSepet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSatis_Adet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMalGecmis)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMalSepet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numMal_Adet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numMal_Maliyet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRapor)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUrunler)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUrunler_BirimFiyat)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUrunler_StokMiktari)).BeginInit();
@@ -184,22 +239,34 @@
             this.tabSekmeler.SuspendLayout();
             this.tabSatis.SuspendLayout();
             this.pnlSatis.SuspendLayout();
+            this.tabMal.SuspendLayout();
+            this.pnlMal.SuspendLayout();
+            this.tabRapor.SuspendLayout();
+            this.pnlRapor.SuspendLayout();
             this.tabUrunler.SuspendLayout();
             this.pnlUrunler.SuspendLayout();
+            this.pnlAraUrunler.SuspendLayout();
             this.tabKategoriler.SuspendLayout();
             this.pnlKategoriler.SuspendLayout();
+            this.pnlAraKategoriler.SuspendLayout();
             this.tabMarkalar.SuspendLayout();
             this.pnlMarkalar.SuspendLayout();
+            this.pnlAraMarkalar.SuspendLayout();
             this.tabTedarikciler.SuspendLayout();
             this.pnlTedarikciler.SuspendLayout();
+            this.pnlAraTedarikciler.SuspendLayout();
             this.tabMusteriler.SuspendLayout();
             this.pnlMusteriler.SuspendLayout();
+            this.pnlAraMusteriler.SuspendLayout();
             this.tabSatislar.SuspendLayout();
             this.pnlSatislar.SuspendLayout();
+            this.pnlAraSatislar.SuspendLayout();
             this.tabSatisDetaylari.SuspendLayout();
             this.pnlSatisDetaylari.SuspendLayout();
+            this.pnlAraSatisDetaylari.SuspendLayout();
             this.tabStokHareketLog.SuspendLayout();
             this.pnlStokHareketLog.SuspendLayout();
+            this.pnlAraStokHareketLog.SuspendLayout();
             this.SuspendLayout();
             // tabSatis
             this.tabSatis.Name = "tabSatis";
@@ -339,13 +406,232 @@
             this.tabSatis.Controls.Add(this.dgvSepet);
             this.tabSatis.Controls.Add(this.lblToplam);
             this.tabSatis.Controls.Add(this.pnlSatis);
+            // tabMal
+            this.tabMal.Name = "tabMal";
+            this.tabMal.Text = "Mal Kabul";
+            this.tabMal.UseVisualStyleBackColor = true;
+            this.tabMal.Location = new System.Drawing.Point(4, 26);
+            this.tabMal.Size = new System.Drawing.Size(1092, 570);
+            this.tabMal.TabIndex = 1;
+            // dgvMalGecmis
+            this.dgvMalGecmis.Name = "dgvMalGecmis";
+            this.dgvMalGecmis.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvMalGecmis.ReadOnly = true;
+            this.dgvMalGecmis.AllowUserToAddRows = false;
+            this.dgvMalGecmis.AllowUserToDeleteRows = false;
+            this.dgvMalGecmis.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvMalGecmis.MultiSelect = false;
+            this.dgvMalGecmis.RowHeadersVisible = false;
+            this.dgvMalGecmis.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            this.dgvMalGecmis.BackgroundColor = System.Drawing.Color.White;
+            this.dgvMalGecmis.ColumnHeadersHeight = 29;
+            this.dgvMalGecmis.TabIndex = 20;
+            // lblMalToplam
+            this.lblMalToplam.Name = "lblMalToplam";
+            this.lblMalToplam.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblMalToplam.Size = new System.Drawing.Size(750, 36);
+            this.lblMalToplam.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblMalToplam.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMalToplam.Text = "Alım toplamı: 0,00 TL    |    Geçmiş alımlar aşağıda";
+            // dgvMalSepet
+            this.dgvMalSepet.Name = "dgvMalSepet";
+            this.dgvMalSepet.Dock = System.Windows.Forms.DockStyle.Top;
+            this.dgvMalSepet.Size = new System.Drawing.Size(750, 200);
+            this.dgvMalSepet.ReadOnly = true;
+            this.dgvMalSepet.AllowUserToAddRows = false;
+            this.dgvMalSepet.AllowUserToDeleteRows = false;
+            this.dgvMalSepet.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvMalSepet.MultiSelect = false;
+            this.dgvMalSepet.RowHeadersVisible = false;
+            this.dgvMalSepet.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            this.dgvMalSepet.BackgroundColor = System.Drawing.Color.White;
+            this.dgvMalSepet.ColumnHeadersHeight = 29;
+            this.dgvMalSepet.TabIndex = 20;
+            // pnlMal
+            this.pnlMal.Name = "pnlMal";
+            this.pnlMal.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlMal.AutoScroll = true;
+            this.pnlMal.Size = new System.Drawing.Size(340, 570);
+            // lbl_Tedarikci_Mal
+            this.lbl_Tedarikci_Mal.Name = "lbl_Tedarikci_Mal";
+            this.lbl_Tedarikci_Mal.Location = new System.Drawing.Point(12, 17);
+            this.lbl_Tedarikci_Mal.Size = new System.Drawing.Size(105, 23);
+            this.lbl_Tedarikci_Mal.TabIndex = 0;
+            this.lbl_Tedarikci_Mal.Text = "Tedarikçi";
+            // cmbMal_Tedarikci
+            this.cmbMal_Tedarikci.Name = "cmbMal_Tedarikci";
+            this.cmbMal_Tedarikci.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMal_Tedarikci.Location = new System.Drawing.Point(124, 14);
+            this.cmbMal_Tedarikci.Size = new System.Drawing.Size(200, 25);
+            this.cmbMal_Tedarikci.TabIndex = 1;
+            // lbl_Urun_Mal
+            this.lbl_Urun_Mal.Name = "lbl_Urun_Mal";
+            this.lbl_Urun_Mal.Location = new System.Drawing.Point(12, 53);
+            this.lbl_Urun_Mal.Size = new System.Drawing.Size(105, 23);
+            this.lbl_Urun_Mal.TabIndex = 0;
+            this.lbl_Urun_Mal.Text = "Ürün";
+            // cmbMal_Urun
+            this.cmbMal_Urun.Name = "cmbMal_Urun";
+            this.cmbMal_Urun.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMal_Urun.Location = new System.Drawing.Point(124, 50);
+            this.cmbMal_Urun.Size = new System.Drawing.Size(200, 25);
+            this.cmbMal_Urun.TabIndex = 2;
+            // lbl_Adet_Mal
+            this.lbl_Adet_Mal.Name = "lbl_Adet_Mal";
+            this.lbl_Adet_Mal.Location = new System.Drawing.Point(12, 89);
+            this.lbl_Adet_Mal.Size = new System.Drawing.Size(105, 23);
+            this.lbl_Adet_Mal.TabIndex = 0;
+            this.lbl_Adet_Mal.Text = "Adet";
+            // numMal_Adet
+            this.numMal_Adet.Name = "numMal_Adet";
+            this.numMal_Adet.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.numMal_Adet.Location = new System.Drawing.Point(124, 86);
+            this.numMal_Adet.Size = new System.Drawing.Size(200, 25);
+            this.numMal_Adet.TabIndex = 3;
+            this.numMal_Adet.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numMal_Adet.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // lbl_Maliyet_Mal
+            this.lbl_Maliyet_Mal.Name = "lbl_Maliyet_Mal";
+            this.lbl_Maliyet_Mal.Location = new System.Drawing.Point(12, 125);
+            this.lbl_Maliyet_Mal.Size = new System.Drawing.Size(105, 23);
+            this.lbl_Maliyet_Mal.TabIndex = 0;
+            this.lbl_Maliyet_Mal.Text = "Birim maliyet";
+            // numMal_Maliyet
+            this.numMal_Maliyet.Name = "numMal_Maliyet";
+            this.numMal_Maliyet.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.numMal_Maliyet.DecimalPlaces = 2;
+            this.numMal_Maliyet.Location = new System.Drawing.Point(124, 122);
+            this.numMal_Maliyet.Size = new System.Drawing.Size(200, 25);
+            this.numMal_Maliyet.TabIndex = 4;
+            // lbl_Aciklama_Mal
+            this.lbl_Aciklama_Mal.Name = "lbl_Aciklama_Mal";
+            this.lbl_Aciklama_Mal.Location = new System.Drawing.Point(12, 161);
+            this.lbl_Aciklama_Mal.Size = new System.Drawing.Size(105, 23);
+            this.lbl_Aciklama_Mal.TabIndex = 0;
+            this.lbl_Aciklama_Mal.Text = "Açıklama";
+            // txtMal_Aciklama
+            this.txtMal_Aciklama.Name = "txtMal_Aciklama";
+            this.txtMal_Aciklama.MaxLength = 200;
+            this.txtMal_Aciklama.Location = new System.Drawing.Point(124, 158);
+            this.txtMal_Aciklama.Size = new System.Drawing.Size(200, 25);
+            this.txtMal_Aciklama.TabIndex = 5;
+            // btnMalEkle
+            this.btnMalEkle.Name = "btnMalEkle";
+            this.btnMalEkle.Location = new System.Drawing.Point(12, 204);
+            this.btnMalEkle.Size = new System.Drawing.Size(312, 36);
+            this.btnMalEkle.TabIndex = 10;
+            this.btnMalEkle.Text = "Alıma Ekle";
+            this.btnMalEkle.BackColor = System.Drawing.Color.Gold;
+            this.btnMalEkle.UseVisualStyleBackColor = false;
+            this.btnMalEkle.Click += new System.EventHandler(this.btnMalEkle_Click);
+            // btnMalCikar
+            this.btnMalCikar.Name = "btnMalCikar";
+            this.btnMalCikar.Location = new System.Drawing.Point(12, 246);
+            this.btnMalCikar.Size = new System.Drawing.Size(312, 36);
+            this.btnMalCikar.TabIndex = 11;
+            this.btnMalCikar.Text = "Seçileni Alımdan Çıkar";
+            this.btnMalCikar.BackColor = System.Drawing.Color.Gold;
+            this.btnMalCikar.UseVisualStyleBackColor = false;
+            this.btnMalCikar.Click += new System.EventHandler(this.btnMalCikar_Click);
+            // btnMalKaydet
+            this.btnMalKaydet.Name = "btnMalKaydet";
+            this.btnMalKaydet.Location = new System.Drawing.Point(12, 288);
+            this.btnMalKaydet.Size = new System.Drawing.Size(312, 36);
+            this.btnMalKaydet.TabIndex = 12;
+            this.btnMalKaydet.Text = "Alımı Kaydet";
+            this.btnMalKaydet.BackColor = System.Drawing.Color.Gold;
+            this.btnMalKaydet.UseVisualStyleBackColor = false;
+            this.btnMalKaydet.Click += new System.EventHandler(this.btnMalKaydet_Click);
+            // btnMalIptal
+            this.btnMalIptal.Name = "btnMalIptal";
+            this.btnMalIptal.Location = new System.Drawing.Point(12, 330);
+            this.btnMalIptal.Size = new System.Drawing.Size(312, 36);
+            this.btnMalIptal.TabIndex = 13;
+            this.btnMalIptal.Text = "Alt Listeden Seçili Alımı İptal Et";
+            this.btnMalIptal.BackColor = System.Drawing.Color.Gold;
+            this.btnMalIptal.UseVisualStyleBackColor = false;
+            this.btnMalIptal.Click += new System.EventHandler(this.btnMalIptal_Click);
+            this.pnlMal.Controls.Add(this.lbl_Tedarikci_Mal);
+            this.pnlMal.Controls.Add(this.cmbMal_Tedarikci);
+            this.pnlMal.Controls.Add(this.lbl_Urun_Mal);
+            this.pnlMal.Controls.Add(this.cmbMal_Urun);
+            this.pnlMal.Controls.Add(this.lbl_Adet_Mal);
+            this.pnlMal.Controls.Add(this.numMal_Adet);
+            this.pnlMal.Controls.Add(this.lbl_Maliyet_Mal);
+            this.pnlMal.Controls.Add(this.numMal_Maliyet);
+            this.pnlMal.Controls.Add(this.lbl_Aciklama_Mal);
+            this.pnlMal.Controls.Add(this.txtMal_Aciklama);
+            this.pnlMal.Controls.Add(this.btnMalEkle);
+            this.pnlMal.Controls.Add(this.btnMalCikar);
+            this.pnlMal.Controls.Add(this.btnMalKaydet);
+            this.pnlMal.Controls.Add(this.btnMalIptal);
+            this.tabMal.Controls.Add(this.dgvMalGecmis);
+            this.tabMal.Controls.Add(this.lblMalToplam);
+            this.tabMal.Controls.Add(this.dgvMalSepet);
+            this.tabMal.Controls.Add(this.pnlMal);
+            this.cmbMal_Tedarikci.SelectedIndexChanged += new System.EventHandler(this.cmbMal_Tedarikci_SelectedIndexChanged);
+            this.cmbMal_Urun.SelectedIndexChanged += new System.EventHandler(this.cmbMal_Urun_SelectedIndexChanged);
+            // tabRapor
+            this.tabRapor.Name = "tabRapor";
+            this.tabRapor.Text = "Raporlar";
+            this.tabRapor.UseVisualStyleBackColor = true;
+            this.tabRapor.Location = new System.Drawing.Point(4, 26);
+            this.tabRapor.Size = new System.Drawing.Size(1092, 570);
+            this.tabRapor.TabIndex = 2;
+            // dgvRapor
+            this.dgvRapor.Name = "dgvRapor";
+            this.dgvRapor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvRapor.ReadOnly = true;
+            this.dgvRapor.AllowUserToAddRows = false;
+            this.dgvRapor.AllowUserToDeleteRows = false;
+            this.dgvRapor.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvRapor.MultiSelect = false;
+            this.dgvRapor.RowHeadersVisible = false;
+            this.dgvRapor.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            this.dgvRapor.BackgroundColor = System.Drawing.Color.White;
+            this.dgvRapor.ColumnHeadersHeight = 29;
+            this.dgvRapor.TabIndex = 20;
+            // pnlRapor
+            this.pnlRapor.Name = "pnlRapor";
+            this.pnlRapor.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlRapor.AutoScroll = true;
+            this.pnlRapor.Size = new System.Drawing.Size(340, 570);
+            // lbl_Tur_Rapor
+            this.lbl_Tur_Rapor.Name = "lbl_Tur_Rapor";
+            this.lbl_Tur_Rapor.Location = new System.Drawing.Point(12, 17);
+            this.lbl_Tur_Rapor.Size = new System.Drawing.Size(105, 23);
+            this.lbl_Tur_Rapor.TabIndex = 0;
+            this.lbl_Tur_Rapor.Text = "Rapor";
+            // cmbRapor_Tur
+            this.cmbRapor_Tur.Name = "cmbRapor_Tur";
+            this.cmbRapor_Tur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbRapor_Tur.Items.AddRange(new object[] { "En pahalı ürünler", "En çok satan ürünler", "En çok alışveriş yapan müşteriler", "Kategori bazlı satış özeti", "Marka bazlı stok durumu", "Kritik stok ürünleri", "Aylık satış özeti", "Günlük ciro", "Kasiyer performansı", "Ödeme tipi dağılımı", "Hiç satılmayan ürünler", "Mal alımları" });
+            this.cmbRapor_Tur.Location = new System.Drawing.Point(124, 14);
+            this.cmbRapor_Tur.Size = new System.Drawing.Size(200, 25);
+            this.cmbRapor_Tur.TabIndex = 1;
+            this.lbl_Tur_Rapor.Text = "Rapor";
+            // btnRaporCsv
+            this.btnRaporCsv.Name = "btnRaporCsv";
+            this.btnRaporCsv.Location = new System.Drawing.Point(12, 64);
+            this.btnRaporCsv.Size = new System.Drawing.Size(312, 36);
+            this.btnRaporCsv.TabIndex = 10;
+            this.btnRaporCsv.Text = "CSV Olarak Kaydet";
+            this.btnRaporCsv.BackColor = System.Drawing.Color.Gold;
+            this.btnRaporCsv.UseVisualStyleBackColor = false;
+            this.btnRaporCsv.Click += new System.EventHandler(this.btnRaporCsv_Click);
+            this.pnlRapor.Controls.Add(this.lbl_Tur_Rapor);
+            this.pnlRapor.Controls.Add(this.cmbRapor_Tur);
+            this.pnlRapor.Controls.Add(this.btnRaporCsv);
+            this.tabRapor.Controls.Add(this.dgvRapor);
+            this.tabRapor.Controls.Add(this.pnlRapor);
+            this.cmbRapor_Tur.SelectedIndexChanged += new System.EventHandler(this.cmbRapor_Tur_SelectedIndexChanged);
             // tabUrunler
             this.tabUrunler.Name = "tabUrunler";
             this.tabUrunler.Text = "Ürünler";
             this.tabUrunler.UseVisualStyleBackColor = true;
             this.tabUrunler.Location = new System.Drawing.Point(4, 26);
             this.tabUrunler.Size = new System.Drawing.Size(1092, 570);
-            this.tabUrunler.TabIndex = 1;
+            this.tabUrunler.TabIndex = 3;
             // dgvUrunler
             this.dgvUrunler.Name = "dgvUrunler";
             this.dgvUrunler.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -360,6 +646,22 @@
             this.dgvUrunler.ColumnHeadersHeight = 29;
             this.dgvUrunler.TabIndex = 20;
             this.dgvUrunler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraUrunler
+            this.pnlAraUrunler.Name = "pnlAraUrunler";
+            this.pnlAraUrunler.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraUrunler.Size = new System.Drawing.Size(750, 40);
+            // lblAraUrunler
+            this.lblAraUrunler.Name = "lblAraUrunler";
+            this.lblAraUrunler.Location = new System.Drawing.Point(8, 10);
+            this.lblAraUrunler.Size = new System.Drawing.Size(50, 23);
+            this.lblAraUrunler.Text = "Ara:";
+            // txtAraUrunler
+            this.txtAraUrunler.Name = "txtAraUrunler";
+            this.txtAraUrunler.Location = new System.Drawing.Point(64, 7);
+            this.txtAraUrunler.Size = new System.Drawing.Size(320, 25);
+            this.txtAraUrunler.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraUrunler.Controls.Add(this.lblAraUrunler);
+            this.pnlAraUrunler.Controls.Add(this.txtAraUrunler);
             // pnlUrunler
             this.pnlUrunler.Name = "pnlUrunler";
             this.pnlUrunler.Dock = System.Windows.Forms.DockStyle.Left;
@@ -520,6 +822,7 @@
             this.pnlUrunler.Controls.Add(this.btnUrunler_Sil);
             this.pnlUrunler.Controls.Add(this.btnUrunler_Temizle);
             this.tabUrunler.Controls.Add(this.dgvUrunler);
+            this.tabUrunler.Controls.Add(this.pnlAraUrunler);
             this.tabUrunler.Controls.Add(this.pnlUrunler);
             // tabKategoriler
             this.tabKategoriler.Name = "tabKategoriler";
@@ -527,7 +830,7 @@
             this.tabKategoriler.UseVisualStyleBackColor = true;
             this.tabKategoriler.Location = new System.Drawing.Point(4, 26);
             this.tabKategoriler.Size = new System.Drawing.Size(1092, 570);
-            this.tabKategoriler.TabIndex = 2;
+            this.tabKategoriler.TabIndex = 4;
             // dgvKategoriler
             this.dgvKategoriler.Name = "dgvKategoriler";
             this.dgvKategoriler.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -542,6 +845,22 @@
             this.dgvKategoriler.ColumnHeadersHeight = 29;
             this.dgvKategoriler.TabIndex = 20;
             this.dgvKategoriler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraKategoriler
+            this.pnlAraKategoriler.Name = "pnlAraKategoriler";
+            this.pnlAraKategoriler.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraKategoriler.Size = new System.Drawing.Size(750, 40);
+            // lblAraKategoriler
+            this.lblAraKategoriler.Name = "lblAraKategoriler";
+            this.lblAraKategoriler.Location = new System.Drawing.Point(8, 10);
+            this.lblAraKategoriler.Size = new System.Drawing.Size(50, 23);
+            this.lblAraKategoriler.Text = "Ara:";
+            // txtAraKategoriler
+            this.txtAraKategoriler.Name = "txtAraKategoriler";
+            this.txtAraKategoriler.Location = new System.Drawing.Point(64, 7);
+            this.txtAraKategoriler.Size = new System.Drawing.Size(320, 25);
+            this.txtAraKategoriler.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraKategoriler.Controls.Add(this.lblAraKategoriler);
+            this.pnlAraKategoriler.Controls.Add(this.txtAraKategoriler);
             // pnlKategoriler
             this.pnlKategoriler.Name = "pnlKategoriler";
             this.pnlKategoriler.Dock = System.Windows.Forms.DockStyle.Left;
@@ -616,6 +935,7 @@
             this.pnlKategoriler.Controls.Add(this.btnKategoriler_Sil);
             this.pnlKategoriler.Controls.Add(this.btnKategoriler_Temizle);
             this.tabKategoriler.Controls.Add(this.dgvKategoriler);
+            this.tabKategoriler.Controls.Add(this.pnlAraKategoriler);
             this.tabKategoriler.Controls.Add(this.pnlKategoriler);
             // tabMarkalar
             this.tabMarkalar.Name = "tabMarkalar";
@@ -623,7 +943,7 @@
             this.tabMarkalar.UseVisualStyleBackColor = true;
             this.tabMarkalar.Location = new System.Drawing.Point(4, 26);
             this.tabMarkalar.Size = new System.Drawing.Size(1092, 570);
-            this.tabMarkalar.TabIndex = 3;
+            this.tabMarkalar.TabIndex = 5;
             // dgvMarkalar
             this.dgvMarkalar.Name = "dgvMarkalar";
             this.dgvMarkalar.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -638,6 +958,22 @@
             this.dgvMarkalar.ColumnHeadersHeight = 29;
             this.dgvMarkalar.TabIndex = 20;
             this.dgvMarkalar.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraMarkalar
+            this.pnlAraMarkalar.Name = "pnlAraMarkalar";
+            this.pnlAraMarkalar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraMarkalar.Size = new System.Drawing.Size(750, 40);
+            // lblAraMarkalar
+            this.lblAraMarkalar.Name = "lblAraMarkalar";
+            this.lblAraMarkalar.Location = new System.Drawing.Point(8, 10);
+            this.lblAraMarkalar.Size = new System.Drawing.Size(50, 23);
+            this.lblAraMarkalar.Text = "Ara:";
+            // txtAraMarkalar
+            this.txtAraMarkalar.Name = "txtAraMarkalar";
+            this.txtAraMarkalar.Location = new System.Drawing.Point(64, 7);
+            this.txtAraMarkalar.Size = new System.Drawing.Size(320, 25);
+            this.txtAraMarkalar.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraMarkalar.Controls.Add(this.lblAraMarkalar);
+            this.pnlAraMarkalar.Controls.Add(this.txtAraMarkalar);
             // pnlMarkalar
             this.pnlMarkalar.Name = "pnlMarkalar";
             this.pnlMarkalar.Dock = System.Windows.Forms.DockStyle.Left;
@@ -712,6 +1048,7 @@
             this.pnlMarkalar.Controls.Add(this.btnMarkalar_Sil);
             this.pnlMarkalar.Controls.Add(this.btnMarkalar_Temizle);
             this.tabMarkalar.Controls.Add(this.dgvMarkalar);
+            this.tabMarkalar.Controls.Add(this.pnlAraMarkalar);
             this.tabMarkalar.Controls.Add(this.pnlMarkalar);
             // tabTedarikciler
             this.tabTedarikciler.Name = "tabTedarikciler";
@@ -719,7 +1056,7 @@
             this.tabTedarikciler.UseVisualStyleBackColor = true;
             this.tabTedarikciler.Location = new System.Drawing.Point(4, 26);
             this.tabTedarikciler.Size = new System.Drawing.Size(1092, 570);
-            this.tabTedarikciler.TabIndex = 4;
+            this.tabTedarikciler.TabIndex = 6;
             // dgvTedarikciler
             this.dgvTedarikciler.Name = "dgvTedarikciler";
             this.dgvTedarikciler.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -734,6 +1071,22 @@
             this.dgvTedarikciler.ColumnHeadersHeight = 29;
             this.dgvTedarikciler.TabIndex = 20;
             this.dgvTedarikciler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraTedarikciler
+            this.pnlAraTedarikciler.Name = "pnlAraTedarikciler";
+            this.pnlAraTedarikciler.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraTedarikciler.Size = new System.Drawing.Size(750, 40);
+            // lblAraTedarikciler
+            this.lblAraTedarikciler.Name = "lblAraTedarikciler";
+            this.lblAraTedarikciler.Location = new System.Drawing.Point(8, 10);
+            this.lblAraTedarikciler.Size = new System.Drawing.Size(50, 23);
+            this.lblAraTedarikciler.Text = "Ara:";
+            // txtAraTedarikciler
+            this.txtAraTedarikciler.Name = "txtAraTedarikciler";
+            this.txtAraTedarikciler.Location = new System.Drawing.Point(64, 7);
+            this.txtAraTedarikciler.Size = new System.Drawing.Size(320, 25);
+            this.txtAraTedarikciler.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraTedarikciler.Controls.Add(this.lblAraTedarikciler);
+            this.pnlAraTedarikciler.Controls.Add(this.txtAraTedarikciler);
             // pnlTedarikciler
             this.pnlTedarikciler.Name = "pnlTedarikciler";
             this.pnlTedarikciler.Dock = System.Windows.Forms.DockStyle.Left;
@@ -850,6 +1203,7 @@
             this.pnlTedarikciler.Controls.Add(this.btnTedarikciler_Sil);
             this.pnlTedarikciler.Controls.Add(this.btnTedarikciler_Temizle);
             this.tabTedarikciler.Controls.Add(this.dgvTedarikciler);
+            this.tabTedarikciler.Controls.Add(this.pnlAraTedarikciler);
             this.tabTedarikciler.Controls.Add(this.pnlTedarikciler);
             // tabMusteriler
             this.tabMusteriler.Name = "tabMusteriler";
@@ -857,7 +1211,7 @@
             this.tabMusteriler.UseVisualStyleBackColor = true;
             this.tabMusteriler.Location = new System.Drawing.Point(4, 26);
             this.tabMusteriler.Size = new System.Drawing.Size(1092, 570);
-            this.tabMusteriler.TabIndex = 5;
+            this.tabMusteriler.TabIndex = 7;
             // dgvMusteriler
             this.dgvMusteriler.Name = "dgvMusteriler";
             this.dgvMusteriler.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -872,6 +1226,22 @@
             this.dgvMusteriler.ColumnHeadersHeight = 29;
             this.dgvMusteriler.TabIndex = 20;
             this.dgvMusteriler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraMusteriler
+            this.pnlAraMusteriler.Name = "pnlAraMusteriler";
+            this.pnlAraMusteriler.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraMusteriler.Size = new System.Drawing.Size(750, 40);
+            // lblAraMusteriler
+            this.lblAraMusteriler.Name = "lblAraMusteriler";
+            this.lblAraMusteriler.Location = new System.Drawing.Point(8, 10);
+            this.lblAraMusteriler.Size = new System.Drawing.Size(50, 23);
+            this.lblAraMusteriler.Text = "Ara:";
+            // txtAraMusteriler
+            this.txtAraMusteriler.Name = "txtAraMusteriler";
+            this.txtAraMusteriler.Location = new System.Drawing.Point(64, 7);
+            this.txtAraMusteriler.Size = new System.Drawing.Size(320, 25);
+            this.txtAraMusteriler.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraMusteriler.Controls.Add(this.lblAraMusteriler);
+            this.pnlAraMusteriler.Controls.Add(this.txtAraMusteriler);
             // pnlMusteriler
             this.pnlMusteriler.Name = "pnlMusteriler";
             this.pnlMusteriler.Dock = System.Windows.Forms.DockStyle.Left;
@@ -975,6 +1345,7 @@
             this.pnlMusteriler.Controls.Add(this.btnMusteriler_Sil);
             this.pnlMusteriler.Controls.Add(this.btnMusteriler_Temizle);
             this.tabMusteriler.Controls.Add(this.dgvMusteriler);
+            this.tabMusteriler.Controls.Add(this.pnlAraMusteriler);
             this.tabMusteriler.Controls.Add(this.pnlMusteriler);
             // tabSatislar
             this.tabSatislar.Name = "tabSatislar";
@@ -982,7 +1353,7 @@
             this.tabSatislar.UseVisualStyleBackColor = true;
             this.tabSatislar.Location = new System.Drawing.Point(4, 26);
             this.tabSatislar.Size = new System.Drawing.Size(1092, 570);
-            this.tabSatislar.TabIndex = 6;
+            this.tabSatislar.TabIndex = 8;
             // dgvSatislar
             this.dgvSatislar.Name = "dgvSatislar";
             this.dgvSatislar.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -997,6 +1368,22 @@
             this.dgvSatislar.ColumnHeadersHeight = 29;
             this.dgvSatislar.TabIndex = 20;
             this.dgvSatislar.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraSatislar
+            this.pnlAraSatislar.Name = "pnlAraSatislar";
+            this.pnlAraSatislar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraSatislar.Size = new System.Drawing.Size(750, 40);
+            // lblAraSatislar
+            this.lblAraSatislar.Name = "lblAraSatislar";
+            this.lblAraSatislar.Location = new System.Drawing.Point(8, 10);
+            this.lblAraSatislar.Size = new System.Drawing.Size(50, 23);
+            this.lblAraSatislar.Text = "Ara:";
+            // txtAraSatislar
+            this.txtAraSatislar.Name = "txtAraSatislar";
+            this.txtAraSatislar.Location = new System.Drawing.Point(64, 7);
+            this.txtAraSatislar.Size = new System.Drawing.Size(320, 25);
+            this.txtAraSatislar.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraSatislar.Controls.Add(this.lblAraSatislar);
+            this.pnlAraSatislar.Controls.Add(this.txtAraSatislar);
             // pnlSatislar
             this.pnlSatislar.Name = "pnlSatislar";
             this.pnlSatislar.Dock = System.Windows.Forms.DockStyle.Left;
@@ -1101,6 +1488,7 @@
             this.pnlSatislar.Controls.Add(this.btnSatislar_Sil);
             this.pnlSatislar.Controls.Add(this.btnSatislar_Temizle);
             this.tabSatislar.Controls.Add(this.dgvSatislar);
+            this.tabSatislar.Controls.Add(this.pnlAraSatislar);
             this.tabSatislar.Controls.Add(this.pnlSatislar);
             // tabSatisDetaylari
             this.tabSatisDetaylari.Name = "tabSatisDetaylari";
@@ -1108,7 +1496,7 @@
             this.tabSatisDetaylari.UseVisualStyleBackColor = true;
             this.tabSatisDetaylari.Location = new System.Drawing.Point(4, 26);
             this.tabSatisDetaylari.Size = new System.Drawing.Size(1092, 570);
-            this.tabSatisDetaylari.TabIndex = 7;
+            this.tabSatisDetaylari.TabIndex = 9;
             // dgvSatisDetaylari
             this.dgvSatisDetaylari.Name = "dgvSatisDetaylari";
             this.dgvSatisDetaylari.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1123,6 +1511,22 @@
             this.dgvSatisDetaylari.ColumnHeadersHeight = 29;
             this.dgvSatisDetaylari.TabIndex = 20;
             this.dgvSatisDetaylari.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraSatisDetaylari
+            this.pnlAraSatisDetaylari.Name = "pnlAraSatisDetaylari";
+            this.pnlAraSatisDetaylari.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraSatisDetaylari.Size = new System.Drawing.Size(750, 40);
+            // lblAraSatisDetaylari
+            this.lblAraSatisDetaylari.Name = "lblAraSatisDetaylari";
+            this.lblAraSatisDetaylari.Location = new System.Drawing.Point(8, 10);
+            this.lblAraSatisDetaylari.Size = new System.Drawing.Size(50, 23);
+            this.lblAraSatisDetaylari.Text = "Ara:";
+            // txtAraSatisDetaylari
+            this.txtAraSatisDetaylari.Name = "txtAraSatisDetaylari";
+            this.txtAraSatisDetaylari.Location = new System.Drawing.Point(64, 7);
+            this.txtAraSatisDetaylari.Size = new System.Drawing.Size(320, 25);
+            this.txtAraSatisDetaylari.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraSatisDetaylari.Controls.Add(this.lblAraSatisDetaylari);
+            this.pnlAraSatisDetaylari.Controls.Add(this.txtAraSatisDetaylari);
             // pnlSatisDetaylari
             this.pnlSatisDetaylari.Name = "pnlSatisDetaylari";
             this.pnlSatisDetaylari.Dock = System.Windows.Forms.DockStyle.Left;
@@ -1226,6 +1630,7 @@
             this.pnlSatisDetaylari.Controls.Add(this.btnSatisDetaylari_Sil);
             this.pnlSatisDetaylari.Controls.Add(this.btnSatisDetaylari_Temizle);
             this.tabSatisDetaylari.Controls.Add(this.dgvSatisDetaylari);
+            this.tabSatisDetaylari.Controls.Add(this.pnlAraSatisDetaylari);
             this.tabSatisDetaylari.Controls.Add(this.pnlSatisDetaylari);
             // tabStokHareketLog
             this.tabStokHareketLog.Name = "tabStokHareketLog";
@@ -1233,7 +1638,7 @@
             this.tabStokHareketLog.UseVisualStyleBackColor = true;
             this.tabStokHareketLog.Location = new System.Drawing.Point(4, 26);
             this.tabStokHareketLog.Size = new System.Drawing.Size(1092, 570);
-            this.tabStokHareketLog.TabIndex = 8;
+            this.tabStokHareketLog.TabIndex = 10;
             // dgvStokHareketLog
             this.dgvStokHareketLog.Name = "dgvStokHareketLog";
             this.dgvStokHareketLog.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1248,6 +1653,22 @@
             this.dgvStokHareketLog.ColumnHeadersHeight = 29;
             this.dgvStokHareketLog.TabIndex = 20;
             this.dgvStokHareketLog.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // pnlAraStokHareketLog
+            this.pnlAraStokHareketLog.Name = "pnlAraStokHareketLog";
+            this.pnlAraStokHareketLog.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAraStokHareketLog.Size = new System.Drawing.Size(750, 40);
+            // lblAraStokHareketLog
+            this.lblAraStokHareketLog.Name = "lblAraStokHareketLog";
+            this.lblAraStokHareketLog.Location = new System.Drawing.Point(8, 10);
+            this.lblAraStokHareketLog.Size = new System.Drawing.Size(50, 23);
+            this.lblAraStokHareketLog.Text = "Ara:";
+            // txtAraStokHareketLog
+            this.txtAraStokHareketLog.Name = "txtAraStokHareketLog";
+            this.txtAraStokHareketLog.Location = new System.Drawing.Point(64, 7);
+            this.txtAraStokHareketLog.Size = new System.Drawing.Size(320, 25);
+            this.txtAraStokHareketLog.TextChanged += new System.EventHandler(this.txtAra_TextChanged);
+            this.pnlAraStokHareketLog.Controls.Add(this.lblAraStokHareketLog);
+            this.pnlAraStokHareketLog.Controls.Add(this.txtAraStokHareketLog);
             // pnlStokHareketLog
             this.pnlStokHareketLog.Name = "pnlStokHareketLog";
             this.pnlStokHareketLog.Dock = System.Windows.Forms.DockStyle.Left;
@@ -1393,6 +1814,7 @@
             this.pnlStokHareketLog.Controls.Add(this.btnStokHareketLog_Sil);
             this.pnlStokHareketLog.Controls.Add(this.btnStokHareketLog_Temizle);
             this.tabStokHareketLog.Controls.Add(this.dgvStokHareketLog);
+            this.tabStokHareketLog.Controls.Add(this.pnlAraStokHareketLog);
             this.tabStokHareketLog.Controls.Add(this.pnlStokHareketLog);
             // tabSekmeler
             this.tabSekmeler.Name = "tabSekmeler";
@@ -1402,6 +1824,8 @@
             this.tabSekmeler.Size = new System.Drawing.Size(1100, 600);
             this.tabSekmeler.TabIndex = 0;
             this.tabSekmeler.Controls.Add(this.tabSatis);
+            this.tabSekmeler.Controls.Add(this.tabMal);
+            this.tabSekmeler.Controls.Add(this.tabRapor);
             this.tabSekmeler.Controls.Add(this.tabUrunler);
             this.tabSekmeler.Controls.Add(this.tabKategoriler);
             this.tabSekmeler.Controls.Add(this.tabMarkalar);
@@ -1411,6 +1835,12 @@
             this.tabSekmeler.Controls.Add(this.tabSatisDetaylari);
             this.tabSekmeler.Controls.Add(this.tabStokHareketLog);
             this.tabSekmeler.SelectedIndexChanged += new System.EventHandler(this.tabSekmeler_SelectedIndexChanged);
+            // lblDurum
+            this.lblDurum.Name = "lblDurum";
+            this.lblDurum.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblDurum.Size = new System.Drawing.Size(1100, 28);
+            this.lblDurum.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lblDurum.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // lblBaslik
             this.lblBaslik.Name = "lblBaslik";
             this.lblBaslik.Dock = System.Windows.Forms.DockStyle.Top;
@@ -1424,6 +1854,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1100, 650);
             this.Controls.Add(this.tabSekmeler);
+            this.Controls.Add(this.lblDurum);
             this.Controls.Add(this.lblBaslik);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.MinimumSize = new System.Drawing.Size(900, 600);
@@ -1433,6 +1864,11 @@
             this.Shown += new System.EventHandler(this.Form1_Shown);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSepet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSatis_Adet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMalGecmis)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMalSepet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numMal_Adet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numMal_Maliyet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRapor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUrunler)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUrunler_BirimFiyat)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUrunler_StokMiktari)).EndInit();
@@ -1454,38 +1890,62 @@
             this.tabSatis.PerformLayout();
             this.pnlSatis.ResumeLayout(false);
             this.pnlSatis.PerformLayout();
+            this.tabMal.ResumeLayout(false);
+            this.tabMal.PerformLayout();
+            this.pnlMal.ResumeLayout(false);
+            this.pnlMal.PerformLayout();
+            this.tabRapor.ResumeLayout(false);
+            this.tabRapor.PerformLayout();
+            this.pnlRapor.ResumeLayout(false);
+            this.pnlRapor.PerformLayout();
             this.tabUrunler.ResumeLayout(false);
             this.tabUrunler.PerformLayout();
             this.pnlUrunler.ResumeLayout(false);
             this.pnlUrunler.PerformLayout();
+            this.pnlAraUrunler.ResumeLayout(false);
+            this.pnlAraUrunler.PerformLayout();
             this.tabKategoriler.ResumeLayout(false);
             this.tabKategoriler.PerformLayout();
             this.pnlKategoriler.ResumeLayout(false);
             this.pnlKategoriler.PerformLayout();
+            this.pnlAraKategoriler.ResumeLayout(false);
+            this.pnlAraKategoriler.PerformLayout();
             this.tabMarkalar.ResumeLayout(false);
             this.tabMarkalar.PerformLayout();
             this.pnlMarkalar.ResumeLayout(false);
             this.pnlMarkalar.PerformLayout();
+            this.pnlAraMarkalar.ResumeLayout(false);
+            this.pnlAraMarkalar.PerformLayout();
             this.tabTedarikciler.ResumeLayout(false);
             this.tabTedarikciler.PerformLayout();
             this.pnlTedarikciler.ResumeLayout(false);
             this.pnlTedarikciler.PerformLayout();
+            this.pnlAraTedarikciler.ResumeLayout(false);
+            this.pnlAraTedarikciler.PerformLayout();
             this.tabMusteriler.ResumeLayout(false);
             this.tabMusteriler.PerformLayout();
             this.pnlMusteriler.ResumeLayout(false);
             this.pnlMusteriler.PerformLayout();
+            this.pnlAraMusteriler.ResumeLayout(false);
+            this.pnlAraMusteriler.PerformLayout();
             this.tabSatislar.ResumeLayout(false);
             this.tabSatislar.PerformLayout();
             this.pnlSatislar.ResumeLayout(false);
             this.pnlSatislar.PerformLayout();
+            this.pnlAraSatislar.ResumeLayout(false);
+            this.pnlAraSatislar.PerformLayout();
             this.tabSatisDetaylari.ResumeLayout(false);
             this.tabSatisDetaylari.PerformLayout();
             this.pnlSatisDetaylari.ResumeLayout(false);
             this.pnlSatisDetaylari.PerformLayout();
+            this.pnlAraSatisDetaylari.ResumeLayout(false);
+            this.pnlAraSatisDetaylari.PerformLayout();
             this.tabStokHareketLog.ResumeLayout(false);
             this.tabStokHareketLog.PerformLayout();
             this.pnlStokHareketLog.ResumeLayout(false);
             this.pnlStokHareketLog.PerformLayout();
+            this.pnlAraStokHareketLog.ResumeLayout(false);
+            this.pnlAraStokHareketLog.PerformLayout();
             this.ResumeLayout(false);
         }
 
@@ -1508,8 +1968,36 @@
         private System.Windows.Forms.Button btnSepettenCikar;
         private System.Windows.Forms.Button btnSatisiTamamla;
         private System.Windows.Forms.Label lblToplam;
+        private System.Windows.Forms.TabPage tabMal;
+        private System.Windows.Forms.DataGridView dgvMalGecmis;
+        private System.Windows.Forms.Label lblMalToplam;
+        private System.Windows.Forms.DataGridView dgvMalSepet;
+        private System.Windows.Forms.Panel pnlMal;
+        private System.Windows.Forms.Label lbl_Tedarikci_Mal;
+        private System.Windows.Forms.ComboBox cmbMal_Tedarikci;
+        private System.Windows.Forms.Label lbl_Urun_Mal;
+        private System.Windows.Forms.ComboBox cmbMal_Urun;
+        private System.Windows.Forms.Label lbl_Adet_Mal;
+        private System.Windows.Forms.NumericUpDown numMal_Adet;
+        private System.Windows.Forms.Label lbl_Maliyet_Mal;
+        private System.Windows.Forms.NumericUpDown numMal_Maliyet;
+        private System.Windows.Forms.Label lbl_Aciklama_Mal;
+        private System.Windows.Forms.TextBox txtMal_Aciklama;
+        private System.Windows.Forms.Button btnMalEkle;
+        private System.Windows.Forms.Button btnMalCikar;
+        private System.Windows.Forms.Button btnMalKaydet;
+        private System.Windows.Forms.Button btnMalIptal;
+        private System.Windows.Forms.TabPage tabRapor;
+        private System.Windows.Forms.DataGridView dgvRapor;
+        private System.Windows.Forms.Panel pnlRapor;
+        private System.Windows.Forms.Label lbl_Tur_Rapor;
+        private System.Windows.Forms.ComboBox cmbRapor_Tur;
+        private System.Windows.Forms.Button btnRaporCsv;
         private System.Windows.Forms.TabPage tabUrunler;
         private System.Windows.Forms.DataGridView dgvUrunler;
+        private System.Windows.Forms.Panel pnlAraUrunler;
+        private System.Windows.Forms.Label lblAraUrunler;
+        private System.Windows.Forms.TextBox txtAraUrunler;
         private System.Windows.Forms.Panel pnlUrunler;
         private System.Windows.Forms.Label lbl_UrunAdi_Urunler;
         private System.Windows.Forms.TextBox txtUrunler_UrunAdi;
@@ -1533,6 +2021,9 @@
         private System.Windows.Forms.Button btnUrunler_Temizle;
         private System.Windows.Forms.TabPage tabKategoriler;
         private System.Windows.Forms.DataGridView dgvKategoriler;
+        private System.Windows.Forms.Panel pnlAraKategoriler;
+        private System.Windows.Forms.Label lblAraKategoriler;
+        private System.Windows.Forms.TextBox txtAraKategoriler;
         private System.Windows.Forms.Panel pnlKategoriler;
         private System.Windows.Forms.Label lbl_KategoriAdi_Kategoriler;
         private System.Windows.Forms.TextBox txtKategoriler_KategoriAdi;
@@ -1544,6 +2035,9 @@
         private System.Windows.Forms.Button btnKategoriler_Temizle;
         private System.Windows.Forms.TabPage tabMarkalar;
         private System.Windows.Forms.DataGridView dgvMarkalar;
+        private System.Windows.Forms.Panel pnlAraMarkalar;
+        private System.Windows.Forms.Label lblAraMarkalar;
+        private System.Windows.Forms.TextBox txtAraMarkalar;
         private System.Windows.Forms.Panel pnlMarkalar;
         private System.Windows.Forms.Label lbl_MarkaAdi_Markalar;
         private System.Windows.Forms.TextBox txtMarkalar_MarkaAdi;
@@ -1555,6 +2049,9 @@
         private System.Windows.Forms.Button btnMarkalar_Temizle;
         private System.Windows.Forms.TabPage tabTedarikciler;
         private System.Windows.Forms.DataGridView dgvTedarikciler;
+        private System.Windows.Forms.Panel pnlAraTedarikciler;
+        private System.Windows.Forms.Label lblAraTedarikciler;
+        private System.Windows.Forms.TextBox txtAraTedarikciler;
         private System.Windows.Forms.Panel pnlTedarikciler;
         private System.Windows.Forms.Label lbl_FirmaAdi_Tedarikciler;
         private System.Windows.Forms.TextBox txtTedarikciler_FirmaAdi;
@@ -1572,6 +2069,9 @@
         private System.Windows.Forms.Button btnTedarikciler_Temizle;
         private System.Windows.Forms.TabPage tabMusteriler;
         private System.Windows.Forms.DataGridView dgvMusteriler;
+        private System.Windows.Forms.Panel pnlAraMusteriler;
+        private System.Windows.Forms.Label lblAraMusteriler;
+        private System.Windows.Forms.TextBox txtAraMusteriler;
         private System.Windows.Forms.Panel pnlMusteriler;
         private System.Windows.Forms.Label lbl_AdSoyad_Musteriler;
         private System.Windows.Forms.TextBox txtMusteriler_AdSoyad;
@@ -1587,6 +2087,9 @@
         private System.Windows.Forms.Button btnMusteriler_Temizle;
         private System.Windows.Forms.TabPage tabSatislar;
         private System.Windows.Forms.DataGridView dgvSatislar;
+        private System.Windows.Forms.Panel pnlAraSatislar;
+        private System.Windows.Forms.Label lblAraSatislar;
+        private System.Windows.Forms.TextBox txtAraSatislar;
         private System.Windows.Forms.Panel pnlSatislar;
         private System.Windows.Forms.Label lbl_MusteriID_Satislar;
         private System.Windows.Forms.ComboBox cmbSatislar_MusteriID;
@@ -1602,6 +2105,9 @@
         private System.Windows.Forms.Button btnSatislar_Temizle;
         private System.Windows.Forms.TabPage tabSatisDetaylari;
         private System.Windows.Forms.DataGridView dgvSatisDetaylari;
+        private System.Windows.Forms.Panel pnlAraSatisDetaylari;
+        private System.Windows.Forms.Label lblAraSatisDetaylari;
+        private System.Windows.Forms.TextBox txtAraSatisDetaylari;
         private System.Windows.Forms.Panel pnlSatisDetaylari;
         private System.Windows.Forms.Label lbl_SatisID_SatisDetaylari;
         private System.Windows.Forms.ComboBox cmbSatisDetaylari_SatisID;
@@ -1617,6 +2123,9 @@
         private System.Windows.Forms.Button btnSatisDetaylari_Temizle;
         private System.Windows.Forms.TabPage tabStokHareketLog;
         private System.Windows.Forms.DataGridView dgvStokHareketLog;
+        private System.Windows.Forms.Panel pnlAraStokHareketLog;
+        private System.Windows.Forms.Label lblAraStokHareketLog;
+        private System.Windows.Forms.TextBox txtAraStokHareketLog;
         private System.Windows.Forms.Panel pnlStokHareketLog;
         private System.Windows.Forms.Label lbl_UrunID_StokHareketLog;
         private System.Windows.Forms.ComboBox cmbStokHareketLog_UrunID;
@@ -1637,6 +2146,7 @@
         private System.Windows.Forms.Button btnStokHareketLog_Sil;
         private System.Windows.Forms.Button btnStokHareketLog_Temizle;
         private System.Windows.Forms.TabControl tabSekmeler;
+        private System.Windows.Forms.Label lblDurum;
         private System.Windows.Forms.Label lblBaslik;
     }
 }
